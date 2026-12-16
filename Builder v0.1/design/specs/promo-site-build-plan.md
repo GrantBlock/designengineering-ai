@@ -1,0 +1,100 @@
+# Promo Site: Build Plan
+
+Status: **Draft (not yet approved by Grant)** · Created 2026-12-16 · Owner: Grant Block
+
+How to use this file: lines marked `[stated]` are Grant's decisions. Everything else is a draft from Claude. Placeholders are in `[brackets]`; assumptions are marked (A). Never delete earlier lines; add a new dated line instead. The prompts that carry out each phase are in `promo-site-prompts.md`.
+
+Layout source: `../research/kivo-teardown/index.html` (Part 2), published at https://claude.ai/artifact/GsazSvGeskfWSijMErh89V.
+
+## 1. Decisions already made (2026-12-16)
+
+- [stated] Two pages, like kivoagentic.ai: a main demo page and a contact page.
+- [stated] No pricing, levels, plan names or "free" anywhere. Pricing is not ready to publish and the product is not free.
+- [stated] Every primary button is "Book a demo" and opens the contact page; "Talk to Block Concepts" is the outline second button.
+- [stated] The contact form emails Grant. The address lives in server settings, never in the page. The page promises a reply within one business day.
+- [stated] Headlines are Overpass ExtraBold uppercase in one colour (design system).
+- [stated] The promo site may use a pinned scroll story, an auto-running hero demo and a pinned sideways scroller. The app keeps colour and border transitions only.
+- [stated] The recurring 3D object is the palletizer retrofit cell from the P08 viewer.
+- [stated] The six tasks per discipline card are approved as listed in the teardown page.
+- [stated] Visuals are real pictures of the prototype Grant is working on. No stock photos, no invented logos or testimonials.
+
+## 2. The rule for pictures
+
+Every picture on the promo site is a screenshot of the current prototype (`design/exports/`, as deployed from `development`), taken by a script, never drawn by hand and never edited by hand. When the prototype changes, re-run the script and the promo site picks up the new pictures. This keeps the site honest and keeps Grant's prototype work and the promo site in step.
+
+- Source: the prototype pages in the repository at the latest `origin/development`, served locally to the browser (no server needed; see the prompt for capture). The deployed `workers.dev` URL is the fallback (A).
+- Sizes: desktop 1440 × 900 at 2x; phone as iPhone 15 at 3x. Crops for tiles are taken by the script from a named element (for example the P19 summary tiles), not cut by hand.
+- Formats: WebP for the page (with PNG originals kept beside them) (A).
+- Redaction at capture time, not by editing the prototype: the sidebar footer "Grant · Pro" becomes `[demo name]`, and the P15 name and sign-in location are replaced. The script fails if "Pro", "Starter", "Turbo", "$" or "free" appear in any captured text (pricing rule).
+- A manifest (`shots.json`) lists every picture: file, prototype page, state, crop, size, and the promo section that uses it. The page reads pictures only through the manifest, so a missing shot is caught by a check, not found as a broken image.
+
+## 3. Where it lives (needs Grant)
+
+| Question | Draft recommendation (not yet approved by Grant) |
+| --- | --- |
+| Folder | `Builder v0.1/promo/` beside `design/`, so prototype and promo share tokens, fonts and the capture script |
+| Hosting | A second Cloudflare Worker, `designengineering-ai-promo` (A), static assets plus one route for the contact form; the prototype Worker stays as it is |
+| Address | Preview on `workers.dev` behind Cloudflare Access until Grant approves; later the root of `designengineering.ai` (prototype moves to a subdomain) [Grant to decide] |
+| Email sender | Cloudflare Email Routing's send-email binding, to Grant's verified address (A); fallback a transactional email service [Grant to decide] |
+| Spam control | Cloudflare Turnstile on the form (A) |
+| Demo name in screenshots | `[demo name]`, for example "Alex Rivera · Block Concepts" [Grant to decide] |
+
+## 4. Phases
+
+Each phase ends with something Grant can open on a phone. No phase starts until the previous one is approved. Work goes on the session branch; no pull request until Grant asks.
+
+| Phase | What gets built | Done when | Grant checks |
+| --- | --- | --- | --- |
+| 0. Decisions | Section 3 answered and logged | Every row in section 3 has a `[stated]` line | Answers the six questions |
+| 1. Capture | Capture script, manifest, redaction, pricing-word check; first full set of shots | One command rebuilds every shot from the current prototype; check passes | Looks through the contact sheet of shots |
+| 2. Skeleton | Both pages with nav, footer and every section in order, using system-kit tokens and fonts; placeholder boxes where shots go | Pages work at 360, 720 and 1440 wide with no sideways scroll | Opens the preview on phone and desktop |
+| 3. Sections | All copy and real shots in place, section by section (table in section 5) | Every section matches the teardown layout; every picture comes from the manifest | Reviews section by section |
+| 4. Motion | Pinned scroll story, auto-running hero demo, pinned discipline scroller, turning palletizer cell | Motion runs smoothly on a mid-range phone; all of it stops under reduced motion | Scrolls it on a phone |
+| 5. Contact | Contact page, form, Worker route that emails Grant, Turnstile, in-card confirmation | A test request reaches Grant's inbox; the address is not in any shipped file | Sends a test request |
+| 6. QA | Accessibility, speed, links, pricing-word and personal-info checks, phone and desktop pass | All checks pass and are written down | Final look |
+| 7. Preview | Deploy behind Cloudflare Access | Grant opens the preview URL | Approves or comments |
+
+Refreshing pictures after prototype changes is a standing job, not a phase: run the refresh prompt, look at the contact sheet, commit.
+
+## 5. Sections and their pictures
+
+Numbers match Part 2 of the teardown page. "Shot" names the prototype page and state the script captures.
+
+| # | Section | Shot(s) from the prototype |
+| --- | --- | --- |
+| 0 | Nav (floating pill, Book a demo) | None |
+| 1 | Hero: headline, two buttons, live demo in three panels | P01 chat start; P03 conversation "Gearbox running hot" with sources; P19 summary tiles and one Quoting row (crop); palletizer cell (live render) |
+| 2 | Scroll story: Upload, Ask, See it in 3D, Deliver | P07 upload tray; P06 workspace; P08 viewer with the palletizer cell; P12 process document sheet |
+| 3 | Product window: "Every job, from quoting to sold, in one place" | P19 dashboard, full screen, in a window frame |
+| 4 | Feature grid (9 tiles) | Crops from P05, P05A, P06, P07, P09, P12 (schedule, calculators, exports) |
+| 5 | Who it serves: composer with floating cards | P01 composer crop; P08 part; P12 drawing sheet; data sheet and BOM rows from P07 and P06 |
+| 6 | Spotlight: 3D designer | P08 viewer and its chat panel; phone shot of P08 |
+| 7 | Spotlight: offline packages | P17 Builder steps; P16 Lite with the palletizer render |
+| 8 | Spotlight: collaborators | P06 share or viewer controls; P15 Team tab (redacted) |
+| 9 | Spotlight: on your phone | P02 chat start, P06 and P19 phone shots |
+| 10 | Disciplines hub | Palletizer cell (live render) |
+| 11 | Discipline cards, 5 × 6 approved tasks | One crop per task where the prototype has it (P03 chats, calculators, P19 rows, P12 layout); text-only tile otherwise |
+| 12 | How it works: Upload, Ask, Design, Deliver | Line drawings, no shots |
+| 13 | Your files stay yours | Line drawings, no shots |
+| 14 | Your engineers stay in charge | P03 sources list; P12 export draft; P15 Team (redacted) |
+| 15 | Works with the files you already have | File-type icons (STEP, OBJ, photos, data sheets, manuals) |
+| 16 | Used every day at Block Concepts | P05 projects list |
+| 17 | Dark close: built by engineers, runs on Claude | None |
+| 18 | Final call to action | Palletizer cell (live render) |
+| 19 | Footer | None |
+| 20 | Contact page | Palletizer cell (live render) |
+
+## 6. Risks
+
+| Risk | Plan |
+| --- | --- |
+| The prototype changes while the promo is being built | Shots are rebuilt by script; the page never hard-codes a picture outside the manifest |
+| Screenshots leak a name, plan name or price | Redaction at capture plus the pricing-word and personal-info check; the build fails if either finds something |
+| The prototype shows "[Assistant name]" or other placeholders | The check lists any `[...]` text in shots for Grant to accept or fix in the prototype |
+| The 3D render loads Three.js from unpkg, which some build machines block | The capture script serves the same version from npm (see the capture prompt) |
+| Heavy pictures slow the page | WebP, sized to their slot, lazy-loaded below the first screen |
+| Motion makes phones stutter | No animated filters or blends; test on a real phone in phase 4 |
+
+## 7. Log
+
+- Draft (not yet approved by Grant): 2026-12-16: plan created from the Kivo teardown and Grant's decisions of the same day.
