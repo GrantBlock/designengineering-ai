@@ -64,8 +64,8 @@ for example 4 to 6]. Use the copy in Part 2 of
 "Builder v0.1/design/research/kivo-teardown/index.html" and the decisions in section 1 of the
 plan. Pictures come only from shots.json; if a shot is missing, add it to the capture
 script and re-run capture, never draw or edit a picture by hand. The palletizer retrofit cell
-is shown as the images the capture script makes from exports/shared/renders (cell.webp,
-cell-turn.webp) unless I have decided on the live render.
+is the live render in promo/render/ (copied by the capture script), with cell.webp as the
+still shown until it is drawn.
 Send me phone and desktop screenshots of each finished section. Stop for my review.
 Commit and push to the session branch.
 ```
@@ -84,7 +84,8 @@ Build phase 4 of "Builder v0.1/design/specs/promo-site-build-plan.md". The proto
 2. Scroll story: the visual stays pinned while the four steps scroll past and swap the shot.
 3. Discipline cards: pinned sideways scroller, 01 / 05 to 05 / 05, with Previous and Next
    buttons and arrow keys.
-4. The palletizer cell turns slowly in the hero, hub, final call to action and contact page.
+4. The palletizer cell (live render) turns slowly in the hero, hub, final call to action and
+   contact page.
 No animated filters or blend modes. Under prefers-reduced-motion everything is still: first
 frame of the demo, steps stacked, cards in a normal row, cell not turning.
 Record a short scroll video or a series of screenshots on a phone size and send it.

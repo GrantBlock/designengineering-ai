@@ -105,7 +105,28 @@ async function turntable(browser) {
   ];
 }
 
+// Live render (decided 2026-12-16): the promo pages show the prototype's own palletizer render.
+// Copies it into ../render/ so the promo keeps in step with the prototype. Two patches only:
+// turn slowly unless the visitor has reduced motion on, and tell the page when the model is drawn.
+function syncRender() {
+  const SRC = path.join(DESIGN, 'exports/shared/renders');
+  const DST = path.resolve(__dirname, '../render');
+  fs.mkdirSync(DST, { recursive: true });
+  for (const f of ['three-d-stage.js', 'bc-render-env.js']) fs.copyFileSync(path.join(SRC, f), path.join(DST, f));
+  let h = fs.readFileSync(path.join(SRC, 'BC-Q-26041.html'), 'utf8');
+  const tag = h.match(/<three-d-stage [^>]*><\/three-d-stage>/);
+  const end = '\n</script>\n</body>';
+  if (!tag || h.split(end).length !== 2) throw new Error('Render file changed shape: update syncRender in capture.js');
+  h = h.replace(tag[0], tag[0] + "\n<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('three-d-stage').setAttribute('autorotate', '');</script>");
+  h = h.replace(end, "\nwindow.parent.postMessage({ cell: 'ready' }, '*');" + end);
+  h = h.replace(/^<!DOCTYPE html>\n/i, '<!DOCTYPE html>\n<!-- Copied by promo/capture/capture.js from design/exports/shared/renders/BC-Q-26041.html. Do not edit here. -->\n');
+  fs.writeFileSync(path.join(DST, 'cell.html'), h);
+  console.log('render copied to promo/render/');
+}
+
 (async () => {
+  syncRender();
+  if (process.argv.includes('--render-only')) return;
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const manifest = [];

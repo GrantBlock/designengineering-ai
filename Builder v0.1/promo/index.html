@@ -46,7 +46,7 @@
       <div class="panel panel-cell on" data-p="0">
         <div class="panel-head"><span class="step">01 · First concept</span><span class="mono" style="font-size:11px;color:#fff">BC-Q-26041</span></div>
         <div class="tabs" aria-hidden="true"><span class="on">Mechanical</span><span>Electrical</span><span>Controls</span><span>Software</span><span>Manufacturing</span></div>
-        <div class="shot"><img id="cell" src="shots/cell-turn.webp" data-still="shots/cell.webp" alt="3D model of the palletizer retrofit cell: robot, infeed conveyor, pallet stack and guarding"></div>
+        <div class="shot"><div class="live"><img src="shots/cell.webp" alt="" width="800" height="640"><iframe src="render/cell.html" title="3D model of the palletizer retrofit cell: robot, infeed conveyor, pallet stack and guarding. Drag to turn it, scroll to zoom." tabindex="0"></iframe></div></div>
         <div class="caption">The palletizer retrofit cell, designed in 3D from the project files.</div>
       </div>
       <div class="panel" data-p="1">
@@ -227,7 +227,7 @@
           <a class="btn btn-outline" id="askclaude" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude about us</a>
         </div>
       </div>
-      <div class="cta-cell"><img src="shots/cell.webp" alt="The palletizer retrofit cell" loading="lazy" width="800" height="640"></div>
+      <div class="cta-cell"><div class="live"><img src="shots/cell.webp" alt="" width="800" height="640"><iframe src="render/cell.html" loading="lazy" title="3D model of the palletizer retrofit cell: robot, infeed conveyor, pallet stack and guarding. Drag to turn it, scroll to zoom." tabindex="0"></iframe></div></div>
     </div>
     <div class="strip">
       <div><b>01</b>Upload the job</div>
@@ -262,8 +262,13 @@
   document.getElementById('askclaude').href = 'https://claude.ai/new?q=' + encodeURIComponent(q);
 
   // Hero demo: steps through the three panels. Still under reduced motion.
-  var cell = document.getElementById('cell');
-  if (still) cell.src = cell.getAttribute('data-still');
+
+  // Live 3D render of the palletizer cell: the still shows until the model is drawn.
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.cell === 'ready') document.querySelectorAll('.live').forEach(function (l) {
+      var f = l.querySelector('iframe'); if (f && f.contentWindow === e.source) l.classList.add('ready');
+    });
+  });
   var panels = document.querySelectorAll('#demo .panel'), cur = 0;
   if (!still) setInterval(function () {
     panels[cur].classList.remove('on'); cur = (cur + 1) % panels.length; panels[cur].classList.add('on');

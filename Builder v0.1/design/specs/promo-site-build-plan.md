@@ -72,7 +72,7 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 | # | Section | Shot(s) from the prototype |
 | --- | --- | --- |
 | 0 | Nav (floating pill, Book a demo) | None |
-| 1 | Hero: "From first concept to preventative maintenance.", two buttons, demo in three panels | 01 First concept: palletizer cell (turning image from the render, `cell-turn.webp`); 02 Design in progress: P19 main area (`p19-week`); 03 Preventative maintenance: P03 "Gearbox running hot" with sources (`p03-answer`) |
+| 1 | Hero: "From first concept to preventative maintenance.", two buttons, demo in three panels | 01 First concept: palletizer cell (live render, `promo/render/cell.html`); 02 Design in progress: P19 main area (`p19-week`); 03 Preventative maintenance: P03 "Gearbox running hot" with sources (`p03-answer`) |
 | 2 | Scroll story: Upload, Ask, See it in 3D, Deliver | P07 upload tray; P03 answer with sources; P08 viewer with the palletizer cell; P06 Exports tab (process document, quotes) |
 | 3 | Product window: "Every design in progress, in one place" | P19 dashboard, full screen, in a window frame |
 | 4 | Feature grid (9 tiles) | Crops from P05, P05A, P06, P07, P09, P12 (schedule, calculators, exports) |
@@ -81,7 +81,7 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 | 7 | Versions: web app, mobile app, Builder and Lite (replaces the offline-packages spotlight) | P08 viewer; P02 phone; P17 Builder steps; P16 Lite maintenance package, On your phone card hidden |
 | 8 | Spotlight: collaborators | P06 share or viewer controls; P15 Team tab (redacted) |
 | 9 | Spotlight: on your phone | P02 chat start, P06 and P19 phone shots |
-| 10 | Disciplines hub | Palletizer cell (turning image from the render) |
+| 10 | Disciplines hub | Palletizer cell (live render) |
 | 11 | Discipline cards, 5 × 6 approved tasks | One crop per task where the prototype has it (P03 chats, calculators, P19 rows, P12 layout); text-only tile otherwise |
 | 12 | How it works: Upload, Ask, Design, Deliver | Line drawings, no shots |
 | 13 | Your files stay yours | Line drawings, no shots |
@@ -89,9 +89,9 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 | 15 | Works with the files you already have | File-type icons (STEP, OBJ, photos, data sheets, manuals) |
 | 16 | Used every day at Block Concepts | P05 projects list |
 | 17 | Dark close: built by engineers, runs on Claude | None |
-| 18 | Final call to action, three buttons (Book a demo, Talk to Block Concepts, Ask Claude about us) | Palletizer cell (still from the render) |
+| 18 | Final call to action, three buttons (Book a demo, Talk to Block Concepts, Ask Claude about us) | Palletizer cell (live render) |
 | 19 | Footer | None |
-| 20 | Contact page | Palletizer cell (still from the render) |
+| 20 | Contact page | Palletizer cell (live render) |
 
 ## 6. Risks
 
@@ -119,3 +119,4 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 - Draft (not yet approved by Grant): 2026-12-16: open question: the App Plan and SBA plan name maintenance technicians as the first customers, while the hero paragraph and the Ask Claude prompt speak to "engineering and manufacturing teams". Should the hero name technicians?
 - [stated] 2026-12-16: The site speaks to both engineers and technicians (Grant). The mobile app is more for technicians and Builder more for engineering. Hero paragraph, title, description and Ask Claude prompt now name both; the versions section has four cards: web app, mobile app, Builder, Lite. Closes the open audience question above.
 - [stated] 2026-12-16: The name in promo screenshots is "Demo user" (Grant). Answers the demo-name row in section 3.
+- [stated] 2026-12-16: The palletizer cell is the live render, not a picture (Grant). Supersedes the draft line about images above. The capture script copies the prototype render into `promo/render/` (two patches: turns slowly unless reduced motion is on, and tells the page when it is drawn); the page shows the still `cell.webp` until then, so the cell still appears if unpkg is slow or down.
