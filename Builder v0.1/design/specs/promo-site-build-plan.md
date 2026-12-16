@@ -37,15 +37,15 @@ Every picture on the promo site is a screenshot of the current prototype (`desig
 - Redaction at capture time, not by editing the prototype: the sidebar footer "Grant · Pro" becomes "Demo user" ([stated] 2026-12-16), and the P15 name and sign-in location are replaced. The script fails if "Pro", "Starter", "Turbo", "$" or "free" appear in any captured text (pricing rule).
 - A manifest (`shots.json`) lists every picture: file, prototype page, state, crop, size, and the promo section that uses it. The page reads pictures only through the manifest, so a missing shot is caught by a check, not found as a broken image.
 
-## 3. Where it lives (needs Grant)
+## 3. Where it lives (answered 2026-12-16)
 
 | Question | Draft recommendation (not yet approved by Grant) |
 | --- | --- |
 | Folder | `Builder v0.1/promo/` beside `design/`, so prototype and promo share tokens, fonts and the capture script |
-| Hosting | A second Cloudflare Worker, `designengineering-ai-promo` (A), static assets plus one route for the contact form; the prototype Worker stays as it is |
-| Address | Preview on `workers.dev` behind Cloudflare Access until Grant approves; later the root of `designengineering.ai` (prototype moves to a subdomain) [Grant to decide] |
-| Email sender | Cloudflare Email Routing's send-email binding, to Grant's verified address (A); fallback a transactional email service [Grant to decide] |
-| Spam control | Cloudflare Turnstile on the form (A) |
+| Hosting | [stated] 2026-12-16: a second Cloudflare Worker for the promo site (static assets plus the contact-form route). The promo site is what ends up on designengineering.ai; the app prototype moves to a different Worker (Grant). Worker name `designengineering-ai-promo` (A) |
+| Address | [stated] 2026-12-16: private preview on `workers.dev` behind Cloudflare Access until Grant approves, then the root of `designengineering.ai`; the prototype moves to its own Worker and address (subdomain [Grant to decide], for example app.designengineering.ai) |
+| Email sender | [stated] 2026-12-16: requests go to Grant's Block Concepts work address, kept only as a Worker secret (never in the repository or the built site). Draft (not yet approved by Grant): sent with Cloudflare Email Routing's send-email binding, which needs that address verified in Cloudflare; fallback a transactional email service |
+| Spam control | [stated] 2026-12-16: Cloudflare Turnstile on the form |
 | Demo name in screenshots | [stated] 2026-12-16: "Demo user" (Grant) |
 
 ## 4. Phases
@@ -120,3 +120,4 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 - [stated] 2026-12-16: The site speaks to both engineers and technicians (Grant). The mobile app is more for technicians and Builder more for engineering. Hero paragraph, title, description and Ask Claude prompt now name both; the versions section has four cards: web app, mobile app, Builder, Lite. Closes the open audience question above.
 - [stated] 2026-12-16: The name in promo screenshots is "Demo user" (Grant). Answers the demo-name row in section 3.
 - [stated] 2026-12-16: The palletizer cell is the live render, not a picture (Grant). Supersedes the draft line about images above. The capture script copies the prototype render into `promo/render/` (two patches: turns slowly unless reduced motion is on, and tells the page when it is drawn); the page shows the still `cell.webp` until then, so the cell still appears if unpkg is slow or down.
+- [stated] 2026-12-16: Phase 0 answers (Grant): hosting is a second Cloudflare Worker for the promo site, and the promo site moves to designengineering.ai while the app prototype moves to a different Worker; address is a private workers.dev preview behind Cloudflare Access first, then designengineering.ai; contact requests go to Grant's Block Concepts work address, held only as a Worker secret; spam check is Cloudflare Turnstile. Folder stays `Builder v0.1/promo/` (already in use). Still open: the prototype's new address, and the email sending method (Draft: Cloudflare Email Routing).
