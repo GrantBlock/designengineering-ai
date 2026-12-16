@@ -24,7 +24,8 @@ This folder is its own Cloudflare Worker, `designengineering-ai-promo` (`wrangle
 2. In that domain: Email, Email Routing, turn it on and accept the DNS records it adds.
 3. Email Routing, Destination addresses: add the Block Concepts work address and click the link in the verification email. The Worker can only send to a verified address.
 4. Turnstile: Add widget, name "designengineering.ai contact", hostnames `designengineering-ai-promo.<account>.workers.dev` and `designengineering.ai`, mode Managed. Send Claude the site key (it is public); keep the secret key.
-5. After the first deploy (phase 7), from this folder: `npx wrangler secret put CONTACT_TO` (paste the work address) and `npx wrangler secret put TURNSTILE_SECRET` (paste the secret key). Or set both in the dashboard: Workers, designengineering-ai-promo, Settings, Variables and Secrets, type Secret.
-6. Send a test request from the contact page and check it arrives.
+5. Zero Trust: turn on Access (Zero Trust, choose a team name, Free plan) so the preview can sit behind a login. Claude adds the Access rule for your work address at deploy.
+6. After the first deploy (phase 7), from this folder: `npx wrangler secret put CONTACT_TO` (paste the work address) and `npx wrangler secret put TURNSTILE_SECRET` (paste the secret key). Or set both in the dashboard: Workers, designengineering-ai-promo, Settings, Variables and Secrets, type Secret.
+7. Send a test request from the contact page and check it arrives.
 
 Local test: `npx wrangler dev --var CONTACT_TO:test@example.com --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA --var TURNSTILE_SITE_KEY:1x00000000000000000000AA` (Cloudflare's test keys; the email is written to a file under `.wrangler/`, not sent).
