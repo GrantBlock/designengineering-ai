@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kivo page teardown</title>
-<meta name="claude:search" content="A section-by-section teardown of the kivoagentic.ai homepage as it scrolls, with a wireframe for every section grouped by layout pattern. The second half proposes a promotional page for designengineering.ai built on the same patterns, section by section. Dark graphite page with steel blue accents, like a design research board or competitor landing page analysis.">
+<meta name="claude:search" content="A section-by-section teardown of the kivoagentic.ai homepage as it scrolls, with a wireframe for every section grouped by layout pattern. The second half proposes a demo page and contact page for designengineering.ai built on the same patterns, section by section. Dark graphite page with steel blue accents, like a design research board or competitor landing page analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -122,7 +122,7 @@ footer{color:var(--mu);font-size:13px}
 <p class="lede">The homepage is 29 screens long and has no stock photos or invented testimonials. Every section shows a product screen or a live mock-up, and nine layout patterns repeat from top to bottom. The second half of this page applies the same patterns to a designengineering.ai promotional page, using the prototype pages we already have as the visuals.</p>
 <div class="facts">
 <div><b>29</b><span>screens at 1440 × 900</span></div>
-<div><b>20</b><span>sections in scroll order</span></div>
+<div><b>20</b><span>sections, plus a contact page</span></div>
 <div><b>9</b><span>layout patterns</span></div>
 <div><b>1</b><span>accent colour, orange</span></div>
 </div>
@@ -160,8 +160,8 @@ footer{color:var(--mu);font-size:13px}
 <div class="mono">Part 2</div>
 <h2>Proposed designengineering.ai promotional page</h2>
 <span class="draft">Draft (not yet approved by Grant)</span>
-<p class="lede">Same order and patterns as Kivo, rebuilt around what we sell: engineering projects in chat, the Vault, the 3D designer, and Builder with offline Lite packages. Each visual comes from a prototype page that already exists, so the demo page can be built from <code>design/exports/</code> without new screens.</p>
-<p class="mu">Prices and levels are copied from the docpack product table (the SBA Word plan is the source of truth). Nothing here changes a decision. No customer logos or testimonials are proposed, since we have none to quote yet.</p>
+<p class="lede">Two pages, like Kivo: the main demo page and a contact page that every demo button opens. Same order and patterns as Kivo, rebuilt around what we sell: engineering projects in chat, the Vault, the 3D designer, and Builder with offline Lite packages. Each visual comes from a prototype page that already exists, so the demo page can be built from <code>design/exports/</code> without new screens.</p>
+<p class="mu">No prices, levels or free sign-up: pricing is not ready to publish, so the page sells a demo, as Kivo does. No customer logos or testimonials are proposed, since we have none to quote yet.</p>
 <div id="dgroups"></div>
 </div>
 </section>
@@ -175,7 +175,7 @@ footer{color:var(--mu);font-size:13px}
 </section>
 
 <footer class="band"><div class="wrap">
-Source: kivoagentic.ai homepage, rendered at 1440 px and read on 2026-12-16. Part 2 draws on <code>Builder v0.1/design/DESIGN-SYSTEM.md</code>, <code>design/exports/</code> and the docpack product table. Design Engineering · Block Concepts LLC.
+Source: kivoagentic.ai homepage, rendered at 1440 px and read on 2026-12-16. Part 2 draws on <code>Builder v0.1/design/DESIGN-SYSTEM.md</code>, <code>design/exports/</code> and the App Plan. Design Engineering · Block Concepts LLC.
 </div></footer>
 
 <script>
@@ -191,6 +191,7 @@ const CATS={
  trust:{n:'Process and trust',c:'#c6a5e0',d:'Numbered tabs: process steps with line drawings, then security and guardrail grids.'},
  integ:{n:'Integrations and proof',c:'#5fb8b0',d:'Copy with a CTA beside a logo grid, then a short trusted-by strip with real client logos.'},
  close:{n:'Dark close and CTA',c:'#ececed',d:'The ground turns black for the maker story, the main CTA and the footer.'},
+ contact:{n:'Contact page',c:'#f2a65a',d:'A separate page every demo button goes to: pitch and three promises on the left, the form on the right.'},
  nav:{n:'Navigation',c:'#6b6b72',d:'Floating pill nav that highlights the current section; footer repeats it.'}
 };
 
@@ -210,6 +211,7 @@ const WF={
  logos:[[4,10,10,3,'r'],[4,18,36,8,'t'],[4,29,30,8,'t'],[4,40,34,8,'t'],[52,14,42,3,'l'],[52,20,38,3,'l'],[52,30,42,3,'l'],[52,36,36,3,'l'],[52,56,16,12,'b'],[72,56,16,12,'b']],
  dark:[[4,8,42,84,'b'],[8,16,12,3,'r'],[8,24,30,6,'t'],[8,40,4,6,'a'],[14,41,22,3,'l'],[8,54,4,6,'a'],[14,55,22,3,'l'],[8,68,4,6,'a'],[14,69,22,3,'l'],[52,8,44,84,'b'],[56,18,12,6,'n'],[70,18,12,6,'n'],[84,18,10,6,'n'],[66,44,16,7,'n'],[56,72,9,6,'s'],[67,72,9,6,'s'],[78,72,9,6,'s']],
  cta:[[4,10,12,3,'r'],[4,18,40,8,'t'],[4,28,34,8,'t'],[4,42,36,3,'l'],[4,47,32,3,'l'],[4,58,16,7,'p'],[22,58,16,7,'n'],[56,6,36,56,'c'],[4,78,28,4,'l'],[36,78,28,4,'l'],[68,78,28,4,'l']],
+ contact:[[4,6,10,4,'t'],[84,6,12,3,'l'],[4,20,10,3,'r'],[4,26,40,9,'t'],[4,37,30,9,'t'],[4,50,36,3,'l'],[4,55,32,3,'l'],[4,64,22,34,'c'],[24,66,20,8,'b'],[26,78,20,8,'b'],[6,88,18,8,'b'],[52,18,44,74,'b'],[56,26,36,6,'s'],[56,36,36,6,'s'],[56,46,36,6,'s'],[56,56,36,16,'s'],[56,78,16,7,'p']],
  footer:[[4,30,10,8,'t'],[4,42,18,3,'l'],[50,32,8,3,'l'],[60,32,8,3,'l'],[70,32,8,3,'l'],[80,32,8,3,'l'],[90,32,6,3,'r'],[4,70,92,0.6,'l'],[4,80,16,3,'l']]
 };
 const wf=(k,ground)=>`<div class="wf ${ground||''}" aria-hidden="true">${(WF[k]||[]).map(r=>`<div class="${r[4]}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>`;
@@ -276,6 +278,9 @@ const K=[
  {n:19,cat:'close',subj:'Final call to action',top:25027,h:741,wf:'cta',g:'dark',hl:'Make AI Part of How Your Business Operates.',pat:'Copy and two buttons left, large orange sphere right, three-step strip below',
   items:['Buttons: Book a Kivo Demo (orange) · Talk to Uniparticle (outline)','Strip: 01 Understand the goal · 02 Execute the work · 03 Deliver the outcome'],
   why:'The sphere comes back at full orange as the last image, which bookends the hero.'},
+ {n:21,cat:'contact',subj:'Contact · /contact',top:0,h:0,wf:'contact',g:'light',hl:'Put Kivo to work on yours.',pat:'Own page: pitch left, form card right; every demo button links here',
+  items:['Logo and a "Back to Kivo" link only; no full nav','Eyebrow "Kivo × Uniparticle"; paragraph: "See Kivo in action... Book a live demo"','Three promise cards around the orange sphere: Live walkthrough on your domain · See agents run across your own systems · A reply from our team within one business day','Right: embedded HubSpot form (it did not load here, so its fields are not listed)','Bottom strip repeats 01 Understand the goal · 02 Execute the work · 03 Deliver the outcome'],
+  why:'One goal and no distractions. The three promises say what happens after you send the form, which lowers the cost of asking.'},
  {n:20,cat:'nav',subj:'Footer',top:25768,h:216,wf:'footer',g:'dark',hl:'Domain-Focused AI Execution Platform',pat:'Logo and tagline left, nav links right, copyright',
   items:['About, Capabilities, Domains, How It Works, Integrations, Request a demo (orange)','© 2026 Uniparticle'],
   why:'Minimal; repeats the nav and the CTA once more.'}
@@ -283,10 +288,10 @@ const K=[
 
 // Proposed Design Engineering sections, same pattern order
 const D=[
- {n:0,cat:'nav',subj:'Navigation',wf:'nav',hl:'Design Engineering · Product · Disciplines · How it works · Builder & Lite · Pricing · Start free',
-  items:['Floating graphite pill (bc-surface) with the DE mark at 26 px; the current section in bc-steel-blue-text','Primary button in bc-steel-blue: Start free, which opens P04 sign-in for a Basic Viewer account (decided 2026-12-16)'],src:'New; uses system-kit Button and NavItem'},
+ {n:0,cat:'nav',subj:'Navigation',wf:'nav',hl:'Design Engineering · Product · Disciplines · How it works · Builder & Lite · Book a demo',
+  items:['Floating graphite pill (bc-surface) with the DE mark at 26 px; the current section in bc-steel-blue-text','Primary button in bc-steel-blue: Book a demo, which opens the contact page (section 20)'],src:'New; uses system-kit Button and NavItem'},
  {n:1,cat:'hero',subj:'Hero · what it is',wf:'hero',hl:'Engineering work, from first question to finished quote.',
-  items:['Buttons under the paragraph: Start free (steel blue) and Book a demo (outline)','Paragraph: chat that knows your projects, files and standards, for mechanical, electrical, controls, software and manufacturing work','Panel 1: steel blue tile with tabs Mechanical, Electrical, Controls, Software, Manufacturing and the rotating 3D part','Panel 2: a request ("Quote a conveyor transfer for line 3") run through 5 step cards: Read the uploads, Size the motor, Draft the BOM, Build the schedule, Generate the quote','Panel 3: Dashboard card with one job (BC-Q-26014) moving Quoting to Sold, stage bars, "4 of 6 done"'],
+  items:['Buttons under the paragraph: Book a demo (steel blue) and Talk to Block Concepts (outline), both to the contact page','Paragraph: chat that knows your projects, files and standards, for mechanical, electrical, controls, software and manufacturing work','Panel 1: steel blue tile with tabs Mechanical, Electrical, Controls, Software, Manufacturing and the rotating 3D part','Panel 2: a request ("Quote a conveyor transfer for line 3") run through 5 step cards: Read the uploads, Size the motor, Draft the BOM, Build the schedule, Generate the quote','Panel 3: Dashboard card with one job (BC-Q-26014) moving Quoting to Sold, stage bars, "4 of 6 done"'],
   src:'P01 chat start, P03 conversation, P19 dashboard'},
  {n:2,cat:'story',subj:'Problem to solution',wf:'story',hl:'Stop digging through folders. Ask the project.',
   items:['Step 1 Upload the job: STEP, OBJ, photos, data sheets and manuals land in the project','Step 2 Ask the project: answers cite the drawing, manual or note they came from','Step 3 See it in 3D: the model opens in the viewer beside the chat','Step 4 Deliver the documents: process documents, schedules and customer quotes export from the same project'],
@@ -295,19 +300,19 @@ const D=[
   items:['Full P19 Dashboard in a window frame','Summary tiles on bc-surface-raised; rows grouped Sold, Quoting, Waiting with stage bars','Today row with the steel blue left edge'],
   src:'P19 dashboard'},
  {n:4,cat:'proof',subj:'Feature tour',wf:'bento',hl:'Everything an engineering job needs',
-  items:['Projects · Vault · Uploads','Project chat · Schedules and Gantt · Custom calculators','Process configuration · Exports and customer quotes · Collaborator mode (10 active viewers per Pro user)'],
+  items:['Projects · Vault · Uploads','Project chat · Schedules and Gantt · Custom calculators','Process configuration · Exports and customer quotes · Collaborator mode'],
   src:'P05, P05A, P06, P07, P09, P12'},
  {n:5,cat:'proof',subj:'Who it serves',wf:'orbit',hl:'Built for how engineers really work',
   items:['Composer in the middle: "Check this bracket against the 7332 process sheet, then update the BOM"','Floating cards: a STEP part, a motor data sheet, a PLC rung, a BOM row, a drawing sheet, a schedule bar'],
   src:'P01 composer, P08 viewer, P12 drawing sheet'},
  {n:6,cat:'spot',subj:'Capability · 3D designer',wf:'spot',hl:'Describe the part. Get the model.',
-  items:['Design extension: a chat-only 3D designer; models saved to the Vault','Columns: Describe it · Review it in 3D · Save it to the project','Label: extension, $600 per seat per year, after the MVP'],
+  items:['Design extension: a chat-only 3D designer; models saved to the Vault','Columns: Describe it · Review it in 3D · Save it to the project'],
   src:'P08 3D viewer and designer spec'},
  {n:7,cat:'spot',subj:'Capability · offline packages',wf:'spot',hl:'Hand over the whole project, offline.',
-  items:['Builder packages selected projects into a Lite zip; Lite opens it offline with a 3D viewer, document search and on-device chat, no login','Columns: Pick the projects · Build the package · Open it anywhere','Label: Builder extension, desktop only, $600 per seat per year; Lite is free'],
+  items:['Builder packages selected projects into a Lite zip; Lite opens it offline with a 3D viewer, document search and on-device chat, no login','Columns: Pick the projects · Build the package · Open it anywhere'],
   src:'P17 Builder, P16 Lite'},
  {n:8,cat:'spot',subj:'Capability · collaborators',wf:'spot',hl:'Bring in the people who need to see it.',
-  items:['Invite viewers to view, comment and ask questions on a project; their chat is paid from the owner\'s wallet','Columns: Invite a viewer · They ask the project · You stay in control (activate and deactivate)'],
+  items:['Invite viewers to view, comment and ask questions on a project','Columns: Invite a viewer · They ask the project · You stay in control (activate and deactivate)'],
   src:'P06 workspace, P15 account settings'},
  {n:9,cat:'spot',subj:'Capability · on your phone',wf:'spot',hl:'The job site is not at your desk.',
   items:['Phone running P02: hero, action cards, project rows, dock','Columns: Check a job · Ask from the floor · Snap a photo into the project'],
@@ -322,11 +327,11 @@ const D=[
   items:['Tab 01: four step cards with steel blue line drawings in the drawing-sheet style','Footnote: works with the files you already have; no CAD system to replace'],
   src:'P07, P03, P08, P12'},
  {n:13,cat:'trust',subj:'Your data',wf:'tabs',hl:'Your files stay yours',
-  items:['Tab 02: engineering file types only, no public download links, viewers need an account','Lapsed plans go read-only, then files are deleted with notice','Lite never uploads anything'],
+  items:['Tab 02: engineering file types only, no public download links, viewers need an account','Lite never uploads anything'],
   src:'App Plan risks table (loss controls) and 3.2'},
- {n:14,cat:'trust',subj:'Pricing',wf:'tabs',hl:'Start free. Pay for what you use.',
-  items:['Tab 03 (Kivo has no pricing; this replaces Guardrails)','Basic Viewer $0 · Starter $20 / year · Pro $30 / user / month · Team $50 / user / month (live from year 2)','Extensions: Design and Builder $600 / seat / year; Lite free','Usage from a prepaid wallet'],
-  src:'Docpack product table; SBA Word plan wins on any difference'},
+ {n:14,cat:'trust',subj:'Engineers in charge',wf:'tabs',hl:'Your engineers stay in charge',
+  items:['Tab 03, the counterpart of Kivo\'s Guardrails','Answers point to the drawing, manual or note they came from','Quotes and process documents are drafts until someone exports them','Viewers see only the projects shared with them, and you turn them on and off'],
+  src:'P06 workspace, P12 exports, P15 account settings'},
  {n:15,cat:'integ',subj:'Files and tools',wf:'sdk',hl:'Works with the files you already have',
   items:['Grid of file types rather than brand logos: STEP, OBJ, photos, data sheets, manuals, GLB (Lite)','CTA: Talk to us about Builder'],
   src:'App Plan uploads row'},
@@ -337,36 +342,39 @@ const D=[
   items:['Ground drops to bc-backdrop','Panel 1: Block Concepts, the engineering work behind it','Panel 2: Chat + Projects + Vault + 3D + Builder, over "the files and tools you already use"'],
   src:'App Plan tech stack (AI provider: Anthropic Claude)'},
  {n:18,cat:'close',subj:'Final call to action',wf:'cta',hl:'Put your next job in Design Engineering.',
-  items:['Buttons: Start free (steel blue) · Book a demo (outline)','Large 3D part on the right, the same one as the hero','Strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
-  src:'P04 sign-in follows the Start free button'},
+  items:['Buttons: Book a demo (steel blue) · Talk to Block Concepts (outline)','Large 3D part on the right, the same one as the hero and the contact page','Strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
+  src:'Both buttons open the contact page'},
+ {n:20,cat:'contact',subj:'Contact page',wf:'contact',hl:'See it run on your own projects.',
+  items:['Mark and a "Back to Design Engineering" link only','Eyebrow "Design Engineering × Block Concepts"; one paragraph on booking a live walkthrough','Three promise cards around the 3D part: A walkthrough on your own files · Watch a quote built from a real job · A reply within [response time]','Form card on bc-surface with bc-field inputs: name, company, work email, discipline (Mechanical, Electrical, Controls, Software, Manufacturing), what you want to see; Send request in bc-steel-blue','After sending: a confirmation in the same card, no page change','Bottom strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
+  src:'New page; form built from system-kit fields and Button. Needs somewhere to send requests (question 5)'},
  {n:19,cat:'nav',subj:'Footer',wf:'footer',hl:'Design Engineering · designengineering.ai',
-  items:['Product, Disciplines, How it works, Builder & Lite, Pricing, Help','© 2026 Block Concepts LLC'],
+  items:['Product, Disciplines, How it works, Builder & Lite, Help, Book a demo','© 2026 Block Concepts LLC'],
   src:'P22 help for the Help link'}
 ];
 
 const LOOK=[
  ['Ground','White, then warm sand, cool grey for the domains, near-black #0e0d0c for the close','Graphite all the way (bc-canvas, bc-surface). The close drops to bc-backdrop. The one light island is bc-field, for the demo composer'],
  ['Accent','One orange, about #ff5a1f: CTA, eyebrows, active nav, chart fills','Steel Blue only: bc-steel-blue fill on the CTA and stage bars, bc-steel-blue-text for eyebrows and links'],
- ['Type','Atyp Display Light at very large sizes; headlines in two tones (black first line, grey second)','Overpass ExtraBold uppercase for section headlines, Overpass for copy, Overpass Mono for eyebrows and numbers. Two-tone headlines would break the one-colour rule (question 2)'],
+ ['Type','Atyp Display Light at very large sizes; headlines in two tones (black first line, grey second)','Overpass ExtraBold uppercase for section headlines, Overpass for copy, Overpass Mono for eyebrows and numbers. Two-tone headlines would break the one-colour rule (question 1)'],
  ['Recurring motif','A faceted 3D sphere, recoloured per section and per market','A 3D part (bracket or gear) rendered in the P08 viewer, turned or exploded per section'],
  ['Visuals','Product UI mock-ups and phones only; no photos of people','Our prototype pages P01 to P22, shown in window and phone frames'],
- ['Motion','Pinned scroll story, auto-running agent demo, pinned horizontal scroller','Design system allows colour and border transitions only; the promo page needs a decision (question 3)'],
+ ['Motion','Pinned scroll story, auto-running agent demo, pinned horizontal scroller','Design system allows colour and border transitions only; the promo page needs a decision (question 2)'],
  ['Rhythm','Dense section, then a breather (orbit, hub), then dense again','Keep the same rhythm']
 ];
 
 const QS=[
- ['1. Show prices','Put the pricing tab on the page, or keep prices for a separate page?'],
- ['2. Headline style','Keep the design system\'s ExtraBold uppercase, or allow a lighter marketing headline like Kivo\'s?'],
- ['3. Motion','Allow pinned scroll and an auto-running demo on the promo page only, with reduced motion turned off?'],
- ['4. Motif','Which part should be the recurring 3D object? A Block Concepts part would be best if one can be shown.'],
- ['5. Discipline tiles','Six real tasks per discipline for section 11: want me to draft them from the prompt cards for you to edit?']
+ ['1. Headline style','Keep the design system\'s ExtraBold uppercase, or allow a lighter marketing headline like Kivo\'s?'],
+ ['2. Motion','Allow pinned scroll and an auto-running demo on the promo page only, with reduced motion turned off?'],
+ ['3. Motif','Which part should be the recurring 3D object? A Block Concepts part would be best if one can be shown.'],
+ ['4. Discipline tiles','Six real tasks per discipline for section 11: want me to draft them from the prompt cards for you to edit?']
 ];
+QS.push(['5. Contact form','Where should demo requests go: an email address, or a CRM such as HubSpot like Kivo uses? And what reply time can we promise?']);
 
 const total=26000;
 document.getElementById('strip').innerHTML=K.filter(s=>s.h>0).map(s=>`<a class="seg" href="#k${s.n}"><i style="background:${CATS[s.cat].c};width:${Math.max(6,Math.round(s.h/4500*100))}%"></i><span>${s.n}. ${esc(s.subj)}</span><em>${Math.round(s.h/900*10)/10} scr</em></a>`).join('');
 document.getElementById('legend').innerHTML=Object.values(CATS).map(c=>`<span style="--c:${c.c}">${esc(c.n)}</span>`).join('');
 
-const order=['nav','hero','story','proof','spot','vert','trust','integ','close'];
+const order=['nav','hero','story','proof','spot','vert','trust','integ','close','contact'];
 const groups=(arr,kind)=>order.map(k=>{
  const list=arr.filter(s=>s.cat===k); if(!list.length) return '';
  const c=CATS[k];
