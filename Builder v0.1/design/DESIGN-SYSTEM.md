@@ -117,3 +117,4 @@ The Block Concepts Word-document tokens (light theme, 2px and 4px corners, Aptos
 - [stated] 2026-12-16: The contact page promises a reply within one business day.
 - [stated] 2026-12-16: Promo site headlines keep the design system style: Overpass ExtraBold uppercase in one colour. No lighter or two-tone marketing headline like Kivo's.
 - [stated] 2026-12-16: The promo site may use more motion than the app: a pinned scroll story, an auto-running hero demo and a pinned sideways scroller. The app keeps colour and border transitions only. Draft (not yet approved by Grant): promo motion stops when the visitor has reduced motion turned on, as the app rule already says.
+- [stated] 2026-12-16: The recurring 3D object on the promo site is the palletizer retrofit cell from the P08 viewer, in the hero, the discipline hub, the final call to action and the contact page.
