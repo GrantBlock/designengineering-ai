@@ -21,27 +21,20 @@ const BANNED = [[/\bPro\b/, 'Pro'], [/\bStarter\b/, 'Starter'], [/\bTurbo\b/, 'T
 
 // The abbreviated prototype set. Full set is section 5 of the build plan.
 const SHOTS = [
-  { file: 'p03-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot, answer with sources', crop: '.de-shell-main', section: '1 Hero panel 3 (maintenance); 2 Story step 2' },
-  { file: 'p19-week', page: 'P19-dashboard/index.html', state: 'Week 46', crop: '.de-shell-main', section: '1 Hero panel 2' },
-  { file: 'p19-full', page: 'P19-dashboard/index.html', state: 'Week 46, whole window', crop: null, section: '3 Product window' },
-  { file: 'p07-upload', page: 'P07-upload-flow/index.html', state: 'All uploads, upload tray open', crop: null, section: '2 Story step 1' },
-  { file: 'p08-viewer', page: 'P08-3d-viewer/index.html', state: 'Palletizer retrofit cell with chat', crop: null, section: '2 Story step 3; 7 Versions: Design Engineering' },
-  { file: 'p06-exports', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=3', state: 'Palletizer retrofit, Exports tab', crop: null, section: '2 Story step 4' },
-  { file: 'p17-builder', page: 'P17-builder/index.html', state: 'Builder, package steps', crop: null, section: '7 Versions: Builder for integrators' },
-  { file: 'p16-lite', page: 'P16-lite/index.html', state: 'Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)', crop: null, section: '7 Versions: Lite for technicians', before: async pg => { await pg.addStyleTag({ content: '.l-phone{display:none!important}' }); } },
-  { file: 'p05-projects', page: 'P05-projects/index.html', state: 'Projects list with stages', crop: '.de-shell-main', section: '4 Feature grid: Projects; 16 Proof' },
-  { file: 'p09-vault', page: 'P09-vault/index.html', state: 'Vault, all items', crop: '.de-shell-main', section: '4 Feature grid: Vault' },
-  { file: 'p09-calcs', page: 'P09-vault/index.html', state: 'Vault, Calculators tab', crop: '.de-shell-main', section: '4 Feature grid: Custom calculators', before: async pg => { await pg.locator('button:has-text("Calculators")').first().click(); } },
-  { file: 'p06-specs', page: 'P06-project-workspace/index.html?project=BC-Q-26041', state: 'Palletizer retrofit, Specifications', crop: '.de-shell-main', section: '4 Feature grid: Process configuration' },
-  { file: 'p06-schedule', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=4', state: 'Palletizer retrofit, Schedule (Gantt)', crop: '.de-shell-main', section: '4 Feature grid: Schedules and Gantt' },
-  { file: 'p06-layout', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=2', state: 'Palletizer retrofit, Layout', crop: '.de-shell-main', section: '12 Process tab' },
-  { file: 'p15-team', page: 'P15-account-settings/index.html#team', state: 'Settings, Team (redacted)', crop: null, section: '4 Feature grid: Collaborator mode; 8 Collaborators; 14 Engineers in charge' },
-  { file: 'p03-sources', page: 'P03-chat-conversation/index.html', state: 'Sources panel of the gearbox answer', crop: '.p3-side', section: '14 Engineers in charge' },
-  { file: 'p01-composer', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat composer', crop: 'composer', section: '5 Who it serves' },
-  { file: 'p08-phone', page: 'P08-3d-viewer/index.html', state: '3D designer, phone', crop: null, section: '6 3D designer spotlight', phone: true },
-  { file: 'p06-phone', page: 'P06-project-workspace/index.html?project=BC-Q-26041', state: 'Project, phone', crop: null, section: '9 On your phone', phone: true },
-  { file: 'p19-phone', page: 'P19-dashboard/index.html', state: 'Weekly view, phone', crop: null, section: '9 On your phone', phone: true },
-  { file: 'p02-phone', page: 'P02-chat-start-mobile/Design_Engineering_Mobile.html', state: 'Chat start, phone', crop: null, section: '7 Versions: mobile app for technicians; 9 On your phone', phone: true },
+  // Hero demo (design feedback 2026-12-16): the gearbox story in four steps.
+  { file: 'd1-upload', page: 'P07-upload-flow/index.html', state: 'Palletizer retrofit, Data sheets folder with the GB-220 data sheet (upload tray closed)', crop: null, section: '1 Hero demo: Upload; 2 How it works: Upload', before: async pg => { await pg.locator('[aria-label="Close"]').last().click().catch(() => {}); await pg.locator('text=Data sheets').first().click(); } },
+  { file: 'd2-ask', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat, "The gearbox keeps running hot." typed in the composer', crop: null, section: '1 Hero demo: Ask', before: async pg => { await pg.locator('textarea').first().fill('The gearbox keeps running hot.'); } },
+  { file: 'd3-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot: answer citing GB-220 data sheet page 14, drive load and service factor', crop: null, section: '1 Hero demo: Answer' },
+  { file: 'd4-deliver', page: 'P19-dashboard/index.html', state: 'Weekly view, Update assistant with the GB-220 finding typed in (text from the P03 answer)', crop: null, section: '1 Hero demo: Deliver', before: async pg => { await pg.locator('text=Update assistant').first().click(); await pg.locator('textarea').first().fill('GB-220 checked against drive load and 1.5 service factor. Torque OK; shaft load margin 4.7 percent. Next: check oil level and sprocket pitch diameter.'); } },
+  { file: 'p03-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot, answer with sources', crop: '.de-shell-main', section: '2 How it works: Ask' },
+  { file: 'p08-viewer', page: 'P08-3d-viewer/index.html', state: 'Palletizer retrofit cell with chat', crop: null, section: '2 How it works: Design; 3 3D designer; 4 Apps: web' },
+  { file: 'p06-exports', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=3', state: 'Palletizer retrofit, Exports tab', crop: null, section: '2 How it works: Deliver' },
+  { file: 'p17-builder', page: 'P17-builder/index.html', state: 'Builder, package steps', crop: null, section: '4 Apps: Builder' },
+  { file: 'p16-lite', page: 'P16-lite/index.html', state: 'Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)', crop: null, section: '4 Apps: Lite', before: async pg => { await pg.addStyleTag({ content: '.l-phone{display:none!important}' }); } },
+  { file: 'p05-projects', page: 'P05-projects/index.html', state: 'Projects list with stages', crop: '.de-shell-main', section: '7 Built at Block Concepts' },
+  { file: 'p01-composer', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat composer', crop: 'composer', section: '5 Disciplines' },
+  { file: 'p08-phone', page: 'P08-3d-viewer/index.html', state: '3D designer, phone', crop: null, section: '3 3D designer', phone: true },
+  { file: 'p02-phone', page: 'P02-chat-start-mobile/Design_Engineering_Mobile.html', state: 'Chat start, phone', crop: null, section: '4 Apps: mobile', phone: true },
 ];
 
 async function serve(ctx) {
@@ -148,8 +141,10 @@ function syncRender() {
   const manifest = [];
   const problems = [];
   const placeholders = new Set();
+  const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 
   for (const s of SHOTS) {
+    if (only.length && !only.includes(s.file)) continue;
     const ctx = await browser.newContext(s.phone ? { ...devices['iPhone 15'] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
     await serve(ctx);
     const pg = await ctx.newPage();
@@ -179,6 +174,12 @@ function syncRender() {
     await ctx.close();
   }
 
+  if (only.length) {
+    // Partial run: shots and checks only; shots.json and the contact sheet are rebuilt by a full run.
+    await browser.close();
+    if (problems.length) { console.error('\nCHECK FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
+    return console.log('\nCheck passed for ' + only.join(', '));
+  }
   manifest.push(...await turntable(browser));
   console.log('shot cell, cell-turn');
 
