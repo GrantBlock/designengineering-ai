@@ -427,9 +427,63 @@ Heat is more likely from the thin margin on shaft load and the 1,450 rpm input t
 </div>
 <div class="p3-sheet" id="sheet" hidden role="dialog" aria-label="Source"><div class="p3-sheet-h"><span class="de-prompt-cat">Vault</span><button class="de-iconbtn" id="sheetx" aria-label="Close"><svg class="de-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="p3-src-body"><span class="p3-src-t" id="st"></span><span class="p3-src-m" id="sm"></span><span class="p3-src-q" id="sq"></span></div></div>
 <div class="p3-mdock"><div class="de-composer-mobile"><button class="de-iconbtn" aria-label="Attach"><svg class="de-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3L14.5 7"/></svg></button><input id="mi" placeholder="Reply" aria-label="Message"><button class="de-iconbtn de-iconbtn-send" id="ms" disabled aria-label="Send"><svg class="de-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div><div class="de-tabbar"><button class="de-tab"><svg class="de-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New chat</span></button><button class="de-tab is-active"><svg class="de-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg><span>Recents</span></button><button class="de-tab"><svg class="de-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg><span>Dashboard</span></button><button class="de-tab"><svg class="de-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>More</span></button></div></div>
+<script>/* de-p3-convos: sample conversations by ?chat= (promo story, 2026-12-16) */
+(function(){var Q=new URLSearchParams(location.search),c=Q.get('chat');
+ function ico(d){return '<svg class="de-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+ var DOC='<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',IMG='<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',CUBE='<path d="M12 3l8 4.5v9L12 21l-4-2.2-4-2.3v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',GO='<path d="M7 17L17 7M9 7h8v8"/>';
+ function file(k,n,m){return '<span class="p3-file">'+ico(k==='img'?IMG:k==='cube'?CUBE:DOC)+'<span>'+n+'</span><span class="de-kbd">'+m+'</span></span>'}
+ function cite(n){return ' <button class="p3-cite" data-src="'+n+'" aria-label="Source '+n+'">'+n+'</button>'}
+ var ACT='<div class="p3-actions">'+['Copy','Good answer','Bad answer','Regenerate'].map(function(l,i){return '<button class="de-iconbtn de-iconbtn-sm" aria-label="'+l+'">'+ico(['<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>','<path d="M7 11l5-5 5 5M12 6v13"/>','<path d="M7 13l5 5 5-5M12 18V5"/>','<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/>'][i])+'</button>'}).join('')+'</div>';
+ function you(t,files){return '<div class="de-msg is-user"><span class="de-label">You</span><div class="de-msg-body">'+t+'</div>'+(files?'<div class="p3-files">'+files+'</div>':'')+'</div>'}
+ function ai(h,act){return '<div class="de-msg"><span class="de-label">[Assistant name]</span><div class="de-msg-body p3-answer">'+h+'</div>'+(act?ACT:'')+'</div>'}
+ function srcs(S){return '<div class="p3-sources"><span class="de-label">Sources</span><div class="p3-srcrow">'+Object.keys(S).map(function(k){return '<button class="p3-srccard" data-src="'+k+'"><span class="p3-src-n">'+k+'</span><span class="p3-srccard-t">'+S[k].t+'</span><span class="p3-src-m">'+S[k].m+'</span></button>'}).join('')+'</div></div>'}
+ function card(t,m,id){return '<a class="p3-srccard" id="'+id+'" href="#" style="display:flex;margin-top:14px;max-width:420px;text-decoration:none;color:inherit"><span class="p3-src-n">'+ico(DOC)+'</span><span class="p3-srccard-t">'+t+'</span><span class="p3-src-m">'+m+'</span></a>'}
+ function list(a){return '<ul class="p3-list">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+ var C={
+ 'Remount bracket for mk conveyor':{pid:'BC-Q-26031',meta:'Mechanical',chip:'transfer-bracket-rev-B.step',
+  S:{'1':{c:'Uploads',t:'Transfer bracket, rev A',m:'Dorner mount · Mounting face',q:'Two M8 bolts into the Dorner side rail T-slot, 50 mm apart. Plate is 6 mm steel.'},
+     '2':{c:'Uploads',t:'mk conveyor mounting data sheet',m:'Page 4 · Side profile slots',q:'Side profile takes M8 T-nuts in a 10 mm slot. Slot centerline sits 20 mm below the belt top.'},
+     '3':{c:'Vault',t:'Bracket load check',m:'Calc · 2 Nov · Rev A',q:'6 mm plate, 40 kg transfer load at 2 g. Safety factor 2.6 against yield.'}},
+  html:function(S){return you('This bracket mounts the transfer to a Dorner conveyor. Redesign it to mount the new mk conveyor, same belt height.',file('cube','transfer-bracket-dorner-rev-A.step','STEP · 3.4 MB')+file('doc','mk-conveyor-mounting.pdf','PDF · 1.6 MB')+file('img','transfer-gap-photo.jpg','JPG · 1.2 MB'))+
+   ai('I compared the rev A bracket with the mk mounting data sheet. The plate can stay. The hole pattern and standoff change.<div class="p3-h">What changes</div>'+list([
+    'Rev A bolts into the Dorner side rail T-slot with two M8 bolts, 50 mm apart'+cite(1)+'.',
+    'The mk side profile takes M8 T-nuts in a 10 mm slot, 20 mm lower than the Dorner slot (A)'+cite(2)+'.',
+    'Slot the mounting holes 12 mm long so the bracket can be set on site (A).',
+    'Raise the standoff 20 mm to keep the belt height at 900 mm (A)'+cite(2)+'.',
+    'Keep the 6 mm plate. The load check still gives a safety factor above 2.0'+cite(3)+'.'])+
+    '<div class="p3-h">Next</div>I can save this as rev B, show it beside rev A in 3D and draft the install document.'+srcs(S),true)+
+   you('Do it. Put rev B beside rev A and draft the install document.')+
+   ai('Rev B is saved to the project. It is in the 3D view beside rev A, and the install document is in Exports for your review.'+card('Transfer bracket, rev B','Install document · Draft · Exports','p3-out'),true)}},
+ 'Gearbox keeps running hot':{pid:'BC-Q-26048',meta:'Maintenance',chip:'motor-nameplate.jpg',
+  S:{'1':{c:'Uploads',t:'GB-220 manufacturer manual',m:'Page 31 · Operating temperature',q:'Housing temperature above 80 °C points to low oil, wrong oil grade or overload from the drive side.'},
+     '2':{c:'Uploads',t:'GB-220 manufacturer manual',m:'Page 34 · Lubrication',q:'Fill with ISO VG 220 gear oil to the center of the sight glass.'},
+     '3':{c:'Uploads',t:'GB-220 manufacturer manual',m:'Page 12 · Installation',q:'Align the input coupling within 0.1 mm. Misalignment loads the input shaft bearings.'}},
+  html:function(S){return you('The gearbox keeps running hot.',file('doc','GB-220-manufacturer-manual.pdf','PDF · 8.2 MB')+file('img','gearbox-GB-220-housing.jpg','JPG · 2.1 MB'))+
+   ai('The manual lists three causes for a hot housing. The photo shows oil at the sight glass, so check the motor side next.<div class="p3-h">From the manual</div>'+list([
+    'Above 80 °C, look at oil level, oil grade and drive-side overload'+cite(1)+'.',
+    'The oil should be ISO VG 220, filled to the sight glass center'+cite(2)+'.',
+    'Input coupling alignment should be within 0.1 mm'+cite(3)+'.'])+
+    '<div class="p3-h">Check the motor</div>'+list(['Measure motor current and compare it with the nameplate.','Check the coupling alignment between the motor and the gearbox.'])+srcs(S),true)+
+   you('Tech findings: motor drawing 9.6 A against 8.2 A on the nameplate. Coupling is 0.5 mm out.')+
+   ai('That points to the coupling. 0.5 mm is five times the manual limit, and it loads the motor'+cite(3)+'. Realign it, then measure current and housing temperature again.<div class="p3-h">Report</div>I drafted a findings report with the readings, the cause and the fix. It is saved to the project.'+card('Gearbox GB-220 findings report','Report · Draft · Saved to project','p3-out'),true)}}
+ };
+ var X=C[c];if(!X)return;
+ var m=document.querySelector('.p3-msgs');if(m)m.innerHTML=X.html(X.S);
+ var n=Object.keys(X.S).length;
+ var tg=document.querySelector('.p3-title .de-tag');if(tg)tg.textContent=n+' sources';
+ var st=document.querySelector('.p3-side .de-tag');if(st)st.textContent=n+' in this answer';
+ var sl=document.querySelector('.p3-srclist');if(sl)sl.innerHTML=Object.keys(X.S).map(function(k){var s=X.S[k];return '<li class="p3-src" id="src-'+k+'" tabindex="0" data-src="'+k+'"><span class="p3-src-n">'+k+'</span><div class="p3-src-body"><span class="de-prompt-cat">'+s.c+'</span><span class="p3-src-t">'+s.t+'</span><span class="p3-src-m">'+s.m+'</span><span class="p3-src-q">'+s.q+'</span></div><span class="p3-src-go" aria-hidden="true">'+ico(GO)+'</span></li>'}).join('');
+ var pb=[].filter.call(document.querySelectorAll('.de-composer-bar .de-btn'),function(x){return /^BC-Q-/.test(x.textContent.trim())})[0];if(pb)pb.lastChild.textContent=X.pid;
+ var me=document.querySelector('.de-composer-meta');if(me)me.textContent=X.meta;
+ var ch=document.querySelector('#chips .p3-chip span');if(ch)ch.textContent=X.chip;var rm=document.getElementById('rm');if(rm)rm.setAttribute('aria-label','Remove '+X.chip);
+ var o=document.getElementById('p3-out');if(o)o.addEventListener('click',function(e){e.preventDefault();location.href=X.pid==='BC-Q-26031'?'../P06-project-workspace/index.html?project='+X.pid+'#exports':'../P06-project-workspace/index.html?project='+X.pid});
+ if(!Q.get('project')){var u=new URL(location.href);u.searchParams.set('project',X.pid);history.replaceState(null,'',u)}
+ window.P3D={};Object.keys(X.S).forEach(function(k){window.P3D[k]=X.S[k]});
+})();
+</script>
 <script>
 (function(){
- var D={"1":{t:"Gearbox GB-220 data sheet",m:"Rev C · page 14 · Output shaft loads",q:"Max radial load at 1,500 rpm is 3,200 N at the shaft center. Axial load is limited to 1,100 N."},"2":{t:"BC-Q-26041 conveyor spec",m:"Rev B · section 4.2 · Drive",q:"Drive sized for 600 kg pallets at 0.35 m/s with a 1.5 service factor."},"3":{t:"Motor M-4410 data sheet",m:"Rev A · page 3 · Ratings",q:"Rated 4.0 kW, 1,450 rpm, IE3, with a 1.15 service factor on 480 V."}};
+ var D=window.P3D||{"1":{t:"Gearbox GB-220 data sheet",m:"Rev C · page 14 · Output shaft loads",q:"Max radial load at 1,500 rpm is 3,200 N at the shaft center. Axial load is limited to 1,100 N."},"2":{t:"BC-Q-26041 conveyor spec",m:"Rev B · section 4.2 · Drive",q:"Drive sized for 600 kg pallets at 0.35 m/s with a 1.5 service factor."},"3":{t:"Motor M-4410 data sheet",m:"Rev A · page 3 · Ratings",q:"Rated 4.0 kW, 1,450 rpm, IE3, with a 1.15 service factor on 480 V."}};
  var cites=[].slice.call(document.querySelectorAll('.p3-cite,.p3-srccard')),items=[].slice.call(document.querySelectorAll('.p3-src'));
  function pick(n){cites.concat(items).forEach(function(e){e.classList.toggle('is-on',e.dataset.src===n)});
   if(matchMedia('(max-width:760px)').matches){var d=D[n];st.textContent=d.t;sm.textContent=d.m;sq.textContent=d.q;sheet.hidden=false}}

@@ -1,46 +1,70 @@
 {
-  "built": "2026-12-16T20:41:58.986Z",
+  "built": "2026-12-16T22:35:16.725Z",
   "source": "design/exports at HEAD",
   "shots": [
     {
       "file": "d1-upload.webp",
-      "page": "P07-upload-flow/index.html",
-      "state": "Palletizer retrofit, Data sheets folder with the GB-220 data sheet (upload tray closed)",
+      "page": "P07-upload-flow/index.html?project=BC-Q-26048&quiet=1",
+      "state": "Gearbox GB-220, Manuals folder with the manufacturer manual",
       "crop": "full window",
       "size": "2880x1800",
-      "section": "1 Hero demo: Upload; 2 How it works: Upload"
+      "section": "1 Hero demo: Upload"
     },
     {
       "file": "d2-ask.webp",
-      "page": "P01-chat-start-desktop/Design_Engineering_App.html",
-      "state": "New chat, \"The gearbox keeps running hot.\" typed in the composer",
+      "page": "P01-chat-start-desktop/Design_Engineering_App.html?project=BC-Q-26048",
+      "state": "New chat in Gearbox GB-220, \"The gearbox keeps running hot.\" typed in the composer",
       "crop": "full window",
       "size": "2880x1800",
       "section": "1 Hero demo: Ask"
     },
     {
       "file": "d3-answer.webp",
-      "page": "P03-chat-conversation/index.html",
-      "state": "Gearbox running hot: answer citing GB-220 data sheet page 14, drive load and service factor",
+      "page": "P03-chat-conversation/index.html?chat=Gearbox%20keeps%20running%20hot",
+      "state": "Answer from the manual, asks to check the motor",
       "crop": "full window",
       "size": "2880x1800",
       "section": "1 Hero demo: Answer"
     },
     {
       "file": "d4-deliver.webp",
-      "page": "P19-dashboard/index.html",
-      "state": "Weekly view, Update assistant with the GB-220 finding typed in (text from the P03 answer)",
+      "page": "P03-chat-conversation/index.html?chat=Gearbox%20keeps%20running%20hot",
+      "state": "Technician findings and the drafted findings report",
       "crop": "full window",
       "size": "2880x1800",
-      "section": "1 Hero demo: Deliver"
+      "section": "1 Hero demo: Deliver; 8 Closing"
     },
     {
-      "file": "p03-answer.webp",
-      "page": "P03-chat-conversation/index.html",
-      "state": "Gearbox running hot, answer with sources",
+      "file": "b1-upload.webp",
+      "page": "P07-upload-flow/index.html?project=BC-Q-26031&quiet=1",
+      "state": "Conveyor transfer bracket, CAD folder with the rev A bracket",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 How it works: Upload"
+    },
+    {
+      "file": "b2-ask.webp",
+      "page": "P03-chat-conversation/index.html?chat=Remount%20bracket%20for%20mk%20conveyor",
+      "state": "Redesign request and answer with sources",
       "crop": ".de-shell-main",
       "size": "2292x1760",
       "section": "2 How it works: Ask"
+    },
+    {
+      "file": "b3-design.webp",
+      "page": "P08-3d-viewer/index.html?project=BC-Q-26031",
+      "state": "Rev B bracket beside rev A in 3D",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 How it works: Design"
+    },
+    {
+      "file": "b4-deliver.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26031&tab=3",
+      "state": "Exports, rev B install document",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 How it works: Deliver"
     },
     {
       "file": "p08-viewer.webp",
@@ -48,15 +72,7 @@
       "state": "Palletizer retrofit cell with chat",
       "crop": "full window",
       "size": "2880x1800",
-      "section": "2 How it works: Design; 3 3D designer; 4 Apps: web"
-    },
-    {
-      "file": "p06-exports.webp",
-      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=3",
-      "state": "Palletizer retrofit, Exports tab",
-      "crop": "full window",
-      "size": "2880x1800",
-      "section": "2 How it works: Deliver"
+      "section": "3 3D designer; 4 Apps: web"
     },
     {
       "file": "p17-builder.webp",

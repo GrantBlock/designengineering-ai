@@ -544,6 +544,9 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
   [].forEach.call(document.querySelectorAll('.de-topbar-actions .de-btn'),function(b){if(/Download/.test(b.textContent))b.addEventListener('click',function(){window.open(RD.page,'_blank','noopener')})});
   REF='<span class="p8-chip-ref">'+ico('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>')+'<span style="padding-top:2px">'+PID+' cell render · Vault</span></span>';
   msgs=[{u:1,t:'Open the 3D render of the '+NAME.toLowerCase()+' cell.',ref:1},{u:0,t:'Here is the '+NAME+' cell. Open Parts to hide or pick a part, or describe a change and I will add it as an alternative.'}];
+  if(PID==='BC-Q-26031'){document.querySelector('.p8-file h1').textContent='Transfer bracket, rev B';
+   REF='<span class="p8-chip-ref">'+ico('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>')+'<span style="padding-top:2px">transfer-bracket-rev-B.step · Uploads</span></span>';
+   msgs=[{u:1,t:'Show rev B beside rev A. Rev B mounts the mk conveyor, rev A the Dorner.',ref:1},{u:0,t:'Rev B is in blue on the mk conveyor, shown in wireframe. The standoff is 20 mm taller and the holes are slotted, so the belt stays at 900 mm (A). Open Parts to compare it with rev A.'}]}
   parts.length=0;sel=0;bodies={};gmn=[0,0,0];gmx=[0,0,0];var S=null,T=null,home=null,dist0=1,MAT={brushed_aluminum:'Brushed aluminum (A)',robot_gray:'Painted steel, light gray (A)',matte_gray:'Painted steel, gray (A)',charcoal:'Painted steel, charcoal (A)',rubber:'Rubber (A)',polycarbonate:'Polycarbonate guard (A)'};
   function label(n){n=n.replace(/_\d+$/,'').replace(/_/g,' ');return n.charAt(0).toUpperCase()+n.slice(1)}
   function mm(v){return Math.round(v*1000)}
