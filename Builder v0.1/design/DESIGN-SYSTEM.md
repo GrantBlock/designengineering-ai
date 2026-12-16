@@ -116,3 +116,4 @@ The Block Concepts Word-document tokens (light theme, 2px and 4px corners, Aptos
 - [stated] 2026-12-16: Contact page demo requests are emailed to Grant, not sent to a CRM. The address is kept in server settings, never in the page. Draft (not yet approved by Grant): a Cloudflare Worker sends the email.
 - [stated] 2026-12-16: The contact page promises a reply within one business day.
 - [stated] 2026-12-16: Promo site headlines keep the design system style: Overpass ExtraBold uppercase in one colour. No lighter or two-tone marketing headline like Kivo's.
+- [stated] 2026-12-16: The promo site may use more motion than the app: a pinned scroll story, an auto-running hero demo and a pinned sideways scroller. The app keeps colour and border transitions only. Draft (not yet approved by Grant): promo motion stops when the visitor has reduced motion turned on, as the app rule already says.
