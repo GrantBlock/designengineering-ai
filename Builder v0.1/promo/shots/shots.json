@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-16T04:26:23.321Z",
+  "built": "2026-12-16T17:10:31.443Z",
   "source": "design/exports at HEAD",
   "shots": [
     {
@@ -40,7 +40,7 @@
       "state": "Palletizer retrofit cell with chat",
       "crop": "full window",
       "size": "2880x1800",
-      "section": "2 Story step 3"
+      "section": "2 Story step 3; 7 Versions: Design Engineering"
     },
     {
       "file": "p06-exports.webp",
@@ -49,6 +49,22 @@
       "crop": "full window",
       "size": "2880x1800",
       "section": "2 Story step 4"
+    },
+    {
+      "file": "p17-builder.webp",
+      "page": "P17-builder/index.html",
+      "state": "Builder, package steps",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "7 Versions: Builder for integrators"
+    },
+    {
+      "file": "p16-lite.webp",
+      "page": "P16-lite/index.html",
+      "state": "Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "7 Versions: Lite for technicians"
     },
     {
       "file": "p02-phone.webp",

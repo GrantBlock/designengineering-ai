@@ -25,8 +25,10 @@ const SHOTS = [
   { file: 'p19-week', page: 'P19-dashboard/index.html', state: 'Week 46', crop: '.de-shell-main', section: '1 Hero panel 2' },
   { file: 'p19-full', page: 'P19-dashboard/index.html', state: 'Week 46, whole window', crop: null, section: '3 Product window' },
   { file: 'p07-upload', page: 'P07-upload-flow/index.html', state: 'All uploads, upload tray open', crop: null, section: '2 Story step 1' },
-  { file: 'p08-viewer', page: 'P08-3d-viewer/index.html', state: 'Palletizer retrofit cell with chat', crop: null, section: '2 Story step 3' },
+  { file: 'p08-viewer', page: 'P08-3d-viewer/index.html', state: 'Palletizer retrofit cell with chat', crop: null, section: '2 Story step 3; 7 Versions: Design Engineering' },
   { file: 'p06-exports', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=3', state: 'Palletizer retrofit, Exports tab', crop: null, section: '2 Story step 4' },
+  { file: 'p17-builder', page: 'P17-builder/index.html', state: 'Builder, package steps', crop: null, section: '7 Versions: Builder for integrators' },
+  { file: 'p16-lite', page: 'P16-lite/index.html', state: 'Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)', crop: null, section: '7 Versions: Lite for technicians', before: async pg => { await pg.addStyleTag({ content: '.l-phone{display:none!important}' }); } },
   { file: 'p02-phone', page: 'P02-chat-start-mobile/Design_Engineering_Mobile.html', state: 'Chat start, phone', crop: null, section: 'Contact sheet only (later: 9 On your phone)', phone: true },
 ];
 
