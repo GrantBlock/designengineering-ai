@@ -1,0 +1,11 @@
+# Files served by the Worker are only the pages, styles, fonts, render and web pictures.
+capture
+worker
+wrangler.jsonc
+.assetsignore
+.dev.vars
+.wrangler
+README.md
+shots/*.png
+shots/shots.json
+node_modules

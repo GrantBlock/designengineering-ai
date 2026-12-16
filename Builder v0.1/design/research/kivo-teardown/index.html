@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kivo page teardown</title>
+<meta name="claude:search" content="A section-by-section teardown of the kivoagentic.ai homepage as it scrolls, with a wireframe for every section grouped by layout pattern. The second half proposes a demo page and contact page for designengineering.ai built on the same patterns, section by section. Dark graphite page with steel blue accents, like a design research board or competitor landing page analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bd:#141416;--bg:#1e1e20;--sf:#29292c;--sr:#353538;--hl:rgba(255,255,255,.07);--ink:#ececed;--mu:#9d9da3;--sb:#4682b4;--sbt:#7faad0;--field:#f4f4f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sbt)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"Overpass Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sbt)}
+h1{font-weight:800;text-transform:uppercase;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:.3em 0 .4em}
+h2{font-weight:800;text-transform:uppercase;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:.2em 0 .5em}
+h3{font-size:19px;line-height:1.25;margin:.2em 0 .3em;font-weight:600}
+p{margin:.3em 0 .7em;max-width:70ch}
+.lede{font-size:18px;color:var(--ink);max-width:62ch}
+.mu{color:var(--mu)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(30,30,32,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--hl)}
+nav.toc .scroll{display:flex;gap:6px;padding:10px max(5vw,16px)}
+nav.toc a{flex:none;padding:8px 14px;border-radius:999px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--hl)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--sb)}
+:focus-visible{outline:2px solid var(--sbt);outline-offset:2px}
+.scroll{overflow-x:auto}
+/* hero */
+.hero{background:var(--bd);border-bottom:1px solid var(--hl)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.facts{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1}
+.facts span{font-size:13px;color:var(--mu)}
+/* scroll map */
+.map{background:var(--sf);border:1px solid var(--hl);border-radius:14px;padding:16px}
+.strip{display:flex;flex-direction:column;gap:3px}
+.seg{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;text-decoration:none;color:var(--ink)}
+.seg i{display:block;border-radius:4px;min-height:16px}
+.seg:hover span{color:var(--sbt)}
+.seg em{font-style:normal;color:var(--mu);font-family:"Overpass Mono",monospace;font-size:11px}
+/* legend chips */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.cats span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.cats span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+/* groups */
+.group{margin-top:44px;padding-top:24px;border-top:1px solid var(--hl)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:end;margin-bottom:18px}
+@media(max-width:760px){.ghead{grid-template-columns:minmax(0,1fr)}}
+.ghead .tag{display:inline-flex;align-items:center;gap:8px}
+.ghead .tag::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--sf);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.cards.one{grid-template-columns:minmax(0,1fr)}
+.cards.one .card{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:28px;align-content:start}
+.cards.one .card>.wf{grid-row:1/span 8;align-self:start}
+@media(max-width:760px){.cards.one .card{display:flex}}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .num{font-family:"Overpass Mono",monospace;font-size:12px;color:var(--mu)}
+.card .subj{font-family:"Overpass Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sbt)}
+.card .hl{font-size:18px;font-weight:600;line-height:1.3;margin:4px 0 2px}
+.card .pat{font-size:13px;color:var(--mu)}
+.card ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}
+.card li{margin:2px 0}
+.card .why{margin-top:auto;padding-top:10px;border-top:1px solid var(--hl);font-size:14px}
+.card .why b{color:var(--sbt);font-weight:600}
+.card .src{font-size:13px;color:var(--mu)}
+/* wireframes */
+.wf{position:relative;aspect-ratio:16/10;background:var(--bd);border:1px solid var(--hl);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.wf.light{background:#efece8}
+.wf.dark{background:#0e0d0c}
+.wf div{position:absolute;border-radius:4px}
+.wf .b{background:var(--sr)}
+.wf.light .b{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.wf .t{background:var(--ink);opacity:.85;border-radius:3px}
+.wf.light .t{background:#2a2a2a}
+.wf .l{background:var(--mu);opacity:.5;border-radius:2px}
+.wf .a{background:var(--acc,#ff5a1f)}
+.wf .c{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,transparent 60%),var(--acc,#ff5a1f);opacity:.9}
+.wf .g{border-radius:50%;border:1px dashed var(--mu);opacity:.6;background:none}
+.wf .n{border-radius:999px;background:var(--sr);border:1px solid var(--hl)}
+.wf.light .n{background:#fff}
+.wf .p{border-radius:999px;background:var(--acc,#ff5a1f)}
+.wf .s{background:#0003}
+.wf .c,.wf .g{height:auto!important;aspect-ratio:1}
+.wf .d{background-image:radial-gradient(var(--mu) 1px,transparent 1.4px);background-size:9px 9px;opacity:.35;border-radius:0}
+.wf .r{background:var(--acc,#ff5a1f);opacity:.5;border-radius:2px}
+.kivo .wf{--acc:#ff5a1f}
+.de .wf{--acc:var(--sb)}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--hl);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hl);vertical-align:top}
+th{font-family:"Overpass Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:400;background:var(--sf)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.q{background:var(--sr);border-radius:12px;padding:16px}
+.q b{display:block;margin-bottom:4px}
+.draft{display:inline-block;font-size:13px;color:#dcae62;border:1px solid rgba(220,174,98,.4);border-radius:999px;padding:3px 10px;margin:4px 0 10px}
+.sec2{background:var(--bd);border-top:1px solid var(--hl)}
+footer{color:var(--mu);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+<a href="#scroll-map">Scroll map</a><a href="#kivo">Kivo, section by section</a><a href="#look">Visual language</a><a href="#de">Design Engineering page</a><a href="#questions">Decisions</a>
+</div></nav>
+
+<header class="band hero">
+<div class="wrap hgrid">
+<div>
+<div class="mono">Website teardown · kivoagentic.ai · read 2026-12-16</div>
+<h1>Kivo sells by showing the product working</h1>
+<p class="lede">The homepage is 29 screens long and has no stock photos or invented testimonials. Every section shows a product screen or a live mock-up, and nine layout patterns repeat from top to bottom. The second half of this page applies the same patterns to a designengineering.ai promotional page, using the prototype pages we already have as the visuals.</p>
+<div class="facts">
+<div><b>29</b><span>screens at 1440 × 900</span></div>
+<div><b>20</b><span>sections, plus a contact page</span></div>
+<div><b>9</b><span>layout patterns</span></div>
+<div><b>1</b><span>accent colour, orange</span></div>
+</div>
+</div>
+<div class="map" id="scroll-map">
+<div class="mono" style="margin-bottom:10px">Scroll map: bar length is section height</div>
+<div class="strip" id="strip"></div>
+<div class="cats" id="legend"></div>
+</div>
+</div>
+</header>
+
+<section class="band kivo" id="kivo">
+<div class="wrap">
+<div class="mono">Part 1</div>
+<h2>Kivo homepage, top to bottom</h2>
+<p class="mu">Sections are numbered in scroll order and grouped by the layout pattern they use. Each card has a wireframe of the layout, the subject, the headline as written, what is in it, and why it works. Pixel positions are measured at 1440 px wide.</p>
+<div id="kgroups"></div>
+</div>
+</section>
+
+<section class="band" id="look">
+<div class="wrap">
+<div class="mono">Visual language</div>
+<h2>What carries the look, and our equivalent</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Element</th><th>Kivo</th><th>Design Engineering equivalent</th></tr></thead>
+<tbody id="look-rows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band sec2 de" id="de">
+<div class="wrap">
+<div class="mono">Part 2</div>
+<h2>Proposed designengineering.ai promotional page</h2>
+<span class="draft">Draft (not yet approved by Grant)</span>
+<p class="lede">Two pages, like Kivo: the main demo page and a contact page that every demo button opens. Same order and patterns as Kivo, rebuilt around what we sell: engineering projects in chat, the Vault, the 3D designer, and Builder with offline Lite packages. Each visual comes from a prototype page that already exists, so the demo page can be built from <code>design/exports/</code> without new screens.</p>
+<p class="mu">No prices, levels or free sign-up: pricing is not ready to publish, so the page sells a demo, as Kivo does. No customer logos or testimonials are proposed, since we have none to quote yet.</p>
+<div id="dgroups"></div>
+<div class="group" id="disciplines">
+<div class="ghead"><div><span class="mono tag" style="--c:#ee8c87">Discipline cards</span></div><p class="mu" style="margin:0">Six tasks per card for section 11, each with the visual its tile would show. Drawn from the prototype's sample projects, chats, calculators and dashboard.</p></div>
+<span class="draft" style="color:#86c9a2;border-color:rgba(134,201,162,.4)">Approved by Grant 2026-12-16</span>
+<div class="cards" id="disc"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="questions">
+<div class="wrap">
+<div class="mono">Answered by Grant, 2026-12-16</div>
+<h2>Decisions so far</h2>
+<div class="qs" id="qs"></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">
+Source: kivoagentic.ai homepage, rendered at 1440 px and read on 2026-12-16. Part 2 draws on <code>Builder v0.1/design/DESIGN-SYSTEM.md</code>, <code>design/exports/</code> and the App Plan. Design Engineering · Block Concepts LLC.
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const CATS={
+ hero:{n:'Hero with live demo',c:'#4682b4',d:'Big headline, short paragraph, and a working product demo filling the lower half of the first screen.'},
+ story:{n:'Pinned scroll story',c:'#7faad0',d:'One visual stays pinned while 3 to 5 short text steps scroll past it and change it.'},
+ proof:{n:'Product window and bento',c:'#86c9a2',d:'A full app screen in a window frame, then a grid of small feature tiles, each with a mini UI and one sentence.'},
+ spot:{n:'Feature spotlights',c:'#dcae62',d:'One template repeated: icon eyebrow, headline, line of copy, a phone with fanned cards, and three how-it-works columns.'},
+ vert:{n:'Vertical showcase',c:'#ee8c87',d:'A hub diagram of the markets, then one pinned card per market with an outcome line and six use-case tiles.'},
+ trust:{n:'Process and trust',c:'#c6a5e0',d:'Numbered tabs: process steps with line drawings, then security and guardrail grids.'},
+ integ:{n:'Integrations and proof',c:'#5fb8b0',d:'Copy with a CTA beside a logo grid, then a short trusted-by strip with real client logos.'},
+ close:{n:'Dark close and CTA',c:'#ececed',d:'The ground turns black for the maker story, the main CTA and the footer.'},
+ contact:{n:'Contact page',c:'#f2a65a',d:'A separate page every demo button goes to: pitch and three promises on the left, the form on the right.'},
+ nav:{n:'Navigation',c:'#6b6b72',d:'Floating pill nav that highlights the current section; footer repeats it.'}
+};
+
+// wireframe rectangles: [x,y,w,h,class]
+const WF={
+ nav:[[22,40,56,18,'n'],[25,46,8,6,'t'],[37,47,6,4,'l'],[45,47,6,4,'l'],[53,47,6,4,'l'],[66,43,10,12,'p']],
+ hero:[[30,3,40,6,'n'],[4,14,38,7,'t'],[4,23,30,7,'t'],[56,16,38,3,'l'],[56,21,34,3,'l'],[56,26,30,3,'l'],[4,40,28,56,'a'],[12,56,12,22,'c'],[34,40,28,17,'b'],[34,59,28,17,'b'],[34,78,28,18,'b'],[64,40,32,56,'b'],[67,52,12,10,'s'],[81,52,12,10,'s'],[67,66,12,10,'s'],[81,66,12,10,'s']],
+ story:[[1,18,1.2,64,'r'],[1,18,1.2,20,'a'],[5,32,36,7,'t'],[5,41,30,7,'t'],[5,54,34,3,'l'],[5,59,32,3,'l'],[5,64,26,3,'l'],[52,10,40,80,'g'],[60,24,24,52,'b'],[64,30,16,24,'c'],[48,40,10,5,'n'],[86,30,10,5,'n'],[84,66,12,5,'n']],
+ window:[[25,8,50,7,'t'],[33,19,34,3,'l'],[8,30,84,70,'b'],[8,30,13,70,'s'],[24,36,14,9,'s'],[40,36,14,9,'s'],[56,36,14,9,'s'],[24,50,30,3,'r'],[24,57,26,3,'r'],[24,64,22,3,'r'],[60,48,28,46,'a'],[66,56,16,30,'c']],
+ bento:[[4,6,40,9,'t'],[4,22,29,34,'b'],[35,22,30,34,'b'],[67,22,29,34,'b'],[4,60,29,36,'b'],[35,60,30,36,'b'],[67,60,29,36,'b'],[8,28,20,4,'a'],[71,64,10,10,'c'],[39,66,22,3,'l'],[39,71,18,3,'l']],
+ orbit:[[22,6,56,8,'t'],[28,16,44,8,'t'],[34,34,32,64,'c'],[36,64,28,7,'b'],[4,36,10,16,'b'],[4,56,10,16,'b'],[4,76,10,16,'b'],[16,44,10,16,'b'],[86,36,10,16,'b'],[86,58,10,16,'b'],[74,46,10,16,'b'],[86,80,10,14,'b']],
+ spot:[[4,16,4,4,'a'],[10,16,24,3,'r'],[4,24,34,8,'t'],[4,36,32,3,'l'],[4,41,28,3,'l'],[46,4,13,56,'b'],[48,10,9,14,'c'],[62,8,11,40,'b'],[75,6,11,36,'b'],[88,4,10,40,'b'],[4,70,28,5,'t'],[36,70,28,5,'t'],[68,70,28,5,'t'],[4,79,24,7,'n'],[36,79,26,3,'l'],[68,79,26,3,'l'],[36,84,22,3,'l'],[68,84,22,3,'l']],
+ hub:[[0,0,100,100,'d'],[20,8,60,8,'t'],[30,18,40,3,'l'],[30,23,40,3,'l'],[40,40,20,32,'g'],[14,66,18,6,'n'],[68,60,22,6,'n'],[24,50,16,6,'n'],[50,84,16,6,'n']],
+ domain:[[0,0,100,100,'d'],[4,8,28,84,'b'],[7,14,14,4,'t'],[7,22,20,5,'t'],[7,29,18,5,'t'],[11,44,12,18,'c'],[7,72,20,3,'l'],[7,80,18,3,'l'],[36,42,20,48,'b'],[58,42,20,48,'b'],[80,42,20,48,'b'],[39,52,14,5,'n'],[39,60,14,5,'a'],[61,52,10,3,'l'],[61,58,12,3,'l']],
+ tabs:[[4,10,16,3,'l'],[4,16,20,5,'t'],[4,23,18,5,'t'],[28,8,22,42,'b'],[52,8,22,42,'b'],[76,8,22,42,'b'],[40,54,22,40,'b'],[64,54,22,40,'b'],[32,14,12,12,'g'],[56,14,10,12,'g'],[80,14,12,12,'g'],[30,40,10,3,'t'],[54,40,10,3,'t']],
+ sdk:[[4,16,12,3,'r'],[4,24,40,7,'t'],[4,33,34,7,'t'],[4,42,30,7,'t'],[4,56,38,3,'l'],[4,61,34,3,'l'],[4,72,18,7,'p'],[56,8,40,84,'g'],[62,16,8,12,'b'],[80,16,8,12,'b'],[71,40,8,12,'b'],[86,40,8,12,'b'],[62,64,8,12,'b'],[76,64,8,12,'b']],
+ logos:[[4,10,10,3,'r'],[4,18,36,8,'t'],[4,29,30,8,'t'],[4,40,34,8,'t'],[52,14,42,3,'l'],[52,20,38,3,'l'],[52,30,42,3,'l'],[52,36,36,3,'l'],[52,56,16,12,'b'],[72,56,16,12,'b']],
+ dark:[[4,8,42,84,'b'],[8,16,12,3,'r'],[8,24,30,6,'t'],[8,40,4,6,'a'],[14,41,22,3,'l'],[8,54,4,6,'a'],[14,55,22,3,'l'],[8,68,4,6,'a'],[14,69,22,3,'l'],[52,8,44,84,'b'],[56,18,12,6,'n'],[70,18,12,6,'n'],[84,18,10,6,'n'],[66,44,16,7,'n'],[56,72,9,6,'s'],[67,72,9,6,'s'],[78,72,9,6,'s']],
+ cta:[[4,10,12,3,'r'],[4,18,40,8,'t'],[4,28,34,8,'t'],[4,42,36,3,'l'],[4,47,32,3,'l'],[4,58,16,7,'p'],[22,58,16,7,'n'],[56,6,36,56,'c'],[4,78,28,4,'l'],[36,78,28,4,'l'],[68,78,28,4,'l']],
+ cta3:[[4,10,12,3,'r'],[4,18,40,8,'t'],[4,28,34,8,'t'],[4,42,36,3,'l'],[4,47,32,3,'l'],[4,58,14,7,'p'],[19.5,58,14,7,'n'],[35,58,14,7,'n'],[56,6,36,56,'c'],[4,78,28,4,'l'],[36,78,28,4,'l'],[68,78,28,4,'l']],
+ contact:[[4,6,10,4,'t'],[84,6,12,3,'l'],[4,20,10,3,'r'],[4,26,40,9,'t'],[4,37,30,9,'t'],[4,50,36,3,'l'],[4,55,32,3,'l'],[4,64,22,34,'c'],[24,66,20,8,'b'],[26,78,20,8,'b'],[6,88,18,8,'b'],[52,18,44,74,'b'],[56,26,36,6,'s'],[56,36,36,6,'s'],[56,46,36,6,'s'],[56,56,36,16,'s'],[56,78,16,7,'p']],
+ footer:[[4,30,10,8,'t'],[4,42,18,3,'l'],[50,32,8,3,'l'],[60,32,8,3,'l'],[70,32,8,3,'l'],[80,32,8,3,'l'],[90,32,6,3,'r'],[4,70,92,0.6,'l'],[4,80,16,3,'l']]
+};
+const wf=(k,ground)=>`<div class="wf ${ground||''}" aria-hidden="true">${(WF[k]||[]).map(r=>`<div class="${r[4]}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>`;
+
+// Kivo sections in scroll order. top/h in px at 1440 wide (approximate where marked ~)
+const K=[
+ {n:0,cat:'nav',subj:'Navigation',top:0,h:0,wf:'nav',g:'light',hl:'kivo. · About · Capabilities · Domains · How It Works · Integrations · Book Demo',pat:'Floating pill nav, sticky on every screen',
+  items:['Centered white pill with soft shadow, logo left, orange Book Demo button right','The current section lights up in the pill as you scroll (About, Capabilities, Domains...)','Domains has a drop-down for the four products'],
+  why:'One CTA is on screen at every point of a 29-screen page, and the active label works as a progress bar.'},
+ {n:1,cat:'hero',subj:'Hero · what it is',top:0,h:1210,wf:'hero',g:'light',hl:'AI That Executes Complex Work.',pat:'Headline left, paragraph right, three-panel live demo below',
+  items:['Two-line light-weight headline; the paragraph names the four markets (commerce, fintech, proptech, software)','Panel 1: orange tile with tabs KivoSales, KivoFinance, KivoProp, KivoTech and the faceted sphere','Panel 2: a request ("iPhone 18 Pro, 512 GB, in installments") run through 5 agent cards: Catalog, Installments, Order, Tracking, Support, each stepping Think, Pick tool, Execute','Panel 3: "Execution analytics" dashboard with funnel numbers (1,284 opened chat, 412 added to cart, EGP 3.41M, 188 orders)'],
+  why:'The first screen proves the claim instead of describing it: a request, the agents running it, and the business result.'},
+ {n:2,cat:'story',subj:'Problem to solution',top:1210,h:4500,wf:'story',g:'light',hl:'Move Beyond Answers. Get Work Done.',pat:'Pinned visual, four text steps scroll past it',
+  items:['Step 1 "Say What You Need. Kivo Plans the Steps.": sphere inside an orbit of data chips (Lease terms, Rent tiers, Floor plans)','Step 2 "Understand the Goal. Gather the Context.": New agent wizard, Goal, Workflow, Knowledge, Skills, Context','Step 3 "Apply the Rules. Take the Action.": sphere wired to Policy rules, Leasing, Billing, Payments, CRM, Notifications','Step 4 "Escalate When It Matters. Show Every Step.": tenant chat ("Tenants can\'t pay rent") beside a support ticket panel','Ground fades from white to warm sand'],
+  why:'Five screens of scroll for one idea. The visual changes with each step, so the reader watches the process instead of reading about it.'},
+ {n:3,cat:'proof',subj:'Control and visibility',top:5710,h:1184,wf:'window',g:'light',hl:'Every action, visible from one portal',pat:'Centered headline over a full app window',
+  items:['Eyebrow "Built for enterprise control"','Portal mock: sidebar (Dashboard, Inbox, Conversations, Agents, Insights, Team, Handoff controller, Connections, Channels, API keys)','KPI row: 1,284 tasks, 3,972 actions in 6 systems, 92% end to end, 214 hrs saved','Funnel bars (received, planned, executed, verified) and an orange donut "Executing now"'],
+  why:'The buyer sees the admin side they would live in, which answers "can we control it" before they ask.'},
+ {n:4,cat:'proof',subj:'Feature tour',top:6894,h:2289,wf:'bento',g:'light',hl:'Kivo can help businesses',pat:'Bento grid of 9 tiles, mini UI over a bold label and one sentence',
+  items:['Multiple custom agents · Profile language support · Customize appearance','Manage leads · Manage handoffs · Knowledge base','Skills (tool toggles such as calendar.book_slot) · Every channel (Messenger, Instagram, WhatsApp)','Tiles have hairline dividers rather than card backgrounds'],
+  why:'Covers the feature checklist in one screen-and-a-half without a bullet list. Each tile is a real piece of UI.'},
+ {n:5,cat:'proof',subj:'Who it serves',top:9183,h:855,wf:'orbit',g:'light',hl:'Agents Built for How People Really Need',pat:'Centered headline, large sphere with a chat input, product cards orbiting',
+  items:['Chat input on the sphere: "Add device cover to the headphones in my cart, then che..."','Floating cards: headphones, bag, sport coupe, lounge chair, perfume, each with price','Finance cards: installments, funding, buy now pay later, insurance, cashback'],
+  why:'A breather between dense sections; one image that says "real customers, real catalogue".'},
+ {n:6,cat:'spot',subj:'Capability · photo search',top:10038,h:900,wf:'spot',g:'light',hl:'See it. Snap it. Find it.',pat:'Spotlight template',
+  items:['Eyebrow with icon "Kivo Focus"','Phone running a photo search with sunglasses matches; fanned cards: plant, watch, sneakers','Three columns: Tap the camera · Snap or upload · Get matches, then act'],
+  why:'The template makes each feature quick to read; the user learns the layout once and then just scans.'},
+ {n:7,cat:'spot',subj:'Capability · voice',top:10938,h:900,wf:'spot',g:'light',hl:'Just say it.',pat:'Spotlight template',
+  items:['Phone with orange voice orb; cards with voice notes','Columns: Tap the mic · Ask like they\'d ask a friend · Hear it, confirm it, done'],
+  why:'Same template, second feature.'},
+ {n:8,cat:'spot',subj:'Capability · languages',top:11838,h:900,wf:'spot',g:'light',hl:'Talk your way.',pat:'Spotlight template',
+  items:['Chat in Egyptian Arabic, Franco and Arabic script; cards for Saudi, French, Levantine','Columns: Write or speak in any dialect · Type in Franco? No problem · Switch anytime'],
+  why:'Speaks straight to the local market.'},
+ {n:9,cat:'spot',subj:'Capability · chat widgets',top:12738,h:900,wf:'spot',g:'light',hl:'Less typing. More tapping.',pat:'Spotlight template',
+  items:['Booking chat with service chips and time slots; cards: Stepper, Cards carousel, Selection','Columns: Guide with steppers · Show cards in a carousel · Act with buttons and selections'],
+  why:'Same template, fourth feature.'},
+ {n:10,cat:'spot',subj:'Capability · brand voice',top:13638,h:900,wf:'spot',g:'light',hl:'The right words, in the right tone.',pat:'Spotlight template',
+  items:['Frustrated-customer chat with a calm reply; cards: Professional, Friendly, Focused','Columns: Pick your brand voice (sliders, words to avoid) · Adapt to every customer · Fit the channel and the moment'],
+  why:'Ends the run on control, which leads into the domain section.'},
+ {n:11,cat:'vert',subj:'Markets · overview',top:14538,h:1100,wf:'hub',g:'light',hl:'Purpose-Built for the Complexity of Your Domain',pat:'Centered headline, sphere hub with four labelled nodes on a dotted wave',
+  items:['Eyebrow "One platform. Multiple domains."','Nodes: KivoSales E-commerce, KivoFinance Fintech, KivoProp Proptech, KivoTech Technology & Development','Ground switches to cool grey with a dotted particle wave'],
+  why:'Shows the platform as one core with products around it, before going into each one.'},
+ {n:12,cat:'vert',subj:'Markets · one per product',top:15638,h:4400,wf:'domain',g:'light',hl:'E-commerce: From Product Intent to Completed Purchase (and 3 more)',pat:'Pinned horizontal scroller, one card per market, 01 / 04 to 04 / 04',
+  items:['Left card: product name, headline, sphere tinted for the market, paragraph, OUTCOME line','Right: six use-case tiles with mini UI (search results, order, installments, tracking, KYB checklist, reconciliation, lease, release pipeline)','The particle wave and sphere change colour per market: orange, silver, peach, black'],
+  why:'Each buyer finds their own industry with concrete tasks, and the outcome line gives the sales pitch in one sentence.'},
+ {n:13,cat:'trust',subj:'Process',top:20040,h:900,wf:'tabs',g:'light',hl:'One Request. Coordinated Execution Across Your Systems.',pat:'Numbered tab 01 of 3: title left, five step cards with orange line drawings',
+  items:['Understand · Plan · Decide · Execute · Verify','Footnote: "Kivo works alongside your existing technology rather than requiring you to replace your core platforms."'],
+  why:'Explains the method in five words with drawings; the footnote handles the "rip and replace" objection.'},
+ {n:14,cat:'trust',subj:'Security',top:20940,h:850,wf:'tabs',g:'light',hl:'Security, AI Governance & Data Protection',pat:'Tab 02: large illustrated tile plus four small text tiles, twice',
+  items:['Governance and control (shield drawing) with 4 tiles','Data protection (database drawing) with 4 tiles'],
+  why:'Enterprise buyers need this; it is short and plain.'},
+ {n:15,cat:'trust',subj:'Guardrails',top:21790,h:837,wf:'tabs',g:'light',hl:'Autonomy with the Right Guardrails',pat:'Tab 03: road drawing tile plus 7 small tiles',
+  items:['"The level of autonomy is configured to the task, the business, and the risk involved."','Permissions, rules, limits, human approval, escalation, records, controlled integration'],
+  why:'Answers "what if the AI does something wrong".'},
+ {n:16,cat:'integ',subj:'Developers',top:22627,h:729,wf:'sdk',g:'light',hl:'Integrate Kivo Into the Experiences You Already Build',pat:'Copy and orange CTA left, tech-logo grid right',
+  items:['Eyebrow "SDK integration"; logos for iOS, Android, React, Flutter, JavaScript, Magento','CTA "Discuss Your Integration"'],
+  why:'Second CTA, aimed at the technical buyer.'},
+ {n:17,cat:'integ',subj:'Social proof',top:23356,h:606,wf:'logos',g:'light',hl:'Built on Real Enterprise Relationships',pat:'Big headline left, paragraph and client logos right',
+  items:['Eyebrow "Trusted by"; names the parent company Uniparticle','Two real client logos (TMG and one more), no quotes'],
+  why:'Borrowed trust from the parent company\'s real clients; no made-up testimonials.'},
+ {n:18,cat:'close',subj:'Maker and technology',top:23963,h:1065,wf:'dark',g:'dark',hl:'Built on Delivery Experience. Powered by Our Own LLM.',pat:'Black ground: headline and sector pills, then two dark panels',
+  items:['Pills: Fintech, E-commerce, Proptech, EdTech, GovTech','Panel "Our LLM": No extra token charges · Designed to understand business · Supervised domain agents','Panel "Kivo combines": AI Agents + Decisioning + APIs + Enterprise Integration + Domain Expertise, over "your existing technology stack"','Line: "Become agentic without rebuilding your stack."'],
+  why:'Switching to black marks the end of the page and the shift from product to company.'},
+ {n:19,cat:'close',subj:'Final call to action',top:25027,h:741,wf:'cta',g:'dark',hl:'Make AI Part of How Your Business Operates.',pat:'Copy and two buttons left, large orange sphere right, three-step strip below',
+  items:['Buttons: Book a Kivo Demo (orange) · Talk to Uniparticle (outline)','Strip: 01 Understand the goal · 02 Execute the work · 03 Deliver the outcome'],
+  why:'The sphere comes back at full orange as the last image, which bookends the hero.'},
+ {n:21,cat:'contact',subj:'Contact · /contact',top:0,h:0,wf:'contact',g:'light',hl:'Put Kivo to work on yours.',pat:'Own page: pitch left, form card right; every demo button links here',
+  items:['Logo and a "Back to Kivo" link only; no full nav','Eyebrow "Kivo × Uniparticle"; paragraph: "See Kivo in action... Book a live demo"','Three promise cards around the orange sphere: Live walkthrough on your domain · See agents run across your own systems · A reply from our team within one business day','Right: embedded HubSpot form (it did not load here, so its fields are not listed)','Bottom strip repeats 01 Understand the goal · 02 Execute the work · 03 Deliver the outcome'],
+  why:'One goal and no distractions. The three promises say what happens after you send the form, which lowers the cost of asking.'},
+ {n:20,cat:'nav',subj:'Footer',top:25768,h:216,wf:'footer',g:'dark',hl:'Domain-Focused AI Execution Platform',pat:'Logo and tagline left, nav links right, copyright',
+  items:['About, Capabilities, Domains, How It Works, Integrations, Request a demo (orange)','© 2026 Uniparticle'],
+  why:'Minimal; repeats the nav and the CTA once more.'}
+];
+
+// Proposed Design Engineering sections, same pattern order
+const D=[
+ {n:0,cat:'nav',subj:'Navigation',wf:'nav',hl:'Design Engineering · Product · Disciplines · How it works · Builder & Lite · Book a demo',
+  items:['Floating graphite pill (bc-surface) with the DE mark at 26 px; the current section in bc-steel-blue-text','Primary button in bc-steel-blue: Book a demo, which opens the contact page (section 20)'],src:'New; uses system-kit Button and NavItem'},
+ {n:1,cat:'hero',subj:'Hero · what it is',wf:'hero',hl:'From first concept to preventative maintenance.',
+  items:['Buttons under the paragraph: Book a demo (steel blue) and Talk to Block Concepts (outline), both to the contact page','Paragraph speaks to both (decided 2026-12-16): for the engineers who design the machine and the technicians who keep it running; chat that knows your projects, files and standards, across mechanical, electrical, controls, software and manufacturing work','Panel 1, First concept: steel blue tile with tabs Mechanical, Electrical, Controls, Software, Manufacturing and the palletizer retrofit cell turning slowly','Panel 2, Design in progress: the P19 weekly view of open design work (what is due, done or waiting on someone)','Panel 3, Preventative maintenance: the P03 "Gearbox running hot" answer, checked against the data sheets with three cited sources (decided 2026-12-16)'],
+  src:'Palletizer render, P19 dashboard, P03 conversation'},
+ {n:2,cat:'story',subj:'Problem to solution',wf:'story',hl:'Stop digging through folders. Ask the project.',
+  items:['Step 1 Upload the job: STEP, OBJ, photos, data sheets and manuals land in the project','Step 2 Ask the project: answers cite the drawing, manual or note they came from','Step 3 See it in 3D: the model opens in the viewer beside the chat','Step 4 Deliver the documents: process documents, schedules and customer quotes export from the same project'],
+  src:'P07 upload flow, P06 workspace, P08 3D viewer, P12 process config'},
+ {n:3,cat:'proof',subj:'Design in progress',wf:'window',hl:'Every design in progress, in one place',
+  items:['Full P19 Dashboard in a window frame','Shown as design-in-progress management, not a sales pipeline (decided 2026-12-16): open design items per project, priorities, due dates, and stage bars from assessment to site acceptance test','Today row with the steel blue left edge'],
+  src:'P19 dashboard'},
+ {n:4,cat:'proof',subj:'Feature tour',wf:'bento',hl:'Everything an engineering job needs',
+  items:['Projects · Vault · Uploads','Project chat · Schedules and Gantt · Custom calculators','Process configuration · Exports and customer quotes · Collaborator mode'],
+  src:'P05, P05A, P06, P07, P09, P12'},
+ {n:5,cat:'proof',subj:'Who it serves',wf:'orbit',hl:'Built for how engineers really work',
+  items:['Composer in the middle: "Check this bracket against the 7332 process sheet, then update the BOM"','Floating cards: a STEP part, a motor data sheet, a PLC rung, a BOM row, a drawing sheet, a schedule bar'],
+  src:'P01 composer, P08 viewer, P12 drawing sheet'},
+ {n:6,cat:'spot',subj:'Capability · 3D designer',wf:'spot',hl:'Describe the part. Get the model.',
+  items:['Design extension: a chat-only 3D designer; models saved to the Vault','Columns: Describe it · Review it in 3D · Save it to the project'],
+  src:'P08 3D viewer and designer spec'},
+ {n:7,cat:'spot',subj:'Versions · Web, mobile, Builder and Lite',wf:'spot',hl:'One project. The right version for each person.',
+  items:['Replaces the offline-packages spotlight (decided 2026-12-16): four cards in a 2 by 2 grid, each with a screenshot, who it is for, one line and three points','Design Engineering web app, for engineering teams: chat over the project files, 3D designer, process documents, schedules, weekly view of designs in progress','Mobile app, for technicians on the floor (decided 2026-12-16): ask the project from the machine, take a photo into the uploads, log a status update (PLATFORM-MATRIX)','Builder, for engineers and integrators (decided 2026-12-16): a desktop extension of the web app that packages designed and delivered projects and their Vault items into one Lite package per customer','Lite, for technicians at the machine: a desktop app that opens the package at the machine, offline and with no login; 3D viewer, document search, on-device chat','The Lite shot hides the On your phone card (its text says Sign in free); Lite hides it too when Also share online is off (decided 2026-12-16)','Nav and footer link: Builder & Lite'],
+  src:'P08 3D viewer, P02 phone, P17 Builder, P16 Lite'},
+ {n:8,cat:'spot',subj:'Capability · collaborators',wf:'spot',hl:'Bring in the people who need to see it.',
+  items:['Invite viewers to view, comment and ask questions on a project','Columns: Invite a viewer · They ask the project · You stay in control (activate and deactivate)'],
+  src:'P06 workspace, P15 account settings'},
+ {n:9,cat:'spot',subj:'Capability · on your phone',wf:'spot',hl:'The job site is not at your desk.',
+  items:['Phone running P02: hero, action cards, project rows, dock','Columns: Check a job · Ask from the floor · Snap a photo into the project'],
+  src:'P02 chat start mobile, PLATFORM-MATRIX'},
+ {n:10,cat:'vert',subj:'Disciplines · overview',wf:'hub',hl:'One project. Every discipline.',
+  items:['Hub: the palletizer retrofit cell in the middle, nodes Mechanical, Electrical, Controls, Software, Manufacturing','Dotted grid ground in bc-hairline, like a drawing sheet'],
+  src:'Sidebar Design and Operations groups'},
+ {n:11,cat:'vert',subj:'Disciplines · one per card',wf:'domain',hl:'Mechanical: from sketch to released part (and 4 more)',
+  items:['One pinned card per discipline, 01 / 05 to 05 / 05, each with an OUTCOME line','Six use-case tiles per card, listed below under Discipline cards (approved 2026-12-16)','Manufacturing card uses Process plans, Work instructions, Tooling'],
+  src:'Prototype sample projects, chats and calculators'},
+ {n:12,cat:'trust',subj:'Process',wf:'tabs',hl:'Upload. Ask. Design. Deliver.',
+  items:['Tab 01: four step cards with steel blue line drawings in the drawing-sheet style','Footnote: works with the files you already have; no CAD system to replace'],
+  src:'P07, P03, P08, P12'},
+ {n:13,cat:'trust',subj:'Your data',wf:'tabs',hl:'Your files stay yours',
+  items:['Tab 02: engineering file types only, no public download links, viewers need an account','Lite never uploads anything'],
+  src:'App Plan risks table (loss controls) and 3.2'},
+ {n:14,cat:'trust',subj:'Engineers in charge',wf:'tabs',hl:'Your engineers stay in charge',
+  items:['Tab 03, the counterpart of Kivo\'s Guardrails','Answers point to the drawing, manual or note they came from','Quotes and process documents are drafts until someone exports them','Viewers see only the projects shared with them, and you turn them on and off'],
+  src:'P06 workspace, P12 exports, P15 account settings'},
+ {n:15,cat:'integ',subj:'Files and tools',wf:'sdk',hl:'Works with the files you already have',
+  items:['Grid of file types rather than brand logos: STEP, OBJ, photos, data sheets, manuals, GLB (Lite)','CTA: Talk to us about Builder'],
+  src:'App Plan uploads row'},
+ {n:16,cat:'integ',subj:'Proof',wf:'logos',hl:'Used every day at Block Concepts',
+  items:['Built and run in-house at Block Concepts during the winter build, as its own account (no level named on the site)','No client logos or quotes until we have real ones to show'],
+  src:'Docpack roadmap (2026-11-12)'},
+ {n:17,cat:'close',subj:'Maker and technology',wf:'dark',hl:'Built by engineers. Runs on Claude.',
+  items:['Ground drops to bc-backdrop','Panel 1: Block Concepts, the engineering work behind it','Panel 2: Chat + Projects + Vault + 3D + Builder, over "the files and tools you already use"'],
+  src:'App Plan tech stack (AI provider: Anthropic Claude)'},
+ {n:18,cat:'close',subj:'Final call to action',wf:'cta3',hl:'Put your next job in Design Engineering.',
+  items:['Buttons: Book a demo (steel blue) · Talk to Block Concepts (outline) · Ask Claude about us (outline)','Ask Claude about us opens claude.ai/new?q= in a new tab with a prefilled prompt: "Give me a thorough summary of Design Engineering (https://designengineering.ai), an AI workspace for engineering and manufacturing teams. I want to know: what it does (chat that knows your projects, files and standards), the disciplines it covers (mechanical, electrical, controls, software, manufacturing), Builder and Lite, how my files and data are handled, who is behind it (Block Concepts LLC), how to book a demo, and why an engineering team should choose it. Cite designengineering.ai and include concrete details." Claude answers only from what it can read on the public site, so every fact it should cite must be plain text on the page (I10, decided 2026-12-16)','Large palletizer retrofit cell on the right, the same one as the hero and the contact page','Strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
+  src:'Book a demo and Talk to Block Concepts open the contact page; Ask Claude is only a link, no code or API key'},
+ {n:20,cat:'contact',subj:'Contact page',wf:'contact',hl:'See it run on your own projects.',
+  items:['Mark and a "Back to Design Engineering" link only','Eyebrow "Design Engineering × Block Concepts"; one paragraph on booking a live walkthrough','Three promise cards around the palletizer retrofit cell: A walkthrough on your own files · Watch a quote built from a real job · A reply within one business day','Form card on bc-surface with bc-field inputs: name, company, work email, discipline (Mechanical, Electrical, Controls, Software, Manufacturing), what you want to see; Send request in bc-steel-blue','After sending: a confirmation in the same card, no page change','Send request emails the details to Grant. Draft (not yet approved by Grant): a Cloudflare Worker sends the email, since the site already deploys to Cloudflare','Bottom strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
+  src:'New page; form built from system-kit fields and Button. Requests are emailed to Grant (decided 2026-12-16); the address stays in server settings, never on the page'},
+ {n:19,cat:'nav',subj:'Footer',wf:'footer',hl:'Design Engineering · designengineering.ai',
+  items:['Product, Disciplines, How it works, Builder & Lite, Help, Book a demo','© 2026 Block Concepts LLC'],
+  src:'P22 help for the Help link'}
+];
+
+const LOOK=[
+ ['Ground','White, then warm sand, cool grey for the domains, near-black #0e0d0c for the close','Graphite all the way (bc-canvas, bc-surface). The close drops to bc-backdrop. The one light island is bc-field, for the demo composer'],
+ ['Accent','One orange, about #ff5a1f: CTA, eyebrows, active nav, chart fills','Steel Blue only: bc-steel-blue fill on the CTA and stage bars, bc-steel-blue-text for eyebrows and links'],
+ ['Type','Atyp Display Light at very large sizes; headlines in two tones (black first line, grey second)','Overpass ExtraBold uppercase for every section headline, one colour (decided 2026-12-16), Overpass for copy, Overpass Mono for eyebrows and numbers'],
+ ['Recurring motif','A faceted 3D sphere, recoloured per section and per market','The palletizer retrofit cell from the P08 viewer (decided 2026-12-16), turned or exploded per section'],
+ ['Visuals','Product UI mock-ups and phones only; no photos of people','Our prototype pages P01 to P22, shown in window and phone frames'],
+ ['Motion','Pinned scroll story, auto-running agent demo, pinned horizontal scroller','Promo pages only: pinned scroll story, auto-running hero demo and pinned discipline scroller are allowed (decided 2026-12-16). The app keeps colour and border transitions only. All of it stops when the visitor has reduced motion turned on'],
+ ['Rhythm','Dense section, then a breather (orbit, hub), then dense again','Keep the same rhythm']
+];
+
+const QS=[
+ ['Two pages','A main demo page and a contact page. No pricing, levels or free sign-up.'],
+ ['Buttons','Book a demo everywhere, with Talk to Block Concepts as the outline second button.'],
+ ['Contact form','Requests are emailed to Grant; the page promises a reply within one business day.'],
+ ['Headlines','Overpass ExtraBold uppercase in one colour.'],
+ ['Motion','Pinned scroll story, auto-running demo and sideways discipline cards, on the promo site only.'],
+ ['3D object','The palletizer retrofit cell from the P08 viewer, as the live render.'],
+ ['Discipline tasks','The six tasks per discipline listed in Part 2.'],
+ ['Hero headline','From first concept to preventative maintenance.'],
+ ['Hero panels','First concept (palletizer cell), Design in progress (P19), Preventative maintenance (P03 Gearbox running hot).'],
+ ['Dashboard','Shown as design-in-progress management, not a sales pipeline.'],
+ ['Versions','Web app for engineering teams, mobile app for technicians on the floor, Builder for engineers and integrators, Lite for technicians at the machine.'],
+ ['Audience','The site speaks to both engineers and technicians.'],
+ ['Ask Claude about us','Third outline button in the final call to action; the prompt leaves out pricing.'],
+ ['Lite screenshot','The On your phone card stays hidden.']
+];
+
+const total=26000;
+document.getElementById('strip').innerHTML=K.filter(s=>s.h>0).map(s=>`<a class="seg" href="#k${s.n}"><i style="background:${CATS[s.cat].c};width:${Math.max(6,Math.round(s.h/4500*100))}%"></i><span>${s.n}. ${esc(s.subj)}</span><em>${Math.round(s.h/900*10)/10} scr</em></a>`).join('');
+document.getElementById('legend').innerHTML=Object.values(CATS).map(c=>`<span style="--c:${c.c}">${esc(c.n)}</span>`).join('');
+
+const order=['nav','hero','story','proof','spot','vert','trust','integ','close','contact'];
+const groups=(arr,kind)=>order.map(k=>{
+ const list=arr.filter(s=>s.cat===k); if(!list.length) return '';
+ const c=CATS[k];
+ return `<div class="group"><div class="ghead"><div><span class="mono tag" style="--c:${c.c}">${esc(c.n)}</span></div><p class="mu" style="margin:0">${esc(c.d)}</p></div><div class="cards${list.length===1?' one':''}">${list.map(s=>card(s,kind)).join('')}</div></div>`;
+}).join('');
+const card=(s,kind)=>`<article class="card" id="${kind}${s.n}">${wf(s.wf,kind==='k'?s.g:'')}
+<div class="top"><span class="subj">${esc(s.subj)}</span><span class="num">${kind==='k'?(s.h?`#${s.n} · ${s.top.toLocaleString()} px`:`#${s.n}`):`#${s.n}`}</span></div>
+<div class="hl">${esc(s.hl)}</div>${s.pat?`<div class="pat">${esc(s.pat)}</div>`:''}
+<ul>${s.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+${kind==='k'?`<div class="why"><b>Why it works.</b> ${esc(s.why)}</div>`:`<div class="why src"><b>Visual from.</b> ${esc(s.src)}</div>`}</article>`;
+
+document.getElementById('kgroups').innerHTML=groups(K,'k');
+document.getElementById('dgroups').innerHTML=groups(D,'d');
+document.getElementById('look-rows').innerHTML=LOOK.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const DISC=[
+ ['01 / 05','Mechanical','From a problem on the floor to a checked, released part','Fewer trips between the drawing, the data sheet and the calculator.',[
+  ['Check a component under load','"Gearbox running hot": GB-220 checked against the drive load and service factor, with sources','P03 conversation'],
+  ['Size a drive','Gear ratio for a hoist drive','Calculator card'],
+  ['Choose a material','Compare 304 and 316 stainless for washdown','Answer with a two-row comparison'],
+  ['Model a part','Conveyor transfer bracket, opened in 3D next to the chat','P08 viewer'],
+  ['Size cylinders','Pneumatic cylinder force and hydraulic cylinder sizing','Calculator cards'],
+  ['Find it in the files','Answers that point to the drawing, manual or data sheet they came from','Source list in P03']]],
+ ['02 / 05','Electrical','From a load list to an ordered panel','Motor, drive and wiring decisions made with the data sheets in hand.',[
+  ['Size a drive','Washdown motor VFD sizing','Sample project'],
+  ['Read a data sheet','Motor M-4410: ratings and limits pulled from the upload','P07 upload, P03 sources'],
+  ['Fill a cable tray','Cable tray fill calculation','Calculator card'],
+  ['Order the parts','"Order VFD and motor set" tracked to done','P19 dashboard row'],
+  ['Ask the vendor','A drafted request to the motor vendor, with the specs attached','Chat answer'],
+  ['Keep it with the job','Panel documents saved to the project in the Vault','P09 vault']]],
+ ['03 / 05','Controls','From I/O list to a passed acceptance test','Controls work that stays tied to the machine it runs.',[
+  ['Draft the I/O','Capping station I/O list draft','Sample chat'],
+  ['Troubleshoot a fault','Servo axis overcurrent fault, worked through step by step','Sample chat'],
+  ['Name the tags','PLC tag naming convention','Sample chat'],
+  ['Scope an upgrade','Case erector controls upgrade','Sample project'],
+  ['Prepare the FAT','"Send FAT checklist to customer" on the weekly view','P19 dashboard row'],
+  ['Track the stage','Stage bars from design to FAT for each project','P05 projects']]],
+ ['04 / 05','Software','From a request to a tracked release','Applications, firmware and integrations kept with the equipment they serve.',[
+  ['Applications','Screen list and change notes for an operator application','Chat answer'],
+  ['Firmware','Which controller runs which version, kept in the project','Project notes'],
+  ['Integrations','Line data mapped to the systems that need it','Chat answer'],
+  ['Organize the code','GitHub branch organization','Sample chat'],
+  ['Read the data','Downtime by cause from stoppages','Sample chat, chart answer'],
+  ['Release it','A release checklist that ends in a dated project note','P06 workspace']]],
+ ['05 / 05','Manufacturing','From the line layout to the work on the floor','Process plans, work instructions and tooling made from the same project.',[
+  ['Process plans','Process document for each process in the line','P12 process config'],
+  ['Lay out the line','Processes drawn to scale with flow arrows','P12 layout view'],
+  ['Work instructions','Steps written from the model and the process sheet','P12 exports'],
+  ['Tooling','Tooling list for the palletizer retrofit','Project notes'],
+  ['Throughput and air','Line throughput and compressed air leak estimate','Calculator cards'],
+  ['Schedule the build','Build and install on a Gantt, due dates on the dashboard','P06 schedule, P19']]]
+];
+document.getElementById('disc').innerHTML=DISC.map(d=>`<article class="card"><div class="top"><span class="subj">${esc(d[1])}</span><span class="num">${esc(d[0])}</span></div><div class="hl">${esc(d[2])}</div><div class="pat">Outcome: ${esc(d[3])}</div><ul>${d[4].map(t=>`<li><b>${esc(t[0])}.</b> ${esc(t[1])} <span class="mu">· ${esc(t[2])}</span></li>`).join('')}</ul></article>`).join('');
+document.getElementById('qs').innerHTML=QS.map(q=>`<div class="q"><b>${esc(q[0])}</b>${esc(q[1])}</div>`).join('');
+}
+</script>
+</body>
+</html>

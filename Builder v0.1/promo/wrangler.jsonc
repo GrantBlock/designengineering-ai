@@ -1,0 +1,24 @@
+{
+  // Promo site Worker (build plan section 3): static pages plus the contact route.
+  // Separate from the prototype Worker in the repository root; deploy from this folder.
+  // The address requests go to is the secret CONTACT_TO, never written in any file.
+  "name": "designengineering-ai-promo",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email Routing send binding with no fixed address: it can send only to
+  // destination addresses verified in Email Routing, and the code sends only to CONTACT_TO.
+  "send_email": [{ "name": "MAIL" }],
+  "vars": {
+    // Public values. The Turnstile site key is shown in the page by design.
+    "CONTACT_FROM": "demo-requests@designengineering.ai",
+    "TURNSTILE_SITE_KEY": ""
+  }
+  // Secrets (set with `npx wrangler secret put <NAME>`): CONTACT_TO, TURNSTILE_SECRET.
+}
