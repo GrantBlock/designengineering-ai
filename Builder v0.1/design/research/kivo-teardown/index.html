@@ -345,8 +345,8 @@ const D=[
   items:['Buttons: Book a demo (steel blue) · Talk to Block Concepts (outline)','Large 3D part on the right, the same one as the hero and the contact page','Strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
   src:'Both buttons open the contact page'},
  {n:20,cat:'contact',subj:'Contact page',wf:'contact',hl:'See it run on your own projects.',
-  items:['Mark and a "Back to Design Engineering" link only','Eyebrow "Design Engineering × Block Concepts"; one paragraph on booking a live walkthrough','Three promise cards around the 3D part: A walkthrough on your own files · Watch a quote built from a real job · A reply within [response time]','Form card on bc-surface with bc-field inputs: name, company, work email, discipline (Mechanical, Electrical, Controls, Software, Manufacturing), what you want to see; Send request in bc-steel-blue','After sending: a confirmation in the same card, no page change','Bottom strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
-  src:'New page; form built from system-kit fields and Button. Needs somewhere to send requests (question 5)'},
+  items:['Mark and a "Back to Design Engineering" link only','Eyebrow "Design Engineering × Block Concepts"; one paragraph on booking a live walkthrough','Three promise cards around the 3D part: A walkthrough on your own files · Watch a quote built from a real job · A reply within [response time]','Form card on bc-surface with bc-field inputs: name, company, work email, discipline (Mechanical, Electrical, Controls, Software, Manufacturing), what you want to see; Send request in bc-steel-blue','After sending: a confirmation in the same card, no page change','Send request emails the details to Grant. Draft (not yet approved by Grant): a Cloudflare Worker sends the email, since the site already deploys to Cloudflare','Bottom strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
+  src:'New page; form built from system-kit fields and Button. Requests are emailed to Grant (decided 2026-12-16); the address stays in server settings, never on the page'},
  {n:19,cat:'nav',subj:'Footer',wf:'footer',hl:'Design Engineering · designengineering.ai',
   items:['Product, Disciplines, How it works, Builder & Lite, Help, Book a demo','© 2026 Block Concepts LLC'],
   src:'P22 help for the Help link'}
@@ -368,7 +368,7 @@ const QS=[
  ['3. Motif','Which part should be the recurring 3D object? A Block Concepts part would be best if one can be shown.'],
  ['4. Discipline tiles','Six real tasks per discipline for section 11: want me to draft them from the prompt cards for you to edit?']
 ];
-QS.push(['5. Contact form','Where should demo requests go: an email address, or a CRM such as HubSpot like Kivo uses? And what reply time can we promise?']);
+QS.push(['5. Reply time','Demo requests go to your email. What reply time can the contact page promise, for example one business day like Kivo?']);
 
 const total=26000;
 document.getElementById('strip').innerHTML=K.filter(s=>s.h>0).map(s=>`<a class="seg" href="#k${s.n}"><i style="background:${CATS[s.cat].c};width:${Math.max(6,Math.round(s.h/4500*100))}%"></i><span>${s.n}. ${esc(s.subj)}</span><em>${Math.round(s.h/900*10)/10} scr</em></a>`).join('');
