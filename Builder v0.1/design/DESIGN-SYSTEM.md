@@ -115,3 +115,4 @@ The Block Concepts Word-document tokens (light theme, 2px and 4px corners, Aptos
 - [stated] 2026-12-16: Supersedes the "Start free" line above. The promotional site is two pages like Kivo's: a main demo page and a contact page. No pricing, levels or free sign-up on it, because pricing is not ready to publish and the product is not free. Every primary button is "Book a demo" and opens the contact page. Layout draft: `research/kivo-teardown/index.html`.
 - [stated] 2026-12-16: Contact page demo requests are emailed to Grant, not sent to a CRM. The address is kept in server settings, never in the page. Draft (not yet approved by Grant): a Cloudflare Worker sends the email.
 - [stated] 2026-12-16: The contact page promises a reply within one business day.
+- [stated] 2026-12-16: Promo site headlines keep the design system style: Overpass ExtraBold uppercase in one colour. No lighter or two-tone marketing headline like Kivo's.
