@@ -11,7 +11,7 @@ const DESIGN = path.resolve(__dirname, '../../design');
 const OUT = path.resolve(__dirname, '../shots');
 const NM = path.join(__dirname, 'node_modules');
 const ORIGIN = 'http://app.local';
-const DEMO_NAME = 'Demo user'; // Draft (not yet approved by Grant): build plan section 3, [demo name]
+const DEMO_NAME = 'Demo user'; // Decided by Grant 2026-12-16 (build plan section 3)
 
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp' };
 const mime = f => MIME[f.split('.').pop()] || 'application/octet-stream';

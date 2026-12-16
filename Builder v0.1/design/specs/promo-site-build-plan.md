@@ -34,7 +34,7 @@ Every picture on the promo site is a screenshot of the current prototype (`desig
 - Source: the prototype pages in the repository at the latest `origin/development`, served locally to the browser (no server needed; see the prompt for capture). The deployed `workers.dev` URL is the fallback (A).
 - Sizes: desktop 1440 × 900 at 2x; phone as iPhone 15 at 3x. Crops for tiles are taken by the script from a named element (for example the P19 summary tiles), not cut by hand.
 - Formats: WebP for the page (with PNG originals kept beside them) (A).
-- Redaction at capture time, not by editing the prototype: the sidebar footer "Grant · Pro" becomes `[demo name]` (the prototype uses "Demo user", Draft, not yet approved by Grant), and the P15 name and sign-in location are replaced. The script fails if "Pro", "Starter", "Turbo", "$" or "free" appear in any captured text (pricing rule).
+- Redaction at capture time, not by editing the prototype: the sidebar footer "Grant · Pro" becomes "Demo user" ([stated] 2026-12-16), and the P15 name and sign-in location are replaced. The script fails if "Pro", "Starter", "Turbo", "$" or "free" appear in any captured text (pricing rule).
 - A manifest (`shots.json`) lists every picture: file, prototype page, state, crop, size, and the promo section that uses it. The page reads pictures only through the manifest, so a missing shot is caught by a check, not found as a broken image.
 
 ## 3. Where it lives (needs Grant)
@@ -46,7 +46,7 @@ Every picture on the promo site is a screenshot of the current prototype (`desig
 | Address | Preview on `workers.dev` behind Cloudflare Access until Grant approves; later the root of `designengineering.ai` (prototype moves to a subdomain) [Grant to decide] |
 | Email sender | Cloudflare Email Routing's send-email binding, to Grant's verified address (A); fallback a transactional email service [Grant to decide] |
 | Spam control | Cloudflare Turnstile on the form (A) |
-| Demo name in screenshots | "Demo user", as in the prototype (A); a named person such as "Alex Rivera · Block Concepts" is the alternative [Grant to decide] |
+| Demo name in screenshots | [stated] 2026-12-16: "Demo user" (Grant) |
 
 ## 4. Phases
 
@@ -118,3 +118,4 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 - [stated] 2026-12-16: Grant asked for the plan, prompts and teardown to be brought in line with the prototype and the decisions above (section 1, section 5 table, demo name, pull request rule).
 - Draft (not yet approved by Grant): 2026-12-16: open question: the App Plan and SBA plan name maintenance technicians as the first customers, while the hero paragraph and the Ask Claude prompt speak to "engineering and manufacturing teams". Should the hero name technicians?
 - [stated] 2026-12-16: The site speaks to both engineers and technicians (Grant). The mobile app is more for technicians and Builder more for engineering. Hero paragraph, title, description and Ask Claude prompt now name both; the versions section has four cards: web app, mobile app, Builder, Lite. Closes the open audience question above.
+- [stated] 2026-12-16: The name in promo screenshots is "Demo user" (Grant). Answers the demo-name row in section 3.
