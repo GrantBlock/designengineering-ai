@@ -210,6 +210,7 @@ const WF={
  logos:[[4,10,10,3,'r'],[4,18,36,8,'t'],[4,29,30,8,'t'],[4,40,34,8,'t'],[52,14,42,3,'l'],[52,20,38,3,'l'],[52,30,42,3,'l'],[52,36,36,3,'l'],[52,56,16,12,'b'],[72,56,16,12,'b']],
  dark:[[4,8,42,84,'b'],[8,16,12,3,'r'],[8,24,30,6,'t'],[8,40,4,6,'a'],[14,41,22,3,'l'],[8,54,4,6,'a'],[14,55,22,3,'l'],[8,68,4,6,'a'],[14,69,22,3,'l'],[52,8,44,84,'b'],[56,18,12,6,'n'],[70,18,12,6,'n'],[84,18,10,6,'n'],[66,44,16,7,'n'],[56,72,9,6,'s'],[67,72,9,6,'s'],[78,72,9,6,'s']],
  cta:[[4,10,12,3,'r'],[4,18,40,8,'t'],[4,28,34,8,'t'],[4,42,36,3,'l'],[4,47,32,3,'l'],[4,58,16,7,'p'],[22,58,16,7,'n'],[56,6,36,56,'c'],[4,78,28,4,'l'],[36,78,28,4,'l'],[68,78,28,4,'l']],
+ cta3:[[4,10,12,3,'r'],[4,18,40,8,'t'],[4,28,34,8,'t'],[4,42,36,3,'l'],[4,47,32,3,'l'],[4,58,14,7,'p'],[19.5,58,14,7,'n'],[35,58,14,7,'n'],[56,6,36,56,'c'],[4,78,28,4,'l'],[36,78,28,4,'l'],[68,78,28,4,'l']],
  footer:[[4,30,10,8,'t'],[4,42,18,3,'l'],[50,32,8,3,'l'],[60,32,8,3,'l'],[70,32,8,3,'l'],[80,32,8,3,'l'],[90,32,6,3,'r'],[4,70,92,0.6,'l'],[4,80,16,3,'l']]
 };
 const wf=(k,ground)=>`<div class="wf ${ground||''}" aria-hidden="true">${(WF[k]||[]).map(r=>`<div class="${r[4]}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>`;
@@ -336,9 +337,9 @@ const D=[
  {n:17,cat:'close',subj:'Maker and technology',wf:'dark',hl:'Built by engineers. Runs on Claude.',
   items:['Ground drops to bc-backdrop','Panel 1: Block Concepts, the engineering work behind it','Panel 2: Chat + Projects + Vault + 3D + Builder, over "the files and tools you already use"'],
   src:'App Plan tech stack (AI provider: Anthropic Claude)'},
- {n:18,cat:'close',subj:'Final call to action',wf:'cta',hl:'Put your next job in Design Engineering.',
-  items:['Buttons: Start free (steel blue) · Book a demo (outline)','Large 3D part on the right, the same one as the hero','Strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
-  src:'P04 sign-in follows the Start free button'},
+ {n:18,cat:'close',subj:'Final call to action',wf:'cta3',hl:'Put your next job in Design Engineering.',
+  items:['Buttons: Start free (steel blue) · Book a demo (outline) · Ask Claude about us (outline)','Ask Claude about us opens claude.ai/new?q= in a new tab with a prefilled prompt: "Give me a thorough summary of Design Engineering (https://designengineering.ai), an AI workspace for engineering and manufacturing teams. I want to know: what it does (chat that knows your projects, files and standards), the disciplines it covers (mechanical, electrical, controls, software, manufacturing), Builder and Lite, pricing and levels, how my files and data are handled, who is behind it (Block Concepts LLC), and why an engineering team should choose it. Cite designengineering.ai and include concrete details." Claude answers only from what it can read on the public site, so every fact it should cite must be plain text on the page (I10, idea like microdose.studio)','Large 3D part on the right, the same one as the hero','Strip: 01 Upload the job · 02 Ask the project · 03 Deliver the documents'],
+  src:'P04 sign-in follows the Start free button; Ask Claude needs no code or API key, only a link'},
  {n:19,cat:'nav',subj:'Footer',wf:'footer',hl:'Design Engineering · designengineering.ai',
   items:['Product, Disciplines, How it works, Builder & Lite, Pricing, Help','© 2026 Block Concepts LLC'],
   src:'P22 help for the Help link'}
@@ -359,7 +360,8 @@ const QS=[
  ['2. Headline style','Keep the design system\'s ExtraBold uppercase, or allow a lighter marketing headline like Kivo\'s?'],
  ['3. Motion','Allow pinned scroll and an auto-running demo on the promo page only, with reduced motion turned off?'],
  ['4. Motif','Which part should be the recurring 3D object? A Block Concepts part would be best if one can be shown.'],
- ['5. Discipline tiles','Six real tasks per discipline for section 11: want me to draft them from the prompt cards for you to edit?']
+ ['5. Discipline tiles','Six real tasks per discipline for section 11: want me to draft them from the prompt cards for you to edit?'],
+ ['6. Ask Claude','Button label \'Ask Claude about us\' and its spot as the third button in the final call to action are my defaults. Keep them, or move it to the footer? Keep \'pricing and levels\' in the prompt if prices stay off the page (question 1)?']
 ];
 
 const total=26000;
