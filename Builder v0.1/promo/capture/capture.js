@@ -21,8 +21,8 @@ const BANNED = [[/\bPro\b/, 'Pro'], [/\bStarter\b/, 'Starter'], [/\bTurbo\b/, 'T
 
 // The abbreviated prototype set. Full set is section 5 of the build plan.
 const SHOTS = [
-  { file: 'p03-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot, answer with sources', crop: '.de-shell-main', section: '1 Hero panel 2; 2 Story step 2' },
-  { file: 'p19-week', page: 'P19-dashboard/index.html', state: 'Week 46', crop: '.de-shell-main', section: '1 Hero panel 3' },
+  { file: 'p03-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot, answer with sources', crop: '.de-shell-main', section: '1 Hero panel 3 (maintenance); 2 Story step 2' },
+  { file: 'p19-week', page: 'P19-dashboard/index.html', state: 'Week 46', crop: '.de-shell-main', section: '1 Hero panel 2' },
   { file: 'p19-full', page: 'P19-dashboard/index.html', state: 'Week 46, whole window', crop: null, section: '3 Product window' },
   { file: 'p07-upload', page: 'P07-upload-flow/index.html', state: 'All uploads, upload tray open', crop: null, section: '2 Story step 1' },
   { file: 'p08-viewer', page: 'P08-3d-viewer/index.html', state: 'Palletizer retrofit cell with chat', crop: null, section: '2 Story step 3' },
