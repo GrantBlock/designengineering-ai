@@ -45,9 +45,9 @@
             </select>
           </label>
           <label class="field"><span>What do you want to see?</span><textarea name="see" placeholder="For example: a quote built from our conveyor drawings"></textarea></label>
+          <div id="ts" class="ts"></div>
           <p id="err" class="muted" role="alert" style="min-height:1.6em;font-size:14px"></p>
-          <button class="btn btn-primary" type="submit" style="width:100%">Send request</button>
-          <p class="proto-note" style="margin-top:16px"><b>Prototype</b>This form does not send anything yet. Phase 5 adds the route that emails the request.</p>
+          <button class="btn btn-primary" id="send" type="submit" style="width:100%">Send request</button>
         </form>
         <div class="sent" tabindex="-1" id="sent">
           <div class="eyebrow">Request received</div>
@@ -80,17 +80,49 @@ window.addEventListener('message', function (e) {
     var f = l.querySelector('iframe'); if (f && f.contentWindow === e.source) l.classList.add('ready');
   });
 });
-document.getElementById('form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target.elements, err = document.getElementById('err');
-  if (!f.name.value.trim() || !f.company.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) {
-    err.textContent = 'Please add your name, company and a work email.';
-    return;
-  }
-  err.textContent = '';
-  document.getElementById('card').classList.add('done');
-  document.getElementById('sent').focus();
-});
+// Contact form: the Worker checks it, runs the Turnstile spam check and emails the request.
+(function () {
+  var form = document.getElementById('form'), err = document.getElementById('err'), send = document.getElementById('send');
+  var widget = null, siteKey = '';
+  // The Turnstile site key comes from the Worker, so the page has nothing to change when it is set.
+  fetch('/api/contact').then(function (r) { return r.ok ? r.json() : {}; }).then(function (c) {
+    siteKey = c.siteKey || ''; if (!siteKey) return;
+    window.onTurnstile = function () {
+      widget = turnstile.render('#ts', { sitekey: siteKey, theme: 'dark', action: 'contact' });
+    };
+    var t = document.createElement('script');
+    t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstile&render=explicit';
+    t.async = true; document.head.appendChild(t);
+  }).catch(function () {});
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    if (!f.name.value.trim() || !f.company.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) {
+      err.textContent = 'Please add your name, company and a work email.';
+      return;
+    }
+    if (!siteKey) { err.textContent = 'The form is not set up yet. Please try again later.'; return; }
+    var token = widget !== null && window.turnstile ? turnstile.getResponse(widget) : '';
+    if (!token) { err.textContent = 'Please finish the spam check above the button.'; return; }
+    err.textContent = ''; send.disabled = true; send.textContent = 'Sending';
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, company: f.company.value, email: f.email.value,
+        discipline: f.discipline.value, see: f.see.value, token: token })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || ''); });
+    }).then(function () {
+      document.getElementById('card').classList.add('done');
+      document.getElementById('sent').focus();
+    }).catch(function (x) {
+      err.textContent = x.message || 'We could not send your request. Please try again in a minute.';
+      send.disabled = false; send.textContent = 'Send request';
+      if (widget !== null && window.turnstile) turnstile.reset(widget);
+    });
+  });
+})();
 </script>
 </body>
 </html>

@@ -313,3 +313,5 @@ footer{background:var(--bc-backdrop);border-top:1px solid var(--bc-hairline);pad
 .dark-panels h3{font-size:22px;margin:12px 0 10px}
 @media (max-width:760px){.dark-panels{grid-template-columns:1fr}}
 .disc-sec.pinned .disc-head,.disc-sec.pinned .disc-track-outer{width:100%}
+.ts{min-height:0;margin-top:4px}
+.ts:not(:empty){min-height:65px}

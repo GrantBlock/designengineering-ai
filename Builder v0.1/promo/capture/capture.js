@@ -17,7 +17,7 @@ const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: '
 const mime = f => MIME[f.split('.').pop()] || 'application/octet-stream';
 
 // Pricing rule and personal info: the build fails if any of these show in captured text.
-const BANNED = [[/\bPro\b/, 'Pro'], [/\bStarter\b/, 'Starter'], [/\bTurbo\b/, 'Turbo'], [/\$/, '$'], [/\bfree\b/i, 'free'], [/\bGrant\b/, "Grant's name"]];
+const BANNED = [[/\bPro\b/, 'Pro'], [/\bStarter\b/, 'Starter'], [/\bTurbo\b/, 'Turbo'], [/\$/, '$'], [/\bfree\b/i, 'free'], [/\bGrant\b/, "Grant's name"], [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, 'an email address'], [/\(?\d{3}\)?[ .-]\d{3}-\d{4}/, 'a phone number']];
 
 // The abbreviated prototype set. Full set is section 5 of the build plan.
 const SHOTS = [
@@ -69,6 +69,10 @@ async function redact(pg) {
     for (let n; (n = w.nextNode());) {
       if (/Grant\s*[· ]+\s*Pro/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Grant\s*[· ]+\s*Pro/g, name);
       else if (/\bGrant\b/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\bGrant Block\b/g, name).replace(/\bGrant\b/g, name);
+      // Contact details (the drawing title block carries a work email and phone) become the site address.
+      if (/@|\d{3}\)?[ .-]\d{3}-\d{4}/.test(n.nodeValue)) n.nodeValue = n.nodeValue
+        .replace(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi, 'designengineering.ai')
+        .replace(/\s*·?\s*\(?\d{3}\)?[ .-]\d{3}-\d{4}/g, '');
     }
   }, DEMO_NAME);
 }
