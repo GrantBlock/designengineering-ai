@@ -8,12 +8,26 @@
 <meta name="description" content="Book a live walkthrough of Design Engineering on your own engineering files. Block Concepts replies within one business day.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="promo.css">
+<script>/* Light or dark view: saved choice, else the device setting. Set before paint. */
+(function () { var t = null; try { t = localStorage.getItem('de-theme'); } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t); })();</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l.9-4.3A8 8 0 1 1 20 12z"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.3M12 16.3v.1"/></symbol>
+  <symbol id="i-design" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-deliver" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4"/></symbol>
+  <symbol id="i-invite" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M18 8v6M15 11h6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
 <!-- 20 Contact page (abbreviated prototype). The form does not send yet: phase 5 adds the Worker route that emails Grant. -->
 <nav class="nav" aria-label="Main">
   <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">Design Engineering</a>
-  <a class="btn btn-outline" href="index.html" style="margin-left:auto">Back to Design Engineering</a>
+  <button class="theme-btn" id="theme" type="button" aria-label="Switch to light view" style="margin-left:auto"><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  <a class="btn btn-outline" href="index.html">Back</a>
 </nav>
 
 <main class="contact">
@@ -58,9 +72,10 @@
     </div>
     <div class="wrap">
       <div class="strip">
-        <div><b>01</b>Upload the job</div>
-        <div><b>02</b>Ask the project</div>
-        <div><b>03</b>Deliver the documents</div>
+        <div><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg></span>Upload</div>
+        <div><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg></span>Ask</div>
+        <div><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg></span>Design</div>
+        <div><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg></span>Deliver</div>
       </div>
     </div>
   </section>
@@ -74,6 +89,13 @@
 </footer>
 
 <script>
+// Light or dark view.
+(function () {
+  var root = document.documentElement, tb = document.getElementById('theme');
+  function label() { tb.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? 'Switch to dark view' : 'Switch to light view'); }
+  tb.onclick = function () { var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; root.setAttribute('data-theme', t); try { localStorage.setItem('de-theme', t); } catch (e) {} label(); };
+  label();
+})();
 // Live 3D render of the palletizer cell: the still shows until the model is drawn.
 window.addEventListener('message', function (e) {
   if (e.data && e.data.cell === 'ready') document.querySelectorAll('.live').forEach(function (l) {
