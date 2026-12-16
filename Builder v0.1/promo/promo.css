@@ -42,14 +42,20 @@ a:hover{text-decoration:underline}
 .eyebrow{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bc-steel-blue-text)}
 .mono{font-family:var(--mono)}
 .muted{color:var(--bc-muted)}
-/* Headlines: sentence case, ExtraBold, one colour (design feedback 2026-12-16). */
-h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
-h1{font-size:clamp(40px,6.4vw,80px)}
-h2{font-size:clamp(30px,4.4vw,52px);margin-top:12px}
+/* Headlines (Grant 2026-12-16): Kivo's heading theme in our type. Light weight at full size, two tones:
+   the first part in ink, the rest in grey (.t2). Sentence case, Steel Blue stays out of headlines. */
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:.98;margin:0}
+h1{font-size:clamp(52px,8.6vw,124px)}
+h2{font-size:clamp(44px,6.6vw,96px)}
+.t2{color:var(--bc-muted)}
 h3{font-size:20px;line-height:1.25;font-weight:700;margin:0}
 p{margin:0}
 section{padding:clamp(72px,10vw,128px) 0;background:var(--bc-canvas);color:var(--bc-ink)}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--bc-muted);margin-top:18px;max-width:44ch}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--bc-muted);margin-top:18px;max-width:36ch;line-height:1.5}
+/* Section head: headline left, one sentence right, as on Kivo */
+.shead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
+.shead .lead{margin:0 0 .5em}
+@media (max-width:860px){.shead{grid-template-columns:1fr;gap:20px}}
 .center{text-align:center}
 .center .lead{margin-left:auto;margin-right:auto}
 .head{max-width:760px}
@@ -57,7 +63,8 @@ section{padding:clamp(72px,10vw,128px) 0;background:var(--bc-canvas);color:var(-
 
 /* Icons: one set for Upload, Ask, Design, Deliver */
 .ico{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.chip-ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bc-steel-blue-tint);color:var(--bc-steel-blue-text);font-size:24px;flex:none}
+.chip-ico{display:inline-grid;place-items:center;color:var(--bc-steel-blue-text);font-size:30px;flex:none}
+.chip-ico .ico{stroke-width:1.3}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--sans);border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;white-space:nowrap}
@@ -94,9 +101,12 @@ html[data-theme=light] .theme-btn .moon{display:none}
 
 /* 1 Hero */
 .hero{padding-top:clamp(120px,14vw,160px);padding-bottom:clamp(64px,8vw,96px)}
-.hero h1{display:flex;flex-wrap:wrap;gap:.06em .34em;margin-top:18px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;align-items:end}
+.hero-top .lead{margin-top:0}
+@media (max-width:960px){.hero-top{grid-template-columns:1fr;gap:28px}}
+.hero h1 .hl{display:flex;flex-wrap:wrap;gap:0 .3em}
 .verb{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}
-.verb .ico{font-size:.6em;color:var(--bc-steel-blue-text);stroke-width:1.5}
+.verb .ico{font-size:.46em;color:var(--bc-steel-blue-text);stroke-width:1.1}
 .demo{margin-top:clamp(40px,6vw,64px)}
 .demo-steps{display:flex;gap:4px;flex:1;justify-content:center;min-width:0}
 .demo-steps button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#9d9da3;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;cursor:pointer;position:relative;overflow:hidden}
@@ -117,9 +127,10 @@ html[data-theme=light] .theme-btn .moon{display:none}
 .how-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:56px;margin-top:24px}
 .how-step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.4;transition:opacity .3s}
 .how-step.on{opacity:1}
-.how-step h3{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.01em}
+.how-step h3{font-size:clamp(36px,4.4vw,60px);font-weight:300;letter-spacing:-.03em;line-height:1}
 .how-step p{color:var(--bc-muted);max-width:34ch;font-size:17px}
 .how-step .inline-shot{display:none}
+.how-step .chip-ico{align-self:flex-start}
 .how-visual{position:sticky;top:110px;height:calc(100vh - 160px);max-height:620px;display:flex;align-items:center}
 .window-stack{position:relative;aspect-ratio:16/10}
 .window-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .4s}
@@ -145,7 +156,8 @@ html[data-theme=light] .theme-btn .moon{display:none}
 .app-shot.ph{display:flex;justify-content:center;padding-top:18px}
 .app-shot.ph img{width:52%;height:auto;object-fit:initial;border-radius:16px 16px 0 0}
 .app-body{padding:18px 18px 20px}
-.app-body h3{margin-top:8px;font-size:20px}
+.app-body .for{color:var(--bc-muted);font-size:14px}
+.app-body h3{margin-top:2px;font-size:24px;font-weight:400;letter-spacing:-.01em}
 .app-body p{color:var(--bc-muted);font-size:15px;margin-top:4px}
 .invite{display:flex;align-items:center;gap:16px;margin-top:14px;background:var(--bc-surface);border:1px solid var(--bc-edge);border-radius:18px;padding:18px 20px}
 .invite h3{font-size:18px}
@@ -159,7 +171,7 @@ html[data-theme=light] .theme-btn .moon{display:none}
 .tabbar button[aria-selected=true]{color:var(--bc-ink);border-bottom-color:var(--bc-steel-blue)}
 .tabpanel{padding-top:36px}
 .tp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
-.tp-grid h3{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.01em}
+.tp-grid h3{font-size:clamp(32px,3.6vw,48px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
 .tasks{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .tasks span{background:var(--bc-surface);border:1px solid var(--bc-edge);border-radius:999px;padding:8px 14px;font-size:14px}
 .ask-vis{position:relative}
@@ -176,6 +188,7 @@ html[data-theme=light] .theme-btn .moon{display:none}
 .band{background:var(--bc-steel-blue);color:#fff;padding:clamp(48px,7vw,80px) 0}
 .band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .band h2{color:#fff;margin:0}
+.band .t2{color:rgba(255,255,255,.62)}
 .band p{color:rgba(255,255,255,.88);margin-top:10px;font-size:18px}
 .btn-white{background:#fff;color:#1e1e20}
 .btn-white:hover{background:#ececed}
@@ -185,7 +198,7 @@ html[data-theme=light] .theme-btn .moon{display:none}
 .ftile{background:var(--bc-surface);border:1px solid var(--bc-edge);border-radius:14px;padding:18px}
 .ftile .ft{display:inline-block;margin-bottom:14px}
 .ftile b{display:block;font-size:15px}
-.fineprint{font:500 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bc-muted);margin-top:28px}
+.fineprint{font-size:14px;color:var(--bc-muted);margin-top:24px;max-width:40ch}
 @media (max-width:600px){.ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 7 Built at Block Concepts */
@@ -195,8 +208,8 @@ html[data-theme=light] .theme-btn .moon{display:none}
 
 /* 8 Closing call to action */
 .verbs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:28px}
-.verbs span{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bc-muted)}
-.verbs .chip-ico{width:40px;height:40px;font-size:22px}
+.verbs span{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:var(--bc-muted)}
+.verbs .chip-ico{font-size:24px}
 .close-cell{max-width:760px;margin:48px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--bc-edge)}
 
 /* Live 3D render: the still shows until the model is drawn */

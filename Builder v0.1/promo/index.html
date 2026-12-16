@@ -42,12 +42,15 @@
 <!-- 1 Hero: the four verbs and one animated demo -->
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Design Engineering · For engineers and technicians</div>
-    <h1><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Upload.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg>Ask.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg>Design.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg>Deliver.</span></h1>
+    <div class="hero-top">
+    <h1><span class="hl"><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Upload.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg>Ask.</span></span><span class="hl t2"><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg>Design.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg>Deliver.</span></span></h1>
+    <div>
     <p class="lead">An AI workspace that knows your project files, from desk to machine.</p>
     <div class="btns">
       <a class="btn btn-primary" href="contact.html">Book a demo</a>
       <a class="btn btn-outline" href="contact.html">Talk to Block Concepts</a>
+    </div>
+    </div>
     </div>
     <div class="window demo" id="demo" aria-roledescription="demo" aria-label="Gearbox running hot, in four steps">
       <div class="window-bar"><i></i><i></i><i></i><div class="demo-steps" role="group" aria-label="Demo steps"><button type="button" data-i="0" aria-current="true"><b>01</b><span>Upload</span><i></i></button><button type="button" data-i="1"><b>02</b><span>Ask</span><i></i></button><button type="button" data-i="2"><b>03</b><span>Answer</span><i></i></button><button type="button" data-i="3"><b>04</b><span>Deliver</span><i></i></button></div></div>
@@ -64,9 +67,8 @@
 <!-- 2 Upload. Ask. Design. Deliver. -->
 <section class="alt" id="how">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">How it works</div>
-      <h2>Four steps, one project.</h2>
+    <div class="shead">
+      <h2>Four steps,<span class="t2"> one project.</span></h2>
       <p class="lead">Every answer, model and document stays tied to the job.</p>
     </div>
     <div class="how-grid">
@@ -107,8 +109,7 @@
 <section id="designer">
   <div class="wrap split">
     <div>
-      <div class="eyebrow">3D designer</div>
-      <h2>Describe it. Get the model.</h2>
+      <h2>Describe it.<span class="t2"> Get the model.</span></h2>
       <p class="lead">Describe a part or a change, then review it in 3D beside the chat.</p>
     </div>
     <div class="dev-stack">
@@ -121,27 +122,26 @@
 <!-- 4 One project, four apps -->
 <section class="alt" id="apps">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">One project, four apps</div>
-      <h2>Desk. Floor. Offline.</h2>
+    <div class="shead">
+      <h2>Desk. Floor.<span class="t2"> Offline.</span></h2>
       <p class="lead">Engineers design at the desk; technicians use it on the floor and offline.</p>
     </div>
     <div class="apps">
         <article class="app">
           <div class="app-shot"><img src="shots/p08-viewer.webp" alt="The web app with the 3D designer" loading="lazy"></div>
-          <div class="app-body"><div class="eyebrow">For engineers</div><h3>Web app</h3><p>Design and track every job at the desk.</p></div>
+          <div class="app-body"><p class="for">For engineers</p><h3>Web app</h3><p>Design and track every job at the desk.</p></div>
         </article>
         <article class="app">
           <div class="app-shot ph"><img src="shots/p02-phone.webp" alt="The mobile app chat start" loading="lazy"></div>
-          <div class="app-body"><div class="eyebrow">For technicians</div><h3>Mobile app</h3><p>Ask the project from the machine.</p></div>
+          <div class="app-body"><p class="for">For technicians</p><h3>Mobile app</h3><p>Ask the project from the machine.</p></div>
         </article>
         <article class="app">
           <div class="app-shot"><img src="shots/p17-builder.webp" alt="Builder packaging a project" loading="lazy"></div>
-          <div class="app-body"><div class="eyebrow">For integrators</div><h3>Builder</h3><p>Package a delivered job for the customer.</p></div>
+          <div class="app-body"><p class="for">For integrators</p><h3>Builder</h3><p>Package a delivered job for the customer.</p></div>
         </article>
         <article class="app">
           <div class="app-shot"><img src="shots/p16-lite.webp" alt="Lite opening a package offline" loading="lazy"></div>
-          <div class="app-body"><div class="eyebrow">At the machine</div><h3>Lite</h3><p>Manuals, model and chat, offline.</p></div>
+          <div class="app-body"><p class="for">At the machine</p><h3>Lite</h3><p>Manuals, model and chat, offline.</p></div>
         </article>
     </div>
     <div class="invite"><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-invite"/></svg></span><div><h3>Invite who needs it.</h3><p>Customers, vendors and technicians see only what you share.</p></div></div>
@@ -151,17 +151,15 @@
 <!-- 5 Disciplines -->
 <section id="disciplines">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Five disciplines</div>
-      <h2>Every discipline, one project.</h2>
+    <div class="shead">
+      <h2>Every discipline,<span class="t2"> one project.</span></h2>
       <p class="lead">Each one asks the same project, with its own files.</p>
     </div>
     <div class="tabbar" role="tablist" aria-label="Disciplines"><button role="tab" id="t-mechanical" aria-controls="p-mechanical" aria-selected="true">Mechanical</button><button role="tab" id="t-electrical" aria-controls="p-electrical" aria-selected="false" tabindex="-1">Electrical</button><button role="tab" id="t-controls" aria-controls="p-controls" aria-selected="false" tabindex="-1">Controls</button><button role="tab" id="t-software" aria-controls="p-software" aria-selected="false" tabindex="-1">Software</button><button role="tab" id="t-manufacturing" aria-controls="p-manufacturing" aria-selected="false" tabindex="-1">Manufacturing</button></div>
       <div class="tabpanel" role="tabpanel" id="p-mechanical" aria-labelledby="t-mechanical">
         <div class="tp-grid">
           <div>
-            <div class="eyebrow">Mechanical</div>
-            <h3 style="margin-top:10px">Problem to released part</h3>
+            <h3>Problem to released part</h3>
             <div class="tasks"><span>Check a part under load</span><span>Size a drive</span><span>Choose a material</span><span>Model a part</span><span>Size cylinders</span><span>Find it in the files</span></div>
           </div>
           <div class="ask-vis">
@@ -174,8 +172,7 @@
       <div class="tabpanel" role="tabpanel" id="p-electrical" aria-labelledby="t-electrical" hidden>
         <div class="tp-grid">
           <div>
-            <div class="eyebrow">Electrical</div>
-            <h3 style="margin-top:10px">Load list to ordered panel</h3>
+            <h3>Load list to ordered panel</h3>
             <div class="tasks"><span>Size a drive</span><span>Read a data sheet</span><span>Cable tray fill</span><span>Order the parts</span><span>Ask the vendor</span><span>Keep it with the job</span></div>
           </div>
           <div class="ask-vis">
@@ -188,8 +185,7 @@
       <div class="tabpanel" role="tabpanel" id="p-controls" aria-labelledby="t-controls" hidden>
         <div class="tp-grid">
           <div>
-            <div class="eyebrow">Controls</div>
-            <h3 style="margin-top:10px">I/O list to passed FAT</h3>
+            <h3>I/O list to passed FAT</h3>
             <div class="tasks"><span>Draft the I/O</span><span>Troubleshoot a fault</span><span>Name the tags</span><span>Scope an upgrade</span><span>Prepare the FAT</span><span>Track the stage</span></div>
           </div>
           <div class="ask-vis">
@@ -202,8 +198,7 @@
       <div class="tabpanel" role="tabpanel" id="p-software" aria-labelledby="t-software" hidden>
         <div class="tp-grid">
           <div>
-            <div class="eyebrow">Software</div>
-            <h3 style="margin-top:10px">Request to tracked release</h3>
+            <h3>Request to tracked release</h3>
             <div class="tasks"><span>Applications</span><span>Firmware</span><span>Integrations</span><span>Organize the code</span><span>Read the data</span><span>Release it</span></div>
           </div>
           <div class="ask-vis">
@@ -216,8 +211,7 @@
       <div class="tabpanel" role="tabpanel" id="p-manufacturing" aria-labelledby="t-manufacturing" hidden>
         <div class="tp-grid">
           <div>
-            <div class="eyebrow">Manufacturing</div>
-            <h3 style="margin-top:10px">Line layout to the floor</h3>
+            <h3>Line layout to the floor</h3>
             <div class="tasks"><span>Process plans</span><span>Lay out the line</span><span>Work instructions</span><span>Tooling</span><span>Throughput and air</span><span>Schedule the build</span></div>
           </div>
           <div class="ask-vis">
@@ -233,7 +227,7 @@
 <!-- Mid-page call to action -->
 <div class="band" role="region" aria-label="Book a demo">
   <div class="wrap">
-    <div><h2>See it on your job.</h2><p>Bring one real project; we walk through it with you.</p></div>
+    <div><h2>See it<span class="t2"> on your job.</span></h2><p>Bring one real project; we walk through it with you.</p></div>
     <a class="btn btn-white" href="contact.html">Book a demo</a>
   </div>
 </div>
@@ -242,8 +236,7 @@
 <section class="alt" id="files">
   <div class="wrap split">
     <div>
-      <div class="eyebrow">Files</div>
-      <h2>Works with your files.</h2>
+      <h2>Works with<span class="t2"> your files.</span></h2>
       <p class="lead">Bring STEP, PDF, drawings and photos as they are, with no CAD or PDM to replace.</p>
       <p class="fineprint">Files stay with the project owner. Customer files are not used to train models.</p>
     </div>
@@ -255,8 +248,7 @@
 <section class="bc" id="block-concepts">
   <div class="wrap split">
     <div>
-      <div class="eyebrow">Design Engineering × Block Concepts</div>
-      <h2>Built at Block Concepts.</h2>
+      <h2>Built at<span class="t2"> Block Concepts.</span></h2>
       <p class="lead">Built and used every day at Block Concepts, a Kansas automation company.</p>
       <div class="pills"><span>Mechanical</span><span>Electrical</span><span>Controls</span><span>Software</span><span>Manufacturing</span><span>Maintenance</span></div>
       <p class="fineprint">Runs on Claude · Lite runs a small on-device model</p>
@@ -269,7 +261,7 @@
 <section class="alt" id="start">
   <div class="wrap center">
     <div class="verbs"><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg></span>Upload</span><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg></span>Ask</span><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg></span>Design</span><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg></span>Deliver</span></div>
-    <h2>Bring your next job.</h2>
+    <h2>Bring your<span class="t2"> next job.</span></h2>
     <p class="lead">See it run on your own files, standards and questions.</p>
     <div class="btns">
       <a class="btn btn-primary" href="contact.html">Book a demo</a>
