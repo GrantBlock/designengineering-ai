@@ -98,3 +98,4 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 ## 7. Log
 
 - Draft (not yet approved by Grant): 2026-12-16: plan created from the Kivo teardown and Grant's decisions of the same day.
+- Draft (not yet approved by Grant): 2026-12-16: abbreviated prototype built in `promo/` before committing to the full build: capture script (`promo/capture/capture.js`, 9 shots, redaction, pricing-word check, `shots/shots.json`, contact sheet), main page with sections 0, 1, 2, 3, 11, 18 and 19, and the contact page with an in-card confirmation that sends nothing yet. Phase 0 answers were not given, so it uses the draft recommendations: folder `promo/`, demo name "Demo user". Preview: https://claude.ai/artifact/KnpxbX9qo92z2jZPx8RDDA (private to Grant).

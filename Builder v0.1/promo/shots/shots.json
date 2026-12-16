@@ -1,0 +1,78 @@
+{
+  "built": "2026-12-16T04:26:23.321Z",
+  "source": "design/exports at HEAD",
+  "shots": [
+    {
+      "file": "p03-answer.webp",
+      "page": "P03-chat-conversation/index.html",
+      "state": "Gearbox running hot, answer with sources",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "1 Hero panel 2; 2 Story step 2"
+    },
+    {
+      "file": "p19-week.webp",
+      "page": "P19-dashboard/index.html",
+      "state": "Week 46",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "1 Hero panel 3"
+    },
+    {
+      "file": "p19-full.webp",
+      "page": "P19-dashboard/index.html",
+      "state": "Week 46, whole window",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "3 Product window"
+    },
+    {
+      "file": "p07-upload.webp",
+      "page": "P07-upload-flow/index.html",
+      "state": "All uploads, upload tray open",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 Story step 1"
+    },
+    {
+      "file": "p08-viewer.webp",
+      "page": "P08-3d-viewer/index.html",
+      "state": "Palletizer retrofit cell with chat",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 Story step 3"
+    },
+    {
+      "file": "p06-exports.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=3",
+      "state": "Palletizer retrofit, Exports tab",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 Story step 4"
+    },
+    {
+      "file": "p02-phone.webp",
+      "page": "P02-chat-start-mobile/Design_Engineering_Mobile.html",
+      "state": "Chat start, phone",
+      "crop": "full window",
+      "size": "1179x1977",
+      "section": "Contact sheet only (later: 9 On your phone)"
+    },
+    {
+      "file": "cell.webp",
+      "page": "shared/renders/BC-Q-26041.html",
+      "state": "Palletizer retrofit cell, still",
+      "crop": "clip 800x640",
+      "size": "800x640",
+      "section": "1 Hero panel 1; 18 Final call to action; 20 Contact"
+    },
+    {
+      "file": "cell-turn.webp",
+      "page": "shared/renders/BC-Q-26041.html",
+      "state": "Palletizer retrofit cell, quarter turn, 46 frames",
+      "crop": "clip 800x640",
+      "size": "560x448",
+      "section": "1 Hero panel 1 (motion)"
+    }
+  ]
+}

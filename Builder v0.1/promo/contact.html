@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a demo · Design Engineering</title>
+<meta name="claude:search" content="Contact page to book a demo of Design Engineering: a short pitch, three promise cards, a 3D render of a palletizer cell and a demo request form.">
+<meta name="description" content="Book a live walkthrough of Design Engineering on your own engineering files. Block Concepts replies within one business day.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<!-- 20 Contact page (abbreviated prototype). The form does not send yet: phase 5 adds the Worker route that emails Grant. -->
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">Design Engineering</a>
+  <a class="btn btn-outline" href="index.html" style="margin-left:auto">Back to Design Engineering</a>
+</nav>
+
+<main class="contact">
+  <section style="padding-top:0">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="eyebrow">Design Engineering × Block Concepts</div>
+        <h1 style="margin-top:14px;font-size:clamp(34px,5vw,60px)">See it run on your own projects.</h1>
+        <p class="lead">Book a live walkthrough with Block Concepts. Bring a job you are working on and we will show you how Design Engineering reads the files, answers with sources and builds the documents from them.</p>
+        <img src="shots/cell.webp" alt="The palletizer retrofit cell" width="800" height="640" style="border-radius:16px;border:1px solid var(--bc-edge)">
+        <div class="promises">
+          <div class="promise"><i>01</i>A walkthrough on your own files</div>
+          <div class="promise"><i>02</i>Watch a quote built from a real job</div>
+          <div class="promise"><i>03</i>A reply within one business day</div>
+        </div>
+      </div>
+
+      <div class="form-card" id="card">
+        <form id="form" novalidate>
+          <h3 style="margin-bottom:20px">Request a demo</h3>
+          <div class="row2">
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span>Company</span><input name="company" autocomplete="organization" required></label>
+          </div>
+          <label class="field"><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>Discipline</span>
+            <select name="discipline">
+              <option>Mechanical</option><option>Electrical</option><option>Controls</option><option>Software</option><option>Manufacturing</option>
+            </select>
+          </label>
+          <label class="field"><span>What do you want to see?</span><textarea name="see" placeholder="For example: a quote built from our conveyor drawings"></textarea></label>
+          <p id="err" class="muted" role="alert" style="min-height:1.6em;font-size:14px"></p>
+          <button class="btn btn-primary" type="submit" style="width:100%">Send request</button>
+          <p class="proto-note" style="margin-top:16px"><b>Prototype</b>This form does not send anything yet. Phase 5 adds the route that emails the request.</p>
+        </form>
+        <div class="sent" tabindex="-1" id="sent">
+          <div class="eyebrow">Request received</div>
+          <h3 style="margin-top:12px">Thank you. We will reply within one business day.</h3>
+          <p class="muted" style="margin-top:12px">We will write to the work email you gave to set a time for the walkthrough.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="strip">
+        <div><b>01</b>Upload the job</div>
+        <div><b>02</b>Ask the project</div>
+        <div><b>03</b>Deliver the documents</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">Design Engineering · designengineering.ai</a>
+    <small>© 2026 Block Concepts LLC</small>
+  </div>
+</footer>
+
+<script>
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target.elements, err = document.getElementById('err');
+  if (!f.name.value.trim() || !f.company.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) {
+    err.textContent = 'Please add your name, company and a work email.';
+    return;
+  }
+  err.textContent = '';
+  document.getElementById('card').classList.add('done');
+  document.getElementById('sent').focus();
+});
+</script>
+</body>
+</html>
