@@ -111,7 +111,7 @@ footer{color:var(--mu);font-size:13px}
 <body>
 
 <nav class="toc" aria-label="Sections"><div class="scroll">
-<a href="#scroll-map">Scroll map</a><a href="#kivo">Kivo, section by section</a><a href="#look">Visual language</a><a href="#de">Design Engineering page</a><a href="#questions">Questions for Grant</a>
+<a href="#scroll-map">Scroll map</a><a href="#kivo">Kivo, section by section</a><a href="#look">Visual language</a><a href="#de">Design Engineering page</a><a href="#questions">Decisions</a>
 </div></nav>
 
 <header class="band hero">
@@ -164,8 +164,8 @@ footer{color:var(--mu);font-size:13px}
 <p class="mu">No prices, levels or free sign-up: pricing is not ready to publish, so the page sells a demo, as Kivo does. No customer logos or testimonials are proposed, since we have none to quote yet.</p>
 <div id="dgroups"></div>
 <div class="group" id="disciplines">
-<div class="ghead"><div><span class="mono tag" style="--c:#ee8c87">Discipline cards, drafted</span></div><p class="mu" style="margin:0">Six tasks per card for section 11, each with the visual its tile would show. Drawn from the prototype's sample projects, chats, calculators and dashboard. Edit, swap or approve.</p></div>
-<span class="draft">Draft (not yet approved by Grant)</span>
+<div class="ghead"><div><span class="mono tag" style="--c:#ee8c87">Discipline cards</span></div><p class="mu" style="margin:0">Six tasks per card for section 11, each with the visual its tile would show. Drawn from the prototype's sample projects, chats, calculators and dashboard.</p></div>
+<span class="draft" style="color:#86c9a2;border-color:rgba(134,201,162,.4)">Approved by Grant 2026-12-16</span>
 <div class="cards" id="disc"></div>
 </div>
 </div>
@@ -173,8 +173,8 @@ footer{color:var(--mu);font-size:13px}
 
 <section class="band" id="questions">
 <div class="wrap">
-<div class="mono">Needs your answer</div>
-<h2>Questions for Grant before a demo build</h2>
+<div class="mono">Answered by Grant, 2026-12-16</div>
+<h2>Decisions so far</h2>
 <div class="qs" id="qs"></div>
 </div>
 </section>
@@ -326,7 +326,7 @@ const D=[
   items:['Hub: the palletizer retrofit cell in the middle, nodes Mechanical, Electrical, Controls, Software, Manufacturing','Dotted grid ground in bc-hairline, like a drawing sheet'],
   src:'Sidebar Design and Operations groups'},
  {n:11,cat:'vert',subj:'Disciplines · one per card',wf:'domain',hl:'Mechanical: from sketch to released part (and 4 more)',
-  items:['One pinned card per discipline, 01 / 05 to 05 / 05, each with an OUTCOME line','Six use-case tiles per card; drafted below under Discipline cards','Manufacturing card uses Process plans, Work instructions, Tooling'],
+  items:['One pinned card per discipline, 01 / 05 to 05 / 05, each with an OUTCOME line','Six use-case tiles per card, listed below under Discipline cards (approved 2026-12-16)','Manufacturing card uses Process plans, Work instructions, Tooling'],
   src:'Prototype sample projects, chats and calculators'},
  {n:12,cat:'trust',subj:'Process',wf:'tabs',hl:'Upload. Ask. Design. Deliver.',
   items:['Tab 01: four step cards with steel blue line drawings in the drawing-sheet style','Footnote: works with the files you already have; no CAD system to replace'],
@@ -368,7 +368,13 @@ const LOOK=[
 ];
 
 const QS=[
- ['1. Discipline tasks','Edit or approve the six tasks per discipline drafted at the end of Part 2.']
+ ['Two pages','A main demo page and a contact page. No pricing, levels or free sign-up.'],
+ ['Buttons','Book a demo everywhere, with Talk to Block Concepts as the outline second button.'],
+ ['Contact form','Requests are emailed to Grant; the page promises a reply within one business day.'],
+ ['Headlines','Overpass ExtraBold uppercase in one colour.'],
+ ['Motion','Pinned scroll story, auto-running demo and sideways discipline cards, on the promo site only.'],
+ ['3D object','The palletizer retrofit cell from the P08 viewer.'],
+ ['Discipline tasks','The six tasks per discipline listed in Part 2.']
 ];
 
 const total=26000;
