@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-16T17:10:31.443Z",
+  "built": "2026-12-16T18:33:54.007Z",
   "source": "design/exports at HEAD",
   "shots": [
     {
@@ -65,6 +65,102 @@
       "crop": "full window",
       "size": "2880x1800",
       "section": "7 Versions: Lite for technicians"
+    },
+    {
+      "file": "p05-projects.webp",
+      "page": "P05-projects/index.html",
+      "state": "Projects list with stages",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "4 Feature grid: Projects; 16 Proof"
+    },
+    {
+      "file": "p09-vault.webp",
+      "page": "P09-vault/index.html",
+      "state": "Vault, all items",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "4 Feature grid: Vault"
+    },
+    {
+      "file": "p09-calcs.webp",
+      "page": "P09-vault/index.html",
+      "state": "Vault, Calculators tab",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "4 Feature grid: Custom calculators"
+    },
+    {
+      "file": "p06-specs.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041",
+      "state": "Palletizer retrofit, Specifications",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "4 Feature grid: Process configuration"
+    },
+    {
+      "file": "p06-schedule.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=4",
+      "state": "Palletizer retrofit, Schedule (Gantt)",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "4 Feature grid: Schedules and Gantt"
+    },
+    {
+      "file": "p06-layout.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=2",
+      "state": "Palletizer retrofit, Layout",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "12 Process tab"
+    },
+    {
+      "file": "p15-team.webp",
+      "page": "P15-account-settings/index.html#team",
+      "state": "Settings, Team (redacted)",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "4 Feature grid: Collaborator mode; 8 Collaborators; 14 Engineers in charge"
+    },
+    {
+      "file": "p03-sources.webp",
+      "page": "P03-chat-conversation/index.html",
+      "state": "Sources panel of the gearbox answer",
+      "crop": ".p3-side",
+      "size": "600x2858",
+      "section": "14 Engineers in charge"
+    },
+    {
+      "file": "p01-composer.webp",
+      "page": "P01-chat-start-desktop/Design_Engineering_App.html",
+      "state": "New chat composer",
+      "crop": "[data-shot=\"composer\"]",
+      "size": "1520x248",
+      "section": "5 Who it serves"
+    },
+    {
+      "file": "p08-phone.webp",
+      "page": "P08-3d-viewer/index.html",
+      "state": "3D designer, phone",
+      "crop": "full window",
+      "size": "1179x1977",
+      "section": "6 3D designer spotlight"
+    },
+    {
+      "file": "p06-phone.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041",
+      "state": "Project, phone",
+      "crop": "full window",
+      "size": "1179x1977",
+      "section": "9 On your phone"
+    },
+    {
+      "file": "p19-phone.webp",
+      "page": "P19-dashboard/index.html",
+      "state": "Weekly view, phone",
+      "crop": "full window",
+      "size": "1179x1977",
+      "section": "9 On your phone"
     },
     {
       "file": "p02-phone.webp",

@@ -29,6 +29,18 @@ const SHOTS = [
   { file: 'p06-exports', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=3', state: 'Palletizer retrofit, Exports tab', crop: null, section: '2 Story step 4' },
   { file: 'p17-builder', page: 'P17-builder/index.html', state: 'Builder, package steps', crop: null, section: '7 Versions: Builder for integrators' },
   { file: 'p16-lite', page: 'P16-lite/index.html', state: 'Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)', crop: null, section: '7 Versions: Lite for technicians', before: async pg => { await pg.addStyleTag({ content: '.l-phone{display:none!important}' }); } },
+  { file: 'p05-projects', page: 'P05-projects/index.html', state: 'Projects list with stages', crop: '.de-shell-main', section: '4 Feature grid: Projects; 16 Proof' },
+  { file: 'p09-vault', page: 'P09-vault/index.html', state: 'Vault, all items', crop: '.de-shell-main', section: '4 Feature grid: Vault' },
+  { file: 'p09-calcs', page: 'P09-vault/index.html', state: 'Vault, Calculators tab', crop: '.de-shell-main', section: '4 Feature grid: Custom calculators', before: async pg => { await pg.locator('button:has-text("Calculators")').first().click(); } },
+  { file: 'p06-specs', page: 'P06-project-workspace/index.html?project=BC-Q-26041', state: 'Palletizer retrofit, Specifications', crop: '.de-shell-main', section: '4 Feature grid: Process configuration' },
+  { file: 'p06-schedule', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=4', state: 'Palletizer retrofit, Schedule (Gantt)', crop: '.de-shell-main', section: '4 Feature grid: Schedules and Gantt' },
+  { file: 'p06-layout', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=2', state: 'Palletizer retrofit, Layout', crop: '.de-shell-main', section: '12 Process tab' },
+  { file: 'p15-team', page: 'P15-account-settings/index.html#team', state: 'Settings, Team (redacted)', crop: null, section: '4 Feature grid: Collaborator mode; 8 Collaborators; 14 Engineers in charge' },
+  { file: 'p03-sources', page: 'P03-chat-conversation/index.html', state: 'Sources panel of the gearbox answer', crop: '.p3-side', section: '14 Engineers in charge' },
+  { file: 'p01-composer', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat composer', crop: 'composer', section: '5 Who it serves' },
+  { file: 'p08-phone', page: 'P08-3d-viewer/index.html', state: '3D designer, phone', crop: null, section: '6 3D designer spotlight', phone: true },
+  { file: 'p06-phone', page: 'P06-project-workspace/index.html?project=BC-Q-26041', state: 'Project, phone', crop: null, section: '9 On your phone', phone: true },
+  { file: 'p19-phone', page: 'P19-dashboard/index.html', state: 'Weekly view, phone', crop: null, section: '9 On your phone', phone: true },
   { file: 'p02-phone', page: 'P02-chat-start-mobile/Design_Engineering_Mobile.html', state: 'Chat start, phone', crop: null, section: '7 Versions: mobile app for technicians; 9 On your phone', phone: true },
 ];
 
@@ -56,7 +68,7 @@ async function redact(pg) {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) {
       if (/Grant\s*[· ]+\s*Pro/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Grant\s*[· ]+\s*Pro/g, name);
-      else if (/\bGrant\b/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\bGrant\b/g, name);
+      else if (/\bGrant\b/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\bGrant Block\b/g, name).replace(/\bGrant\b/g, name);
     }
   }, DEMO_NAME);
 }
@@ -144,6 +156,14 @@ function syncRender() {
     if (s.before) { await s.before(pg); await pg.waitForTimeout(800); }
     await pg.waitForLoadState('networkidle');
     await redact(pg);
+    if (s.crop === 'composer') {
+      await pg.evaluate(() => {
+        let e = document.querySelector('textarea');
+        while (e && e.parentElement && getComputedStyle(e).backgroundColor.replace(/\s/g, '') !== 'rgb(241,241,239)') e = e.parentElement;
+        if (e) e.setAttribute('data-shot', 'composer');
+      });
+      s.crop = '[data-shot="composer"]';
+    }
     const text = await textOf(pg, s.crop);
     for (const [re, label] of BANNED) if (re.test(text)) problems.push(`${s.file}: contains "${label}"`);
     (text.match(/\[[^\]\n]{2,40}\]/g) || []).forEach(p => placeholders.add(p + ' (' + s.file + ')'));

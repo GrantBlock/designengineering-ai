@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="promo.css">
 </head>
 <body>
-<!-- Abbreviated prototype of the promo site (build plan: design/specs/promo-site-build-plan.md).
-     Sections in this prototype: 0 nav, 1 hero, 2 scroll story, 3 product window, 11 discipline cards, 18 final call to action, 19 footer.
+<!-- Promo site main page (build plan: design/specs/promo-site-build-plan.md).
+     Sections 0 to 19 in Kivo order; each is marked by a numbered comment below.
      Every picture is a screenshot of the prototype taken by capture/capture.js and listed in shots/shots.json. -->
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Design Engineering</a>
@@ -119,27 +119,59 @@
   </div>
 </section>
 
-<!-- 11 Discipline cards -->
-<section id="disciplines" style="padding-left:0;padding-right:0">
-  <div class="wrap disc-head">
-    <div>
-      <div class="eyebrow">Disciplines</div>
-      <h2 style="margin-top:14px">One project. Every discipline.</h2>
-    </div>
-    <div class="disc-ctl">
-      <button class="icon-btn" id="dprev" type="button" aria-label="Previous discipline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <span class="count" id="dcount" aria-live="polite">01 / 05</span>
-      <button class="icon-btn" id="dnext" type="button" aria-label="Next discipline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<!-- 4 Feature grid -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">Feature tour</div>
+    <h2 style="margin-top:14px;max-width:18ch">Everything an engineering job needs</h2>
+    <div class="bento">
+      <article class="tile"><div class="tile-shot"><img src="shots/p05-projects.webp" alt="Projects list with each project's stage" loading="lazy" width="1146" height="880"></div><h3>Projects</h3><p class="muted">Every job with its number, stage and latest activity, from assessment to site acceptance test.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p09-vault.webp" alt="Vault with project folders and saved documents, schedules and renders" loading="lazy" width="1146" height="880"></div><h3>Vault</h3><p class="muted">Documents, models, schedules and calculators the project produced, kept with the project.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p07-upload.webp" alt="Uploads sorted into project folders" loading="lazy" width="1146" height="880"></div><h3>Uploads</h3><p class="muted">Drawings, data sheets, manuals and site photos, sorted into the project they belong to.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p03-answer.webp" alt="Project chat answer with numbered sources" loading="lazy" width="1146" height="880"></div><h3>Project chat</h3><p class="muted">Ask about the job and get an answer that cites the file it came from.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p06-schedule.webp" alt="Project schedule as a Gantt chart" loading="lazy" width="1146" height="880"></div><h3>Schedules and Gantt</h3><p class="muted">Design, build and install on one chart, with due dates on the weekly view.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p09-calcs.webp" alt="Vault filtered to calculators" loading="lazy" width="1146" height="880"></div><h3>Custom calculators</h3><p class="muted">Describe a calculation in a chat and keep it as a calculator for the next job.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p06-specs.webp" alt="Process specifications for the palletizer retrofit line" loading="lazy" width="1146" height="880"></div><h3>Process configuration</h3><p class="muted">Each process in the line with its type, material, finish and size.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p06-exports.webp" alt="Exports: process document, ask for a quote, produce a quote" loading="lazy" width="1146" height="880"></div><h3>Exports and quotes</h3><p class="muted">Process documents, vendor quote requests and customer quotes from the same project.</p></article>
+      <article class="tile"><div class="tile-shot"><img src="shots/p15-team.webp" alt="Team settings with members and their access" loading="lazy" width="1146" height="880"></div><h3>Collaborator mode</h3><p class="muted">Invite the people who need to see a project and choose what they can do.</p></article>
     </div>
   </div>
-  <div class="disc-track-outer" style="max-width:var(--wrap);margin:0 auto">
-  <div class="disc-track" id="dtrack" tabindex="0" aria-label="Discipline cards. Use the arrow keys to move.">
-    <article class="disc-card" aria-label="Mechanical, 01 of 05"><div class="top"><span class="eyebrow">Mechanical</span><span class="mono muted" style="font-size:12px">01 / 05</span></div><h3>From a problem on the floor to a checked, released part</h3><p class="outcome"><b>OUTCOME</b>Fewer trips between the drawing, the data sheet and the calculator.</p><div class="tasks"><div class="task"><b>Check a component under load</b><span>&quot;Gearbox running hot&quot;: GB-220 checked against the drive load and service factor, with sources</span></div><div class="task"><b>Size a drive</b><span>Gear ratio for a hoist drive</span></div><div class="task"><b>Choose a material</b><span>Compare 304 and 316 stainless for washdown</span></div><div class="task"><b>Model a part</b><span>Conveyor transfer bracket, opened in 3D next to the chat</span></div><div class="task"><b>Size cylinders</b><span>Pneumatic cylinder force and hydraulic cylinder sizing</span></div><div class="task"><b>Find it in the files</b><span>Answers that point to the drawing, manual or data sheet they came from</span></div></div></article>
-    <article class="disc-card" aria-label="Electrical, 02 of 05"><div class="top"><span class="eyebrow">Electrical</span><span class="mono muted" style="font-size:12px">02 / 05</span></div><h3>From a load list to an ordered panel</h3><p class="outcome"><b>OUTCOME</b>Motor, drive and wiring decisions made with the data sheets in hand.</p><div class="tasks"><div class="task"><b>Size a drive</b><span>Washdown motor VFD sizing</span></div><div class="task"><b>Read a data sheet</b><span>Motor M-4410: ratings and limits pulled from the upload</span></div><div class="task"><b>Fill a cable tray</b><span>Cable tray fill calculation</span></div><div class="task"><b>Order the parts</b><span>&quot;Order VFD and motor set&quot; tracked to done</span></div><div class="task"><b>Ask the vendor</b><span>A drafted request to the motor vendor, with the specs attached</span></div><div class="task"><b>Keep it with the job</b><span>Panel documents saved to the project in the Vault</span></div></div></article>
-    <article class="disc-card" aria-label="Controls, 03 of 05"><div class="top"><span class="eyebrow">Controls</span><span class="mono muted" style="font-size:12px">03 / 05</span></div><h3>From I/O list to a passed acceptance test</h3><p class="outcome"><b>OUTCOME</b>Controls work that stays tied to the machine it runs.</p><div class="tasks"><div class="task"><b>Draft the I/O</b><span>Capping station I/O list draft</span></div><div class="task"><b>Troubleshoot a fault</b><span>Servo axis overcurrent fault, worked through step by step</span></div><div class="task"><b>Name the tags</b><span>PLC tag naming convention</span></div><div class="task"><b>Scope an upgrade</b><span>Case erector controls upgrade</span></div><div class="task"><b>Prepare the FAT</b><span>&quot;Send FAT checklist to customer&quot; on the weekly view</span></div><div class="task"><b>Track the stage</b><span>Stage bars from design to FAT for each project</span></div></div></article>
-    <article class="disc-card" aria-label="Software, 04 of 05"><div class="top"><span class="eyebrow">Software</span><span class="mono muted" style="font-size:12px">04 / 05</span></div><h3>From a request to a tracked release</h3><p class="outcome"><b>OUTCOME</b>Applications, firmware and integrations kept with the equipment they serve.</p><div class="tasks"><div class="task"><b>Applications</b><span>Screen list and change notes for an operator application</span></div><div class="task"><b>Firmware</b><span>Which controller runs which version, kept in the project</span></div><div class="task"><b>Integrations</b><span>Line data mapped to the systems that need it</span></div><div class="task"><b>Organize the code</b><span>GitHub branch organization</span></div><div class="task"><b>Read the data</b><span>Downtime by cause from stoppages</span></div><div class="task"><b>Release it</b><span>A release checklist that ends in a dated project note</span></div></div></article>
-    <article class="disc-card" aria-label="Manufacturing, 05 of 05"><div class="top"><span class="eyebrow">Manufacturing</span><span class="mono muted" style="font-size:12px">05 / 05</span></div><h3>From the line layout to the work on the floor</h3><p class="outcome"><b>OUTCOME</b>Process plans, work instructions and tooling made from the same project.</p><div class="tasks"><div class="task"><b>Process plans</b><span>Process document for each process in the line</span></div><div class="task"><b>Lay out the line</b><span>Processes drawn to scale with flow arrows</span></div><div class="task"><b>Work instructions</b><span>Steps written from the model and the process sheet</span></div><div class="task"><b>Tooling</b><span>Tooling list for the palletizer retrofit</span></div><div class="task"><b>Throughput and air</b><span>Line throughput and compressed air leak estimate</span></div><div class="task"><b>Schedule the build</b><span>Build and install on a Gantt, due dates on the dashboard</span></div></div></article>
+</section>
+
+<!-- 5 Who it serves -->
+<section class="orbit-sec">
+  <div class="wrap center">
+    <div class="eyebrow">Who it serves</div>
+    <h2 style="margin-top:14px">Built for how engineers really work</h2>
+    <p class="lead">One question can touch a model, a data sheet, a PLC rung and the schedule. The project already has all of them.</p>
   </div>
+  <div class="wrap">
+    <div class="orbit" aria-label="The new chat composer surrounded by the kinds of files a project holds">
+      <div class="orbit-ring" aria-hidden="true"></div>
+      <figure class="orbit-core"><img src="shots/p01-composer.webp" alt="New chat composer: Describe the problem, the part or the process" loading="lazy" width="1520" height="300">
+        <figcaption>For example: &ldquo;Check this bracket against the 7332 process sheet, then update the BOM.&rdquo;</figcaption></figure>
+      <div class="fchip c1"><span class="ft">STEP</span><span><b>palletizer-frame.step</b><small>Vault · 3D model</small></span></div>
+      <div class="fchip c2"><span class="ft">PDF</span><span><b>Motor M-4410 data sheet</b><small>Rev A · page 3 · ratings</small></span></div>
+      <div class="fchip c3"><span class="ft">PLC</span><span><b>Safety circuit for guarded cell</b><small>Controls · project chat</small></span></div>
+      <div class="fchip c4"><span class="ft">TASK</span><span><b>Order VFD and motor set</b><small>Weekly view · done</small></span></div>
+      <div class="fchip c5"><span class="ft">DWG</span><span><b>7332 Process document</b><small>Rev 3 · ANSI A · 1:50</small></span></div>
+      <div class="fchip c6"><span class="ft">GANTT</span><span><b>Conveyor schedule</b><small>Palletizer retrofit · 10 tasks</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Spotlight: 3D designer -->
+<section class="spot" id="designer">
+  <div class="wrap">
+    <div class="spot-grid">
+      <div class="spot-copy">
+        <div class="eyebrow spot-eb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D designer · Design extension</div>
+        <h2 style="margin-top:14px">Describe the part. Get the model.</h2>
+        <p class="lead">A 3D designer you run from the chat. Describe a part or a change, review it in 3D next to the conversation, and save it to the project Vault.</p>
+      </div>
+      <div class="spot-vis"><div class="dev-stack"><div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/p08-viewer.webp" alt="3D designer: palletizer retrofit cell beside the chat" loading="lazy" width="1440" height="900"></div><div class="phone float"><img src="shots/p08-phone.webp" alt="3D designer on a phone: orbit the model and ask about it" loading="lazy" width="1179" height="1977"></div></div></div>
+    </div>
+    <ol class="cols"><li><span class="n">01</span><h3>Describe it</h3><p class="muted">Say what the part has to do, or what to change on the one in front of you.</p></li><li><span class="n">02</span><h3>Review it in 3D</h3><p class="muted">Turn it, view it from the front, top or side, and hide parts to see inside.</p></li><li><span class="n">03</span><h3>Save it to the project</h3><p class="muted">Each version is kept in the Vault with the project it belongs to.</p></li></ol>
   </div>
 </section>
 
@@ -206,10 +238,154 @@
   </div>
 </section>
 
-<!-- Sections not in this prototype -->
-<section style="padding:0">
+<!-- 8 Spotlight: collaborators -->
+<section class="spot flip" id="collaborators">
   <div class="wrap">
-    <p class="proto-note"><b>Prototype</b>Abbreviated build. Not shown yet: feature grid, who it serves, three spotlights (3D designer, collaborators, phone), the disciplines hub, process and trust tabs, files, proof and the dark close (sections 4 to 6, 8 to 10 and 12 to 17 of the build plan).</p>
+    <div class="spot-grid">
+      <div class="spot-copy">
+        <div class="eyebrow spot-eb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.2a3 3 0 010 5.6M18.5 14.8c1.4.8 2.3 2.4 2.5 4.6"/></svg>Collaborators</div>
+        <h2 style="margin-top:14px">Bring in the people who need to see it.</h2>
+        <p class="lead">Invite a customer, a vendor or a technician to a project. They see the files and the 3D model and ask the project questions, and you decide who gets in.</p>
+      </div>
+      <div class="spot-vis"><div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/p15-team.webp" alt="Team settings: members with Admin, Editor and Viewer access" loading="lazy" width="1440" height="900"></div></div>
+    </div>
+    <ol class="cols"><li><span class="n">01</span><h3>Invite a viewer</h3><p class="muted">Send an invite by email to the people working on the job.</p></li><li><span class="n">02</span><h3>They ask the project</h3><p class="muted">Viewers open the files and the model and ask questions, with sources.</p></li><li><span class="n">03</span><h3>You stay in control</h3><p class="muted">Choose each person's access, and turn them on or off at any time.</p></li></ol>
+  </div>
+</section>
+
+<!-- 9 Spotlight: on your phone -->
+<section class="spot" id="phone">
+  <div class="wrap">
+    <div class="spot-grid">
+      <div class="spot-copy">
+        <div class="eyebrow spot-eb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>Mobile app</div>
+        <h2 style="margin-top:14px">The job site is not at your desk.</h2>
+        <p class="lead">The project goes to the machine with you. Check a job, ask a question from the floor and send a photo straight into the project.</p>
+      </div>
+      <div class="spot-vis"><div class="fan"><div class="phone f1"><img src="shots/p06-phone.webp" alt="Project page on a phone" loading="lazy" width="1179" height="1977"></div><div class="phone f2"><img src="shots/p02-phone.webp" alt="Chat start on a phone" loading="lazy" width="1179" height="1977"></div><div class="phone f3"><img src="shots/p19-phone.webp" alt="Weekly view on a phone" loading="lazy" width="1179" height="1977"></div></div></div>
+    </div>
+    <ol class="cols"><li><span class="n">01</span><h3>Check a job</h3><p class="muted">See the stage, the open items and what is due today.</p></li><li><span class="n">02</span><h3>Ask from the floor</h3><p class="muted">Ask the project at the machine and get the answer with its source.</p></li><li><span class="n">03</span><h3>Snap a photo into the project</h3><p class="muted">Take a picture and it lands in the project's uploads.</p></li></ol>
+  </div>
+</section>
+
+<!-- 10 Disciplines hub -->
+<section class="hub-sec" id="disciplines">
+  <div class="wrap center">
+    <div class="eyebrow">One platform. Every discipline.</div>
+    <h2 style="margin-top:14px">One project. Every discipline.</h2>
+    <p class="lead">Mechanical, electrical, controls, software and manufacturing work on the same machine, in the same project.</p>
+  </div>
+  <div class="wrap">
+    <div class="hub">
+      <div class="hub-core"><div class="live"><img src="shots/cell.webp" alt="" width="800" height="640"><iframe src="render/cell.html" loading="lazy" title="3D model of the palletizer retrofit cell. Drag to turn it, scroll to zoom." tabindex="0"></iframe></div></div>
+      <a class="node n1" href="#d-mechanical"><b>Mechanical</b><small>Checked, released parts</small></a>
+      <a class="node n2" href="#d-electrical"><b>Electrical</b><small>Load list to ordered panel</small></a>
+      <a class="node n3" href="#d-controls"><b>Controls</b><small>I/O list to passed FAT</small></a>
+      <a class="node n4" href="#d-software"><b>Software</b><small>Request to tracked release</small></a>
+      <a class="node n5" href="#d-manufacturing"><b>Manufacturing</b><small>Line layout to the floor</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Discipline cards -->
+<section class="disc-sec" id="disc-cards" aria-label="Discipline cards">
+  <div class="disc-pin">
+  <div class="wrap disc-head">
+    <div class="eyebrow">Five disciplines, six tasks each</div>
+    <div class="disc-ctl">
+      <button class="icon-btn" id="dprev" type="button" aria-label="Previous discipline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="count" id="dcount" aria-live="polite">01 / 05</span>
+      <button class="icon-btn" id="dnext" type="button" aria-label="Next discipline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="disc-track-outer" style="max-width:var(--wrap);margin:0 auto">
+  <div class="disc-track" id="dtrack" tabindex="0" aria-label="Discipline cards. Use the arrow keys to move.">
+    <article class="disc-card" id="d-mechanical" aria-label="Mechanical, 01 of 05"><div class="top"><span class="eyebrow">Mechanical</span><span class="mono muted" style="font-size:12px">01 / 05</span></div><h3>From a problem on the floor to a checked, released part</h3><p class="outcome"><b>OUTCOME</b>Fewer trips between the drawing, the data sheet and the calculator.</p><div class="tasks"><div class="task"><b>Check a component under load</b><span>&quot;Gearbox running hot&quot;: GB-220 checked against the drive load and service factor, with sources</span></div><div class="task"><b>Size a drive</b><span>Gear ratio for a hoist drive</span></div><div class="task"><b>Choose a material</b><span>Compare 304 and 316 stainless for washdown</span></div><div class="task"><b>Model a part</b><span>Conveyor transfer bracket, opened in 3D next to the chat</span></div><div class="task"><b>Size cylinders</b><span>Pneumatic cylinder force and hydraulic cylinder sizing</span></div><div class="task"><b>Find it in the files</b><span>Answers that point to the drawing, manual or data sheet they came from</span></div></div></article>
+    <article class="disc-card" id="d-electrical" aria-label="Electrical, 02 of 05"><div class="top"><span class="eyebrow">Electrical</span><span class="mono muted" style="font-size:12px">02 / 05</span></div><h3>From a load list to an ordered panel</h3><p class="outcome"><b>OUTCOME</b>Motor, drive and wiring decisions made with the data sheets in hand.</p><div class="tasks"><div class="task"><b>Size a drive</b><span>Washdown motor VFD sizing</span></div><div class="task"><b>Read a data sheet</b><span>Motor M-4410: ratings and limits pulled from the upload</span></div><div class="task"><b>Fill a cable tray</b><span>Cable tray fill calculation</span></div><div class="task"><b>Order the parts</b><span>&quot;Order VFD and motor set&quot; tracked to done</span></div><div class="task"><b>Ask the vendor</b><span>A drafted request to the motor vendor, with the specs attached</span></div><div class="task"><b>Keep it with the job</b><span>Panel documents saved to the project in the Vault</span></div></div></article>
+    <article class="disc-card" id="d-controls" aria-label="Controls, 03 of 05"><div class="top"><span class="eyebrow">Controls</span><span class="mono muted" style="font-size:12px">03 / 05</span></div><h3>From I/O list to a passed acceptance test</h3><p class="outcome"><b>OUTCOME</b>Controls work that stays tied to the machine it runs.</p><div class="tasks"><div class="task"><b>Draft the I/O</b><span>Capping station I/O list draft</span></div><div class="task"><b>Troubleshoot a fault</b><span>Servo axis overcurrent fault, worked through step by step</span></div><div class="task"><b>Name the tags</b><span>PLC tag naming convention</span></div><div class="task"><b>Scope an upgrade</b><span>Case erector controls upgrade</span></div><div class="task"><b>Prepare the FAT</b><span>&quot;Send FAT checklist to customer&quot; on the weekly view</span></div><div class="task"><b>Track the stage</b><span>Stage bars from design to FAT for each project</span></div></div></article>
+    <article class="disc-card" id="d-software" aria-label="Software, 04 of 05"><div class="top"><span class="eyebrow">Software</span><span class="mono muted" style="font-size:12px">04 / 05</span></div><h3>From a request to a tracked release</h3><p class="outcome"><b>OUTCOME</b>Applications, firmware and integrations kept with the equipment they serve.</p><div class="tasks"><div class="task"><b>Applications</b><span>Screen list and change notes for an operator application</span></div><div class="task"><b>Firmware</b><span>Which controller runs which version, kept in the project</span></div><div class="task"><b>Integrations</b><span>Line data mapped to the systems that need it</span></div><div class="task"><b>Organize the code</b><span>GitHub branch organization</span></div><div class="task"><b>Read the data</b><span>Downtime by cause from stoppages</span></div><div class="task"><b>Release it</b><span>A release checklist that ends in a dated project note</span></div></div></article>
+    <article class="disc-card" id="d-manufacturing" aria-label="Manufacturing, 05 of 05"><div class="top"><span class="eyebrow">Manufacturing</span><span class="mono muted" style="font-size:12px">05 / 05</span></div><h3>From the line layout to the work on the floor</h3><p class="outcome"><b>OUTCOME</b>Process plans, work instructions and tooling made from the same project.</p><div class="tasks"><div class="task"><b>Process plans</b><span>Process document for each process in the line</span></div><div class="task"><b>Lay out the line</b><span>Processes drawn to scale with flow arrows</span></div><div class="task"><b>Work instructions</b><span>Steps written from the model and the process sheet</span></div><div class="task"><b>Tooling</b><span>Tooling list for the palletizer retrofit</span></div><div class="task"><b>Throughput and air</b><span>Line throughput and compressed air leak estimate</span></div><div class="task"><b>Schedule the build</b><span>Build and install on a Gantt, due dates on the dashboard</span></div></div></article>
+  </div>
+  </div>
+  </div>
+</section>
+
+<!-- 12 to 14 Process and trust tabs -->
+<section class="trust" id="how-it-works">
+  <div class="wrap">
+    <div class="tabbar" role="tablist" aria-label="Process and trust">
+      <button role="tab" id="t1" aria-controls="tp1" aria-selected="true"><span>01</span>Process</button>
+      <button role="tab" id="t2" aria-controls="tp2" aria-selected="false" tabindex="-1"><span>02</span>Your files stay yours</button>
+      <button role="tab" id="t3" aria-controls="tp3" aria-selected="false" tabindex="-1"><span>03</span>Engineers in charge</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="tp1" aria-labelledby="t1">
+      <div class="tp-head"><h2>Upload. Ask. Design. Deliver.</h2><p class="lead">Four steps from a folder of files to the documents the job needs.</p></div>
+      <div class="steps"><article class="step-card"><svg class="draw" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="28" y="40" width="64" height="32" rx="3"/><path d="M28 52h18l4 6h20l4-6h18"/><path d="M60 12v34M48 24l12-12 12 12"/><path d="M6 84h108M6 81v6M114 81v6" stroke-width=".8" opacity=".6"/></svg><span class="n">01</span><h3>Upload</h3><p class="muted">STEP and OBJ models, data sheets, manuals and site photos go into the project.</p></article><article class="step-card"><svg class="draw" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16h60a5 5 0 015 5v26a5 5 0 01-5 5H44l-14 12V52H18a5 5 0 01-5-5V21a5 5 0 015-5z"/><path d="M26 28h40M26 38h28"/><rect x="76" y="40" width="30" height="38" rx="2"/><path d="M82 50h18M82 58h18M82 66h11"/><path d="M6 84h108M6 81v6M114 81v6" stroke-width=".8" opacity=".6"/></svg><span class="n">02</span><h3>Ask</h3><p class="muted">Ask about the job. Answers cite the drawing, manual or note they came from.</p></article><article class="step-card"><svg class="draw" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 14l32 18v34L60 84 28 66V32z"/><path d="M60 50l32-18M60 50v34M60 50L28 32"/><path d="M14 32v34M10 32h8M10 66h8" stroke-width=".8"/><path d="M6 84h108M6 81v6M114 81v6" stroke-width=".8" opacity=".6"/></svg><span class="n">03</span><h3>Design</h3><p class="muted">Open the model in 3D beside the chat and describe the change you need.</p></article><article class="step-card"><svg class="draw" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="10" width="52" height="68" rx="2"/><path d="M38 22h36M38 30h36M38 38h24"/><rect x="38" y="52" width="36" height="18"/><path d="M60 52v18M38 61h36"/><path d="M88 44h22M100 34l10 10-10 10"/><path d="M6 84h108M6 81v6M114 81v6" stroke-width=".8" opacity=".6"/></svg><span class="n">04</span><h3>Deliver</h3><p class="muted">Export process documents, schedules and quotes from the same project.</p></article></div>
+      <p class="foot-note">Works with the files you already have. There is no CAD or PDM system to replace.</p>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="tp2" aria-labelledby="t2" hidden>
+      <div class="tp-head"><h2>Your files stay yours</h2><p class="lead">Your files are used to answer your questions. They are not used to build or train the product.</p></div>
+      <div class="trust-grid">
+        <article class="big-tile"><svg class="draw" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 10l34 12v22c0 20-14 32-34 40-20-8-34-20-34-40V22z"/><path d="M46 46l10 10 20-22"/><path d="M6 84h108M6 81v6M114 81v6" stroke-width=".8" opacity=".6"/></svg><h3>Files and access</h3><p class="muted">Projects hold engineering files only, and nothing is shared by public link.</p></article>
+        <article class="sm-tile"><h3>Not used for training</h3><p class="muted">Your files and project content are not used to build or train the product.</p></article>
+        <article class="sm-tile"><h3>No public download links</h3><p class="muted">Viewers need an account and an invitation to open a project.</p></article>
+        <article class="sm-tile"><h3>Engineering files only</h3><p class="muted">Models, drawings, data sheets, manuals and photos, with limits per file.</p></article>
+        <article class="sm-tile"><h3>Lite stays offline</h3><p class="muted">A Lite package stays on the computer it is opened on and is never uploaded.</p></article>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="tp3" aria-labelledby="t3" hidden>
+      <div class="tp-head"><h2>Your engineers stay in charge</h2><p class="lead">The assistant drafts and checks. People decide what leaves the project.</p></div>
+      <div class="trust-grid">
+        <article class="big-tile shot-tile"><img src="shots/p03-sources.webp" alt="Sources panel: three cited files from the Vault with revision and page" loading="lazy" width="600" height="960"><h3>Every answer shows its sources</h3></article>
+        <article class="sm-tile"><h3>Check the numbers</h3><p class="muted">Each answer points to the drawing, manual or note it came from, down to the page.</p></article>
+        <article class="sm-tile"><h3>Drafts until exported</h3><p class="muted">Quotes and process documents stay drafts until someone exports them.</p></article>
+        <article class="sm-tile"><h3>Shared on purpose</h3><p class="muted">Viewers see only the projects shared with them.</p></article>
+        <article class="sm-tile"><h3>On and off</h3><p class="muted">You turn each person's access on and off.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 Files -->
+<section id="files">
+  <div class="wrap files-grid">
+    <div>
+      <div class="eyebrow">Files and tools</div>
+      <h2 style="margin-top:14px">Works with the files you already have</h2>
+      <p class="lead">Bring the models, drawings and manuals you already keep. Nothing has to be redrawn, and there is no CAD system to replace.</p>
+      <div class="btns" style="margin-top:24px"><a class="btn btn-primary" href="contact.html">Talk to us about Builder</a></div>
+    </div>
+    <div class="ftiles"><div class="ftile"><span class="ft">STEP</span><b>3D models</b><small>Parts and assemblies from your CAD system</small></div><div class="ftile"><span class="ft">OBJ</span><b>Meshes and renders</b><small>Opened in the 3D viewer</small></div><div class="ftile"><span class="ft">PDF</span><b>Drawings, data sheets, manuals</b><small>Answers cite the page</small></div><div class="ftile"><span class="ft">JPG</span><b>Site photos</b><small>Taken on the phone or uploaded</small></div><div class="ftile"><span class="ft">ZIP</span><b>Whole folders</b><small>Brought in at once</small></div><div class="ftile"><span class="ft">GLB</span><b>Lite packages</b><small>Models opened offline</small></div></div>
+  </div>
+</section>
+
+<!-- 16 Proof -->
+<section id="proof">
+  <div class="wrap proof-grid">
+    <div>
+      <div class="eyebrow">In use</div>
+      <h2 style="margin-top:14px">Used every day at Block Concepts</h2>
+    </div>
+    <div>
+      <p class="lead">Block Concepts, a Kansas custom automation company, builds Design Engineering for its own conveyor and machine design work and runs it in-house first. The screens on this page are the product as it is being built, shown with sample projects.</p>
+      <div class="window" style="margin-top:28px"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/p05-projects.webp" alt="Projects list: palletizer retrofit, capping station, label applicator and more, each with its stage" loading="lazy" width="1146" height="880"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 Dark close -->
+<section class="dark-close">
+  <div class="wrap">
+    <div class="eyebrow">Design Engineering × Block Concepts</div>
+    <h2 style="margin-top:14px;max-width:16ch">Built by engineers. Runs on Claude.</h2>
+    <div class="pills"><span>Mechanical</span><span>Electrical</span><span>Controls</span><span>Software</span><span>Manufacturing</span><span>Maintenance</span></div>
+    <div class="dark-panels">
+      <article><div class="eyebrow">Block Concepts</div><h3>The engineering work behind it</h3><p class="muted">Block Concepts LLC designs and builds custom automation: conveyors and material handling, mechanical and automation design, and equipment sourcing. Design Engineering grew out of that work, by engineers who needed it on their own jobs.</p></article>
+      <article><div class="eyebrow">How it is built</div><h3>Chat + Projects + Vault + 3D + Builder</h3><p class="muted">Anthropic's Claude answers in the web and mobile apps; Lite runs a small model on the computer itself. All of it sits on top of the files and tools you already use.</p></article>
+    </div>
   </div>
 </section>
 
@@ -290,12 +466,63 @@
   var track = document.getElementById('dtrack'), cards = track.children, count = document.getElementById('dcount');
   var prev = document.getElementById('dprev'), next = document.getElementById('dnext');
   function index() { var step = cards[1].offsetLeft - cards[0].offsetLeft; return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step))); }
-  function go(i) { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: still ? 'auto' : 'smooth' }); }
+  var go = function (i) { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: still ? 'auto' : 'smooth' }); };
   function update() { var i = index(); count.textContent = '0' + (i + 1) + ' / 0' + cards.length; prev.disabled = i === 0; next.disabled = i === cards.length - 1; }
+  // Wide screens with motion on: the row is pinned and moves sideways as the page scrolls down.
+  var sec = document.getElementById('disc-cards'), pinned = false;
+  function maxX() { return track.scrollWidth - track.clientWidth; }
+  function layout() {
+    pinned = !still && innerWidth >= 900;
+    sec.classList.toggle('pinned', pinned);
+    sec.style.height = pinned ? (innerHeight + maxX()) + 'px' : '';
+    onScroll();
+  }
+  function onScroll() {
+    if (!pinned) return;
+    var r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight;
+    var t = Math.max(0, Math.min(1, -r.top / run));
+    track.scrollLeft = t * maxX(); update();
+  }
+  var goFree = go;
+  go = function (i) {
+    if (!pinned) return goFree(i);
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    var x = Math.min(maxX(), cards[i].offsetLeft - cards[0].offsetLeft);
+    var top = sec.getBoundingClientRect().top + scrollY + (maxX() ? x / maxX() : 0) * (sec.offsetHeight - innerHeight);
+    scrollTo({ top: top + 1, behavior: 'smooth' });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', layout);
+  layout();
+  // Hub links jump to their card, in either mode.
+  document.querySelectorAll('.node').forEach(function (a) {
+    a.onclick = function (e) {
+      var c = document.querySelector(a.getAttribute('href')), i = [].indexOf.call(cards, c);
+      if (i < 0) return; e.preventDefault();
+      if (!pinned) sec.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      go(i);
+    };
+  });
   prev.onclick = function () { go(index() - 1); };
   next.onclick = function () { go(index() + 1); };
   track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); } });
   track.addEventListener('scroll', function () { clearTimeout(track._t); track._t = setTimeout(update, 60); });
+  // Process and trust tabs: click or arrow keys.
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (b, k) {
+    b.onclick = function () { pick(b); };
+    b.onkeydown = function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(k + d + tabs.length) % tabs.length], true); }
+    };
+  });
   update();
 })();
 </script>
