@@ -22,7 +22,8 @@ Where it stands (2026-12-16): an abbreviated prototype is built in `../../promo/
 - [stated] Hero headline: "From first concept to preventative maintenance."
 - [stated] Hero panels follow the headline: 01 First concept (palletizer cell), 02 Design in progress (P19), 03 Preventative maintenance (P03 "Gearbox running hot", the maintenance example).
 - [stated] The P19 dashboard is shown as design-in-progress management, not a sales pipeline.
-- [stated] The site explains the three versions: Design Engineering for engineering teams, Builder for integrators, OEMs and suppliers, and Lite for technicians on the floor.
+- [stated] The site explains the three versions: Design Engineering for engineering teams, Builder for integrators, OEMs and suppliers, and Lite for technicians on the floor. (Narrowed below on 2026-12-16: four versions, Builder for engineers and integrators.)
+- [stated] The site speaks to both engineers and technicians. The mobile app is mainly for technicians and Builder mainly for engineers: the versions section shows web app (engineering teams), mobile app (technicians on the floor), Builder (engineers and integrators) and Lite (technicians at the machine).
 - [stated] "Ask Claude about us" is the third outline button in the final call to action; its prompt leaves out pricing.
 - [stated] The Lite "On your phone" card stays hidden in screenshots (its text says "Sign in free").
 
@@ -77,7 +78,7 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 | 4 | Feature grid (9 tiles) | Crops from P05, P05A, P06, P07, P09, P12 (schedule, calculators, exports) |
 | 5 | Who it serves: composer with floating cards | P01 composer crop; P08 part; P12 drawing sheet; data sheet and BOM rows from P07 and P06 |
 | 6 | Spotlight: 3D designer | P08 viewer and its chat panel; phone shot of P08 |
-| 7 | Versions: Design Engineering, Builder and Lite (replaces the offline-packages spotlight) | P08 viewer; P17 Builder steps; P16 Lite maintenance package, On your phone card hidden |
+| 7 | Versions: web app, mobile app, Builder and Lite (replaces the offline-packages spotlight) | P08 viewer; P02 phone; P17 Builder steps; P16 Lite maintenance package, On your phone card hidden |
 | 8 | Spotlight: collaborators | P06 share or viewer controls; P15 Team tab (redacted) |
 | 9 | Spotlight: on your phone | P02 chat start, P06 and P19 phone shots |
 | 10 | Disciplines hub | Palletizer cell (turning image from the render) |
@@ -116,3 +117,4 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 - Draft (not yet approved by Grant): 2026-12-16: the palletizer cell is shown as images made by the capture script (a still and a turning WebP) rather than the live Three.js render, because the live render loads Three.js from unpkg at runtime. Switching to the live render is a phase 3 question for Grant.
 - [stated] 2026-12-16: Grant asked for the plan, prompts and teardown to be brought in line with the prototype and the decisions above (section 1, section 5 table, demo name, pull request rule).
 - Draft (not yet approved by Grant): 2026-12-16: open question: the App Plan and SBA plan name maintenance technicians as the first customers, while the hero paragraph and the Ask Claude prompt speak to "engineering and manufacturing teams". Should the hero name technicians?
+- [stated] 2026-12-16: The site speaks to both engineers and technicians (Grant). The mobile app is more for technicians and Builder more for engineering. Hero paragraph, title, description and Ask Claude prompt now name both; the versions section has four cards: web app, mobile app, Builder, Lite. Closes the open audience question above.
