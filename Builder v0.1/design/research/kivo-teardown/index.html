@@ -163,6 +163,11 @@ footer{color:var(--mu);font-size:13px}
 <p class="lede">Two pages, like Kivo: the main demo page and a contact page that every demo button opens. Same order and patterns as Kivo, rebuilt around what we sell: engineering projects in chat, the Vault, the 3D designer, and Builder with offline Lite packages. Each visual comes from a prototype page that already exists, so the demo page can be built from <code>design/exports/</code> without new screens.</p>
 <p class="mu">No prices, levels or free sign-up: pricing is not ready to publish, so the page sells a demo, as Kivo does. No customer logos or testimonials are proposed, since we have none to quote yet.</p>
 <div id="dgroups"></div>
+<div class="group" id="disciplines">
+<div class="ghead"><div><span class="mono tag" style="--c:#ee8c87">Discipline cards, drafted</span></div><p class="mu" style="margin:0">Six tasks per card for section 11, each with the visual its tile would show. Drawn from the prototype's sample projects, chats, calculators and dashboard. Edit, swap or approve.</p></div>
+<span class="draft">Draft (not yet approved by Grant)</span>
+<div class="cards" id="disc"></div>
+</div>
 </div>
 </section>
 
@@ -321,8 +326,8 @@ const D=[
   items:['Hub: the palletizer retrofit cell in the middle, nodes Mechanical, Electrical, Controls, Software, Manufacturing','Dotted grid ground in bc-hairline, like a drawing sheet'],
   src:'Sidebar Design and Operations groups'},
  {n:11,cat:'vert',subj:'Disciplines · one per card',wf:'domain',hl:'Mechanical: from sketch to released part (and 4 more)',
-  items:['One pinned card per discipline, 01 / 05 to 05 / 05, each with an OUTCOME line','Six use-case tiles per card, drawn from real Block Concepts work, for example Mechanical: part lookup, tolerance check, BOM, drawing review, model in 3D, vendor request','Manufacturing card uses Process plans, Work instructions, Tooling'],
-  src:'P01 prompt-card categories; tiles to be written with Grant'},
+  items:['One pinned card per discipline, 01 / 05 to 05 / 05, each with an OUTCOME line','Six use-case tiles per card; drafted below under Discipline cards','Manufacturing card uses Process plans, Work instructions, Tooling'],
+  src:'Prototype sample projects, chats and calculators'},
  {n:12,cat:'trust',subj:'Process',wf:'tabs',hl:'Upload. Ask. Design. Deliver.',
   items:['Tab 01: four step cards with steel blue line drawings in the drawing-sheet style','Footnote: works with the files you already have; no CAD system to replace'],
   src:'P07, P03, P08, P12'},
@@ -363,7 +368,7 @@ const LOOK=[
 ];
 
 const QS=[
- ['1. Discipline tiles','Six real tasks per discipline for section 11: want me to draft them from the prompt cards for you to edit?']
+ ['1. Discipline tasks','Edit or approve the six tasks per discipline drafted at the end of Part 2.']
 ];
 
 const total=26000;
@@ -385,6 +390,44 @@ ${kind==='k'?`<div class="why"><b>Why it works.</b> ${esc(s.why)}</div>`:`<div c
 document.getElementById('kgroups').innerHTML=groups(K,'k');
 document.getElementById('dgroups').innerHTML=groups(D,'d');
 document.getElementById('look-rows').innerHTML=LOOK.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const DISC=[
+ ['01 / 05','Mechanical','From a problem on the floor to a checked, released part','Fewer trips between the drawing, the data sheet and the calculator.',[
+  ['Check a component under load','"Gearbox running hot": GB-220 checked against the drive load and service factor, with sources','P03 conversation'],
+  ['Size a drive','Gear ratio for a hoist drive','Calculator card'],
+  ['Choose a material','Compare 304 and 316 stainless for washdown','Answer with a two-row comparison'],
+  ['Model a part','Conveyor transfer bracket, opened in 3D next to the chat','P08 viewer'],
+  ['Size cylinders','Pneumatic cylinder force and hydraulic cylinder sizing','Calculator cards'],
+  ['Find it in the files','Answers that point to the drawing, manual or data sheet they came from','Source list in P03']]],
+ ['02 / 05','Electrical','From a load list to an ordered panel','Motor, drive and wiring decisions made with the data sheets in hand.',[
+  ['Size a drive','Washdown motor VFD sizing','Sample project'],
+  ['Read a data sheet','Motor M-4410: ratings and limits pulled from the upload','P07 upload, P03 sources'],
+  ['Fill a cable tray','Cable tray fill calculation','Calculator card'],
+  ['Order the parts','"Order VFD and motor set" tracked to done','P19 dashboard row'],
+  ['Ask the vendor','A drafted request to the motor vendor, with the specs attached','Chat answer'],
+  ['Keep it with the job','Panel documents saved to the project in the Vault','P09 vault']]],
+ ['03 / 05','Controls','From I/O list to a passed acceptance test','Controls work that stays tied to the machine it runs.',[
+  ['Draft the I/O','Capping station I/O list draft','Sample chat'],
+  ['Troubleshoot a fault','Servo axis overcurrent fault, worked through step by step','Sample chat'],
+  ['Name the tags','PLC tag naming convention','Sample chat'],
+  ['Scope an upgrade','Case erector controls upgrade','Sample project'],
+  ['Prepare the FAT','"Send FAT checklist to customer" on the weekly view','P19 dashboard row'],
+  ['Track the stage','Stage bars from design to FAT for each project','P05 projects']]],
+ ['04 / 05','Software','From a request to a tracked release','Applications, firmware and integrations kept with the equipment they serve.',[
+  ['Applications','Screen list and change notes for an operator application','Chat answer'],
+  ['Firmware','Which controller runs which version, kept in the project','Project notes'],
+  ['Integrations','Line data mapped to the systems that need it','Chat answer'],
+  ['Organize the code','GitHub branch organization','Sample chat'],
+  ['Read the data','Downtime by cause from stoppages','Sample chat, chart answer'],
+  ['Release it','A release checklist that ends in a dated project note','P06 workspace']]],
+ ['05 / 05','Manufacturing','From the line layout to the work on the floor','Process plans, work instructions and tooling made from the same project.',[
+  ['Process plans','Process document for each process in the line','P12 process config'],
+  ['Lay out the line','Processes drawn to scale with flow arrows','P12 layout view'],
+  ['Work instructions','Steps written from the model and the process sheet','P12 exports'],
+  ['Tooling','Tooling list for the palletizer retrofit','Project notes'],
+  ['Throughput and air','Line throughput and compressed air leak estimate','Calculator cards'],
+  ['Schedule the build','Build and install on a Gantt, due dates on the dashboard','P06 schedule, P19']]]
+];
+document.getElementById('disc').innerHTML=DISC.map(d=>`<article class="card"><div class="top"><span class="subj">${esc(d[1])}</span><span class="num">${esc(d[0])}</span></div><div class="hl">${esc(d[2])}</div><div class="pat">Outcome: ${esc(d[3])}</div><ul>${d[4].map(t=>`<li><b>${esc(t[0])}.</b> ${esc(t[1])} <span class="mu">· ${esc(t[2])}</span></li>`).join('')}</ul></article>`).join('');
 document.getElementById('qs').innerHTML=QS.map(q=>`<div class="q"><b>${esc(q[0])}</b>${esc(q[1])}</div>`).join('');
 }
 </script>
