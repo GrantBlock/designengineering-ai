@@ -6,6 +6,8 @@ How to use this file: lines marked `[stated]` are Grant's decisions. Everything 
 
 Layout source: `../research/kivo-teardown/index.html` (Part 2), published at https://claude.ai/artifact/GsazSvGeskfWSijMErh89V.
 
+Where it stands (2026-12-16): an abbreviated prototype is built in `../../promo/` (see its `README.md`): the capture script with redaction and the pricing-word check, the main page with sections 0, 1, 2, 3, 7, 11, 18 and 19, and the contact page (form not yet sending). Private preview: https://claude.ai/artifact/KnpxbX9qo92z2jZPx8RDDA. Phases 1 to 4 extend this prototype; they do not start over.
+
 ## 1. Decisions already made (2026-12-16)
 
 - [stated] Two pages, like kivoagentic.ai: a main demo page and a contact page.
@@ -17,6 +19,12 @@ Layout source: `../research/kivo-teardown/index.html` (Part 2), published at htt
 - [stated] The recurring 3D object is the palletizer retrofit cell from the P08 viewer.
 - [stated] The six tasks per discipline card are approved as listed in the teardown page.
 - [stated] Visuals are real pictures of the prototype Grant is working on. No stock photos, no invented logos or testimonials.
+- [stated] Hero headline: "From first concept to preventative maintenance."
+- [stated] Hero panels follow the headline: 01 First concept (palletizer cell), 02 Design in progress (P19), 03 Preventative maintenance (P03 "Gearbox running hot", the maintenance example).
+- [stated] The P19 dashboard is shown as design-in-progress management, not a sales pipeline.
+- [stated] The site explains the three versions: Design Engineering for engineering teams, Builder for integrators, OEMs and suppliers, and Lite for technicians on the floor.
+- [stated] "Ask Claude about us" is the third outline button in the final call to action; its prompt leaves out pricing.
+- [stated] The Lite "On your phone" card stays hidden in screenshots (its text says "Sign in free").
 
 ## 2. The rule for pictures
 
@@ -25,7 +33,7 @@ Every picture on the promo site is a screenshot of the current prototype (`desig
 - Source: the prototype pages in the repository at the latest `origin/development`, served locally to the browser (no server needed; see the prompt for capture). The deployed `workers.dev` URL is the fallback (A).
 - Sizes: desktop 1440 × 900 at 2x; phone as iPhone 15 at 3x. Crops for tiles are taken by the script from a named element (for example the P19 summary tiles), not cut by hand.
 - Formats: WebP for the page (with PNG originals kept beside them) (A).
-- Redaction at capture time, not by editing the prototype: the sidebar footer "Grant · Pro" becomes `[demo name]`, and the P15 name and sign-in location are replaced. The script fails if "Pro", "Starter", "Turbo", "$" or "free" appear in any captured text (pricing rule).
+- Redaction at capture time, not by editing the prototype: the sidebar footer "Grant · Pro" becomes `[demo name]` (the prototype uses "Demo user", Draft, not yet approved by Grant), and the P15 name and sign-in location are replaced. The script fails if "Pro", "Starter", "Turbo", "$" or "free" appear in any captured text (pricing rule).
 - A manifest (`shots.json`) lists every picture: file, prototype page, state, crop, size, and the promo section that uses it. The page reads pictures only through the manifest, so a missing shot is caught by a check, not found as a broken image.
 
 ## 3. Where it lives (needs Grant)
@@ -37,11 +45,11 @@ Every picture on the promo site is a screenshot of the current prototype (`desig
 | Address | Preview on `workers.dev` behind Cloudflare Access until Grant approves; later the root of `designengineering.ai` (prototype moves to a subdomain) [Grant to decide] |
 | Email sender | Cloudflare Email Routing's send-email binding, to Grant's verified address (A); fallback a transactional email service [Grant to decide] |
 | Spam control | Cloudflare Turnstile on the form (A) |
-| Demo name in screenshots | `[demo name]`, for example "Alex Rivera · Block Concepts" [Grant to decide] |
+| Demo name in screenshots | "Demo user", as in the prototype (A); a named person such as "Alex Rivera · Block Concepts" is the alternative [Grant to decide] |
 
 ## 4. Phases
 
-Each phase ends with something Grant can open on a phone. No phase starts until the previous one is approved. Work goes on the session branch; no pull request until Grant asks.
+Each phase ends with something Grant can open on a phone. No phase starts until the previous one is approved. Work goes on the session branch; when a session's work is finished it goes to `development` by pull request, as `Builder v0.1/CLAUDE.md` says (Grant merges).
 
 | Phase | What gets built | Done when | Grant checks |
 | --- | --- | --- | --- |
@@ -63,16 +71,16 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 | # | Section | Shot(s) from the prototype |
 | --- | --- | --- |
 | 0 | Nav (floating pill, Book a demo) | None |
-| 1 | Hero: headline, two buttons, live demo in three panels | P01 chat start; P03 conversation "Gearbox running hot" with sources; P19 summary tiles and one Quoting row (crop); palletizer cell (live render) |
-| 2 | Scroll story: Upload, Ask, See it in 3D, Deliver | P07 upload tray; P06 workspace; P08 viewer with the palletizer cell; P12 process document sheet |
-| 3 | Product window: "Every job, from quoting to sold, in one place" | P19 dashboard, full screen, in a window frame |
+| 1 | Hero: "From first concept to preventative maintenance.", two buttons, demo in three panels | 01 First concept: palletizer cell (turning image from the render, `cell-turn.webp`); 02 Design in progress: P19 main area (`p19-week`); 03 Preventative maintenance: P03 "Gearbox running hot" with sources (`p03-answer`) |
+| 2 | Scroll story: Upload, Ask, See it in 3D, Deliver | P07 upload tray; P03 answer with sources; P08 viewer with the palletizer cell; P06 Exports tab (process document, quotes) |
+| 3 | Product window: "Every design in progress, in one place" | P19 dashboard, full screen, in a window frame |
 | 4 | Feature grid (9 tiles) | Crops from P05, P05A, P06, P07, P09, P12 (schedule, calculators, exports) |
 | 5 | Who it serves: composer with floating cards | P01 composer crop; P08 part; P12 drawing sheet; data sheet and BOM rows from P07 and P06 |
 | 6 | Spotlight: 3D designer | P08 viewer and its chat panel; phone shot of P08 |
-| 7 | Spotlight: offline packages | P17 Builder steps; P16 Lite with the palletizer render |
+| 7 | Versions: Design Engineering, Builder and Lite (replaces the offline-packages spotlight) | P08 viewer; P17 Builder steps; P16 Lite maintenance package, On your phone card hidden |
 | 8 | Spotlight: collaborators | P06 share or viewer controls; P15 Team tab (redacted) |
 | 9 | Spotlight: on your phone | P02 chat start, P06 and P19 phone shots |
-| 10 | Disciplines hub | Palletizer cell (live render) |
+| 10 | Disciplines hub | Palletizer cell (turning image from the render) |
 | 11 | Discipline cards, 5 × 6 approved tasks | One crop per task where the prototype has it (P03 chats, calculators, P19 rows, P12 layout); text-only tile otherwise |
 | 12 | How it works: Upload, Ask, Design, Deliver | Line drawings, no shots |
 | 13 | Your files stay yours | Line drawings, no shots |
@@ -80,9 +88,9 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 | 15 | Works with the files you already have | File-type icons (STEP, OBJ, photos, data sheets, manuals) |
 | 16 | Used every day at Block Concepts | P05 projects list |
 | 17 | Dark close: built by engineers, runs on Claude | None |
-| 18 | Final call to action | Palletizer cell (live render) |
+| 18 | Final call to action, three buttons (Book a demo, Talk to Block Concepts, Ask Claude about us) | Palletizer cell (still from the render) |
 | 19 | Footer | None |
-| 20 | Contact page | Palletizer cell (live render) |
+| 20 | Contact page | Palletizer cell (still from the render) |
 
 ## 6. Risks
 
@@ -105,3 +113,6 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 - [stated] 2026-12-16: The promo site explains the three versions: Design Engineering (web app, engineering teams), Builder (integrators, OEMs and suppliers package delivered projects) and Lite (technicians on the floor open the package offline). Draft (not yet approved by Grant): this replaces spotlight 7 (offline packages) with a three-card "Design Engineering, Builder and Lite" section, using P08, P17 and P16 shots; nav link "Builder & Lite".
 - Draft (not yet approved by Grant): 2026-12-16: the Lite shot is captured with the "On your phone" card hidden (the state when Also share online is off), because that card says "Sign in free" and the promo site may not say free.
 - [stated] 2026-12-16: Keep the Lite "On your phone" card hidden in promo screenshots (Grant). Supersedes the draft line above.
+- Draft (not yet approved by Grant): 2026-12-16: the palletizer cell is shown as images made by the capture script (a still and a turning WebP) rather than the live Three.js render, because the live render loads Three.js from unpkg at runtime. Switching to the live render is a phase 3 question for Grant.
+- [stated] 2026-12-16: Grant asked for the plan, prompts and teardown to be brought in line with the prototype and the decisions above (section 1, section 5 table, demo name, pull request rule).
+- Draft (not yet approved by Grant): 2026-12-16: open question: the App Plan and SBA plan name maintenance technicians as the first customers, while the hero paragraph and the Ask Claude prompt speak to "engineering and manufacturing teams". Should the hero name technicians?
