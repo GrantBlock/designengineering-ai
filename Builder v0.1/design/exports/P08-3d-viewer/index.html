@@ -544,6 +544,9 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
   [].forEach.call(document.querySelectorAll('.de-topbar-actions .de-btn'),function(b){if(/Download/.test(b.textContent))b.addEventListener('click',function(){window.open(RD.page,'_blank','noopener')})});
   REF='<span class="p8-chip-ref">'+ico('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>')+'<span style="padding-top:2px">'+PID+' cell render · Vault</span></span>';
   msgs=[{u:1,t:'Open the 3D render of the '+NAME.toLowerCase()+' cell.',ref:1},{u:0,t:'Here is the '+NAME+' cell. Open Parts to hide or pick a part, or describe a change and I will add it as an alternative.'}];
+  if(PID==='BC-Q-26031'){document.querySelector('.p8-file h1').textContent='Transfer bracket, rev B';
+   REF='<span class="p8-chip-ref">'+ico('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>')+'<span style="padding-top:2px">transfer-bracket-rev-B.step · Uploads</span></span>';
+   msgs=[{u:1,t:'Show rev B beside rev A. Rev B mounts the mk conveyor, rev A the Dorner.',ref:1},{u:0,t:'Rev B is in blue on the mk conveyor, shown in wireframe. The standoff is 20 mm taller and the holes are slotted, so the belt stays at 900 mm (A). Open Parts to compare it with rev A.'}]}
   parts.length=0;sel=0;bodies={};gmn=[0,0,0];gmx=[0,0,0];var S=null,T=null,home=null,dist0=1,MAT={brushed_aluminum:'Brushed aluminum (A)',robot_gray:'Painted steel, light gray (A)',matte_gray:'Painted steel, gray (A)',charcoal:'Painted steel, charcoal (A)',rubber:'Rubber (A)',polycarbonate:'Polycarbonate guard (A)'};
   function label(n){n=n.replace(/_\d+$/,'').replace(/_/g,' ');return n.charAt(0).toUpperCase()+n.slice(1)}
   function mm(v){return Math.round(v*1000)}
@@ -563,6 +566,18 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
   [].forEach.call(document.querySelectorAll('[data-view]'),function(b){var nb=b.cloneNode(true);b.parentNode.replaceChild(nb,b);nb.addEventListener('click',function(){if(!S)return;fly(viewPos(nb.dataset.view));views(nb.dataset.view)})});
   var fb=$('fit'),nf=fb.cloneNode(true);fb.parentNode.replaceChild(nf,fb);nf.addEventListener('click',function(){if(S)fly(viewPos('fit'))});
   useVer=function(v){ver=v;renderVers();$('fname').textContent=v.name};VERS.length=1;ver=VERS[0];ver.sub='Vault v1';
+  if(PID==='BC-Q-26041'){/* layout options against customer requirements (promo story 2026-12-17) */
+   VERS.length=0;[['a','Option A','Infeed left · pallets out front'],['b','Option B','Infeed right · outfeed left'],['c','Option C','Infeed rear · outfeed front']].forEach(function(o){VERS.push({id:o[0],name:o[1],sub:o[2],lay:o[0]})});
+   var L0=(new URLSearchParams(location.search).get('layout')||'a').toLowerCase();ver=VERS.filter(function(v){return v.id===L0})[0]||VERS[0];
+   document.querySelector('.p8-file h1').textContent='Palletizer cell layout';
+   REF='<span class="p8-chip-ref">'+ico('<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>')+'<span style="padding-top:2px">customer-requirements-rev-C.pdf · Uploads</span></span>';
+   msgs=[{u:1,t:'The customer moved the infeed to the right wall and wants full pallets out the left side. Draft that against the current cell.',ref:1},
+    {u:0,t:'Option B moves the infeed to the right and adds a pallet conveyor out the left side. Robot, fence and floor plate stay. Option C is the other request in rev C: infeed through the rear wall, two pallet conveyors out the front. Pick a version below to compare.'}];
+   var setLay=function(v){if(fr.src.indexOf('layout='+v.lay)<0){S=null;parts.length=0;sel=0;bodies={};fr.src=RD.page+'?layout='+v.lay}};
+   fr.src=RD.page+'?layout='+ver.lay;
+   $('fname').textContent=ver.name+' · '+ver.sub;
+   useVer=function(v){ver=v;renderVers();$('fname').textContent=v.name+' · '+v.sub;setLay(v)};
+  }
   fr.addEventListener('load',function(){var w=fr.contentWindow,n=0;(function wait(){var s=w.document.querySelector('three-d-stage');
    if(s&&s._object&&s._THREE&&s._object.children.length&&++n>3){S=s;T=s._THREE;home=S._camera.position.clone();dist0=home.distanceTo(S._controls.target);S._controls.addEventListener('start',function(){views(null)});build();return}setTimeout(wait,150)})()});
  })();

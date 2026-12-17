@@ -1,78 +1,150 @@
 {
-  "built": "2026-12-16T20:41:58.986Z",
+  "built": "2026-12-17T16:15:32.829Z",
   "source": "design/exports at HEAD",
   "shots": [
     {
       "file": "d1-upload.webp",
-      "page": "P07-upload-flow/index.html",
-      "state": "Palletizer retrofit, Data sheets folder with the GB-220 data sheet (upload tray closed)",
+      "page": "P07-upload-flow/index.html?project=BC-Q-26048&quiet=1",
+      "state": "Gearbox GB-220, Manuals folder with the manufacturer manual",
       "crop": "full window",
       "size": "2880x1800",
-      "section": "1 Hero demo: Upload; 2 How it works: Upload"
+      "section": "1 Hero demo: Upload"
     },
     {
       "file": "d2-ask.webp",
-      "page": "P01-chat-start-desktop/Design_Engineering_App.html",
-      "state": "New chat, \"The gearbox keeps running hot.\" typed in the composer",
+      "page": "P01-chat-start-desktop/Design_Engineering_App.html?project=BC-Q-26048",
+      "state": "New chat in Gearbox GB-220, \"The gearbox keeps running hot.\" typed in the composer",
       "crop": "full window",
       "size": "2880x1800",
       "section": "1 Hero demo: Ask"
     },
     {
       "file": "d3-answer.webp",
-      "page": "P03-chat-conversation/index.html",
-      "state": "Gearbox running hot: answer citing GB-220 data sheet page 14, drive load and service factor",
+      "page": "P03-chat-conversation/index.html?chat=Gearbox%20keeps%20running%20hot",
+      "state": "Answer from the manual, asks to check the motor",
       "crop": "full window",
       "size": "2880x1800",
       "section": "1 Hero demo: Answer"
     },
     {
       "file": "d4-deliver.webp",
-      "page": "P19-dashboard/index.html",
-      "state": "Weekly view, Update assistant with the GB-220 finding typed in (text from the P03 answer)",
+      "page": "P03-chat-conversation/index.html?chat=Gearbox%20keeps%20running%20hot",
+      "state": "Technician findings and the drafted findings report",
       "crop": "full window",
       "size": "2880x1800",
       "section": "1 Hero demo: Deliver"
     },
     {
-      "file": "p03-answer.webp",
-      "page": "P03-chat-conversation/index.html",
-      "state": "Gearbox running hot, answer with sources",
+      "file": "b1-upload.webp",
+      "page": "P07-upload-flow/index.html?project=BC-Q-26031&quiet=1",
+      "state": "Conveyor transfer bracket, CAD folder with the rev A bracket",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "2 How it works: Upload"
+    },
+    {
+      "file": "b2-ask.webp",
+      "page": "P03-chat-conversation/index.html?chat=Remount%20bracket%20for%20mk%20conveyor",
+      "state": "Redesign request and answer with sources",
       "crop": ".de-shell-main",
       "size": "2292x1760",
       "section": "2 How it works: Ask"
     },
     {
-      "file": "p08-viewer.webp",
-      "page": "P08-3d-viewer/index.html",
-      "state": "Palletizer retrofit cell with chat",
+      "file": "b3-design.webp",
+      "page": "P08-3d-viewer/index.html?project=BC-Q-26031",
+      "state": "Rev B bracket beside rev A in 3D",
       "crop": "full window",
       "size": "2880x1800",
-      "section": "2 How it works: Design; 3 3D designer; 4 Apps: web"
+      "section": "2 How it works: Design"
     },
     {
-      "file": "p06-exports.webp",
-      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=3",
-      "state": "Palletizer retrofit, Exports tab",
+      "file": "b4-deliver.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26031&tab=3",
+      "state": "Exports, rev B install document",
       "crop": "full window",
       "size": "2880x1800",
       "section": "2 How it works: Deliver"
     },
     {
-      "file": "p17-builder.webp",
-      "page": "P17-builder/index.html",
-      "state": "Builder, package steps",
+      "file": "l1-layout.webp",
+      "page": "P08-3d-viewer/index.html?layout=b",
+      "state": "Palletizer cell, Option B (infeed right, outfeed left) with options A and C in the version strip",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "3 Design in progress"
+    },
+    {
+      "file": "l2-project.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=4",
+      "state": "Palletizer retrofit project: stage, Import to Exports tools, schedule; chats filed under projects",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "3 Design in progress"
+    },
+    {
+      "file": "a1-web.webp",
+      "page": "P03-chat-conversation/index.html?chat=Recipe%20change%20to%2028%20mm%20caps",
+      "state": "Change parts lookup for recipe R-28",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "4 Apps: web"
+    },
+    {
+      "file": "a2-phone.webp",
+      "page": "P03-chat-conversation/index.html?chat=Changeover%20CO-0412",
+      "state": "Guided changeover, step 3 receipt and step 4",
+      "crop": "full window",
+      "size": "1179x1977",
+      "section": "4 Apps: mobile"
+    },
+    {
+      "file": "a3-builder.webp",
+      "page": "P17-builder/index.html?project=BC-Q-26038",
+      "state": "Capping station changeover package, built and signed",
       "crop": "full window",
       "size": "2880x1800",
       "section": "4 Apps: Builder"
     },
     {
-      "file": "p16-lite.webp",
-      "page": "P16-lite/index.html",
-      "state": "Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)",
+      "file": "a4-lite.webp",
+      "page": "P16-lite/index.html?package=capping",
+      "state": "Changeover CO-0412 offline with step receipts (On your phone card hidden, as Lite does when Also share online is off)",
       "crop": "full window",
       "size": "2880x1800",
       "section": "4 Apps: Lite"
+    },
+    {
+      "file": "k1-mech.webp",
+      "page": "P06-project-workspace/index.html?project=BC-Q-26041&tab=3",
+      "state": "Exports preview: overhead layout drawing",
+      "crop": "full window",
+      "size": "2880x1800",
+      "section": "5 Disciplines: Mechanical"
+    },
+    {
+      "file": "k2-elec.webp",
+      "page": "P03-chat-conversation/index.html?chat=Power%20schematic%20for%20the%20washdown%20VFD",
+      "state": "Power schematic E-101 draft",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "5 Disciplines: Electrical"
+    },
+    {
+      "file": "k3-ctrl.webp",
+      "page": "P03-chat-conversation/index.html?chat=Jam%20stop%20rung%20for%20the%20case%20erector",
+      "state": "Jam stop ladder rungs",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "5 Disciplines: Controls"
+    },
+    {
+      "file": "k4-mfg.webp",
+      "page": "P03-chat-conversation/index.html?chat=OEE%20and%20uptime%20last%20week",
+      "state": "OEE by day and top downtime cause",
+      "crop": ".de-shell-main",
+      "size": "2292x1760",
+      "section": "5 Disciplines: Manufacturing"
     },
     {
       "file": "p05-projects.webp",
@@ -83,28 +155,12 @@
       "section": "7 Built at Block Concepts"
     },
     {
-      "file": "p01-composer.webp",
+      "file": "c1-start.webp",
       "page": "P01-chat-start-desktop/Design_Engineering_App.html",
-      "state": "New chat composer",
-      "crop": "[data-shot=\"composer\"]",
-      "size": "1520x248",
-      "section": "5 Disciplines"
-    },
-    {
-      "file": "p08-phone.webp",
-      "page": "P08-3d-viewer/index.html",
-      "state": "3D designer, phone",
+      "state": "New chat, the next job typed in",
       "crop": "full window",
-      "size": "1179x1977",
-      "section": "3 3D designer"
-    },
-    {
-      "file": "p02-phone.webp",
-      "page": "P02-chat-start-mobile/Design_Engineering_Mobile.html",
-      "state": "Chat start, phone",
-      "crop": "full window",
-      "size": "1179x1977",
-      "section": "4 Apps: mobile"
+      "size": "2880x1800",
+      "section": "8 Closing"
     },
     {
       "file": "cell.webp",

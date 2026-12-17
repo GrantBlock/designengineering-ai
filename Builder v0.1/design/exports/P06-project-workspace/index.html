@@ -842,12 +842,16 @@ function drawMap(el,S,cur){
  var DOCDEF={title:'7332 ASSEMBLY',dwg:'7332',ver:'1',date:TODAYS,size:'ANSI — A',scale1:'1:50',scale2:'1:20',sub:'7332 Concept Assembly — Sand Molding Line',
   desc:'Prepared sand is discharged from the sand mixer and hopper onto the incline sand conveyor, which feeds the horizontal sand conveyor above the molding cell. Sand fills the molding hopper and is compacted at the molding press. Finished molds discharge onto the transfer conveyor loop, which carries them around the cell and returns spent sand through reclamation back to the mixer, closing the circuit.',
   seq:['Sand mixer + hopper (1) discharges prepared sand.','Incline conveyor (2) elevates sand to the cell.','Horizontal conveyor (3) feeds the molding hopper (4).','Molding press (5) forms and compacts the mold.','Transfer conveyors (6-8) carry molds around the loop.','Sand reclamation (9) returns spent sand to the mixer.'].join(NL),ctl:'120V 1φ'};
+ if(PN==='BC-Q-26031')Object.assign(DOCDEF,{title:'TRANSFER BRACKET',dwg:'26031-101',ver:'B',scale1:'1:2',scale2:'1:1',sub:'Transfer Bracket — mk Conveyor Mount, Rev B',
+  desc:'Rev B replaces the rev A bracket that mounted the transfer to a Dorner conveyor. It bolts to the mk conveyor side profile with M8 T-nuts in slotted holes. The standoff is 20 mm taller to hold the belt height at 900 mm (A). Plate stays 6 mm steel.',
+  seq:['Remove the rev A bracket from the Dorner side rail.','Slide two M8 T-nuts into the mk side profile slot.','Bolt rev B in place and set height with the slotted holes.','Check belt height at 900 mm (A) and the transfer gap.','Torque M8 bolts to 25 Nm (A).'].join(NL),ctl:'None'});
  var DOC=null,INC=null,HIST=null,VIEW=null,IMPS=[];
  try{IMPS=JSON.parse(localStorage.getItem('de-imp-'+PN))||[]}catch(e){}
  try{DOC=JSON.parse(localStorage.getItem('de-doc-'+PN))}catch(e){}
  DOC=Object.assign({},DOCDEF,DOC||{});
  try{INC=JSON.parse(localStorage.getItem('de-docinc-'+PN))}catch(e){}
  if(!INC)INC={map:true,desc:true,gantt:true,sched:live().map(function(s){return s.id}),imp:[]};
+ if(PN==='BC-Q-26031'&&!localStorage.getItem('de-docinc-'+PN)){INC.map=false;INC.gantt=false;INC.sched=[]}
  INC.imp=INC.imp||[];
  try{HIST=JSON.parse(localStorage.getItem('de-hist-'+PN))}catch(e){}
  function saveDoc(){try{localStorage.setItem('de-doc-'+PN,JSON.stringify(DOC));localStorage.setItem('de-docinc-'+PN,JSON.stringify(INC));localStorage.setItem('de-hist-'+PN,JSON.stringify(HIST))}catch(e){}try{localStorage.setItem('de-imp-'+PN,JSON.stringify(IMPS))}catch(e){}}

@@ -401,6 +401,21 @@ body{background:var(--bc-backdrop)}
    {id:'d3',t:'Document',n:'Lockout procedure LOTO-004',pg:['Purpose. This procedure covers lockout of stored energy before servicing equipment.','Scope. Applies to all powered equipment on the line, including the gearbox and pneumatic circuit.','Steps. Before servicing the gearbox or changing the oil, apply lockout at the main disconnect and release stored energy at the pneumatic dump valve. Verify zero energy before you open any guard.']},
    {id:'m2',t:'Model',n:'Standard guard layout',parts:[['Guard panel','4 bodies'],['Door interlock','2 bodies']]},
    {id:'n2',t:'Note',n:'Handoff log template',txt:'Date, shift, what changed, what is waiting, who to call.'}]}];
+ /* ?package=capping: the capping station changeover package for the floor (promo story 2026-12-17). Steps and receipts are sample data (A). */
+ var PKG=new URLSearchParams(location.search).get('package');
+ IC.Changeover='<path d="M4 7h12l-3-3M20 17H8l3 3"/>';
+ if(PKG==='capping')P=[{n:'Capping station',id:'BC-Q-26038',items:[
+   {id:'c1',t:'Changeover',n:'Changeover CO-0412, 38 to 28 mm caps',steps:[
+    ['Lock out the capper at the main disconnect','Done','10:31','Photo, sign-off'],
+    ['Remove the 38 mm guide rails, set GR-2 from rack C-1','Done','10:36','Photo, sign-off'],
+    ['Swap the capping chuck to CH-28 from bin C-12','Done','10:42','Photo, sign-off'],
+    ['Swap the star wheel to SW-28 from bin C-04','Now','',''],
+    ['Load recipe R-28, check torque reads 8 in-lb','','',''],
+    ['Run 20 bottles, check cap torque on 5, release the line','','','']]},
+   {id:'d4',t:'Document',n:'Change parts list, rev D',pg:['Table 2. Recipe R-28 (28 mm cap): chuck CH-28 in bin C-12, star wheel SW-28 in bin C-04, guide rail set GR-2 on rack C-1 (A).','Table 3. Recipe R-38 (38 mm cap): chuck CH-38 in bin C-11, star wheel SW-38 in bin C-03, guide rail set GR-3 on rack C-2 (A).']},
+   {id:'d5',t:'Document',n:'Capping station manual',pg:['Changeover. Change the chuck, then the star wheel, then the guide rails. Set cap torque in the recipe, not on the head.']},
+   {id:'m3',t:'Model',n:'Capping station cell, 3D render',render:'BC-Q-26038',parts:[]}]},
+  {n:'Engineering resources',id:'ENG-RES',items:[P[1].items[0]]}];
  var ALL=[];P.forEach(function(p){p.items.forEach(function(i){i.p=p;ALL.push(i)})});
  function item(id){return ALL.filter(function(i){return i.id===id})[0]}
  var st={sel:'about',pg:0,q:'',hl:''};
@@ -422,6 +437,13 @@ body{background:var(--bc-backdrop)}
   if(i.t==='Document'){var n=i.pg.length;v.innerHTML='<h1>'+esc(i.n)+'</h1><div class="sub">Document · '+n+' pages</div><div class="l-pg"><button class="l-b" id="pp" type="button"'+(st.pg===0?' disabled':'')+'>Previous</button><span class="pn">Page '+(st.pg+1)+' of '+n+'</span><button class="l-b" id="pn" type="button"'+(st.pg===n-1?' disabled':'')+'>Next</button></div><div class="l-paper"><h2>'+esc(i.n)+'</h2><p>'+hl(i.pg[st.pg])+'</p></div>'}
   else if(i.t==='Model'){v.innerHTML='<h1>'+esc(i.n)+'</h1><div class="sub">3D model · read only</div><div class="l-viewport">'+(i.render?'<iframe class="l-frame" id="lrender" src="../shared/renders/'+i.render+'.html" title="3D render of '+esc(i.n)+'"></iframe>':ico('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',96))+'<span class="hint">Drag to orbit · scroll to zoom</span></div><div class="l-parts" id="lparts">'+(i.render&&!i.parts.length?'<div class="l-part"><span>Reading parts from the model</span><span></span></div>':i.parts.map(function(p){return '<div class="l-part"><span>'+esc(p[0])+'</span><span>'+p[1]+'</span></div>'}).join(''))+'</div>';if(i.render&&!i.parts.length)readParts(i)}
   else v.innerHTML='<h1>'+esc(i.n)+'</h1><div class="sub">Note</div><div class="l-note">'+esc(i.txt)+'</div>'}
+ var _view=view;view=function(){var i=st.sel==='about'?null:item(st.sel);if(!i||i.t!=='Changeover')return _view();
+  var done=i.steps.filter(function(x){return x[1]==='Done'}).length;
+  $('crumb').innerHTML=esc(i.p.n)+' / <b>'+esc(i.n)+'</b>';
+  $('view').innerHTML='<h1>'+esc(i.n)+'</h1><div class="sub">Guided changeover · '+done+' of '+i.steps.length+' steps done · receipts saved on this computer</div>'+
+   '<div class="l-card" style="padding:0"><table style="width:100%;border-collapse:collapse;font-size:14px">'+i.steps.map(function(x,k){var on=x[1]==='Now',ok=x[1]==='Done';
+    return '<tr style="border-top:'+(k?'1px solid var(--bc-hairline)':'0')+(on?';background:var(--bc-steel-blue-tint)':'')+'"><td style="padding:14px 12px;width:28px;color:'+(ok?'var(--bc-steel-blue-text)':'var(--bc-muted)')+'">'+(ok?ico('<path d="M5 12l5 5 9-10"/>',16):k+1)+'</td><td style="padding:14px 6px">'+esc(x[0])+'</td><td style="padding:14px 12px;white-space:nowrap;color:var(--bc-muted);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase">'+(ok?'Receipt · '+x[2]+' · '+x[3]:on?'<b style="color:var(--bc-steel-blue-text)">Now</b>':'')+'</td></tr>'}).join('')+'</table></div>'+
+   '<div class="sub" style="margin-top:14px">Receipts sync to the project when this computer is back online.</div>'};
  function open(id,pg,q){st.sel=id;st.pg=pg||0;st.hl=q||'';tree();view();$('view').scrollTop=0;if(window.matchMedia('(max-width:900px)').matches)pane('view')}
  function pane(p){$('body').dataset.p=p;[].forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',String(b.dataset.p===p))})}
  $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pane(b.dataset.p)});
@@ -435,6 +457,8 @@ body{background:var(--bc-backdrop)}
   {k:/cylinder|bore|pneumatic/i,a:'The cylinder bore was sized at 63 mm (A). Check the extend force against the 6 bar supply before ordering, and confirm the rod diameter with the vendor [1].',s:[['n1',0,'Pneumatic cylinder sizing','note']]},
   {k:/torque|ratio|load|shaft/i,a:'The GB-220 has a 20 to 1 ratio and 220 N·m rated output torque [1]. Maximum radial shaft load is 3,200 N and axial load is 1,100 N [2].',s:[['d2',0,'GB-220 gearbox data sheet','p. 1'],['d2',4,'GB-220 gearbox data sheet','p. 5']]}];
  var SUG=['What is the gearbox oil change interval?','What do I do before servicing the gearbox?','What bore was chosen for the cylinder?'];
+ if(PKG==='capping'){SUG=['Where is star wheel SW-28?','Which order do the change parts go in?'];
+  QA.unshift({k:/sw-28|star wheel|bin|where/i,a:'Star wheel SW-28 is in bin C-04 in cabinet C [1].',s:[['d4',0,'Change parts list, rev D','table 2']]},{k:/order|first|sequence/i,a:'Change the chuck, then the star wheel, then the guide rails, and set torque in the recipe [1].',s:[['d5',0,'Capping station manual','p. 41']]})}
  function msg(who,html,src){var d=document.createElement('div');d.className='l-m'+(who==='u'?' u':'');d.innerHTML=(who==='a'?'<span class="who">Assistant</span>':'')+html+(src?'<div class="l-src">'+src.map(function(s,i){return '<button type="button" data-o="'+s[0]+'" data-pg="'+s[1]+'"><b>'+(i+1)+'</b><span>'+esc(s[2])+' · '+s[3]+'</span></button>'}).join('')+'</div>':'');$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight}
  function cites(a,src){return esc(a).replace(/\[(\d)\]/g,function(m,n){return '<button class="l-cite" type="button" data-o="'+src[n-1][0]+'" data-pg="'+src[n-1][1]+'" aria-label="Open source '+n+'">'+n+'</button>'})}
  function ask(q){msg('u',esc(q));var hit=QA.filter(function(x){return x.k.test(q)})[0];setTimeout(function(){if(hit)msg('a',cites(hit.a,hit.s),hit.s);else msg('a','I could not find that in this package. I only answer from its documents, models and notes. Try naming a part, a procedure or a document.')},350)}
@@ -444,6 +468,7 @@ body{background:var(--bc-backdrop)}
  $('msgs').addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b)open(b.dataset.o,+b.dataset.pg,'')});
  $('ci').addEventListener('input',function(){var on=!!this.value.trim();$('cs').disabled=!on;$('cs').classList.toggle('is-armed',on)});
  $('cf').addEventListener('submit',function(e){e.preventDefault();var q=$('ci').value.trim();if(!q)return;$('ci').value='';$('cs').disabled=true;$('cs').classList.remove('is-armed');if(sg.parentNode)sg.remove();ask(q)});
+ if(PKG==='capping'){$('tp').textContent='Capping station changeover package';$('pkt').textContent='Capping station changeover package';open('c1')}
  tree();view();
 })();
 </script>

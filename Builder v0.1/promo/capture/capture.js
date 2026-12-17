@@ -21,20 +21,32 @@ const BANNED = [[/\bPro\b/, 'Pro'], [/\bStarter\b/, 'Starter'], [/\bTurbo\b/, 'T
 
 // The abbreviated prototype set. Full set is section 5 of the build plan.
 const SHOTS = [
-  // Hero demo (design feedback 2026-12-16): the gearbox story in four steps.
-  { file: 'd1-upload', page: 'P07-upload-flow/index.html', state: 'Palletizer retrofit, Data sheets folder with the GB-220 data sheet (upload tray closed)', crop: null, section: '1 Hero demo: Upload; 2 How it works: Upload', before: async pg => { await pg.locator('[aria-label="Close"]').last().click().catch(() => {}); await pg.locator('text=Data sheets').first().click(); } },
-  { file: 'd2-ask', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat, "The gearbox keeps running hot." typed in the composer', crop: null, section: '1 Hero demo: Ask', before: async pg => { await pg.locator('textarea').first().fill('The gearbox keeps running hot.'); } },
-  { file: 'd3-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot: answer citing GB-220 data sheet page 14, drive load and service factor', crop: null, section: '1 Hero demo: Answer' },
-  { file: 'd4-deliver', page: 'P19-dashboard/index.html', state: 'Weekly view, Update assistant with the GB-220 finding typed in (text from the P03 answer)', crop: null, section: '1 Hero demo: Deliver', before: async pg => { await pg.locator('text=Update assistant').first().click(); await pg.locator('textarea').first().fill('GB-220 checked against drive load and 1.5 service factor. Torque OK; shaft load margin 4.7 percent. Next: check oil level and sprocket pitch diameter.'); } },
-  { file: 'p03-answer', page: 'P03-chat-conversation/index.html', state: 'Gearbox running hot, answer with sources', crop: '.de-shell-main', section: '2 How it works: Ask' },
-  { file: 'p08-viewer', page: 'P08-3d-viewer/index.html', state: 'Palletizer retrofit cell with chat', crop: null, section: '2 How it works: Design; 3 3D designer; 4 Apps: web' },
-  { file: 'p06-exports', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=3', state: 'Palletizer retrofit, Exports tab', crop: null, section: '2 How it works: Deliver' },
-  { file: 'p17-builder', page: 'P17-builder/index.html', state: 'Builder, package steps', crop: null, section: '4 Apps: Builder' },
-  { file: 'p16-lite', page: 'P16-lite/index.html', state: 'Lite, package open offline (no online copy, so the On your phone card is hidden, as Lite does when Also share online is off)', crop: null, section: '4 Apps: Lite', before: async pg => { await pg.addStyleTag({ content: '.l-phone{display:none!important}' }); } },
+  // Hero demo (story review 2026-12-16): Gearbox GB-220 (BC-Q-26048), engineer on the web app.
+  { file: 'd1-upload', page: 'P07-upload-flow/index.html?project=BC-Q-26048&quiet=1', state: 'Gearbox GB-220, Manuals folder with the manufacturer manual', crop: null, section: '1 Hero demo: Upload', before: async pg => { await pg.locator('[aria-label="Close"]').last().click().catch(() => {}); await pg.locator('text=Manuals').first().click(); } },
+  { file: 'd2-ask', page: 'P01-chat-start-desktop/Design_Engineering_App.html?project=BC-Q-26048', state: 'New chat in Gearbox GB-220, "The gearbox keeps running hot." typed in the composer', crop: null, section: '1 Hero demo: Ask', before: async pg => { await pg.locator('textarea').first().fill('The gearbox keeps running hot.'); } },
+  { file: 'd3-answer', page: 'P03-chat-conversation/index.html?chat=Gearbox%20keeps%20running%20hot', state: 'Answer from the manual, asks to check the motor', crop: null, section: '1 Hero demo: Answer' },
+  { file: 'd4-deliver', page: 'P03-chat-conversation/index.html?chat=Gearbox%20keeps%20running%20hot', state: 'Technician findings and the drafted findings report', crop: null, section: '1 Hero demo: Deliver', before: async pg => { await pg.evaluate(() => { const s = document.getElementById('scroll'); if (s) s.scrollTop = 1e6; }); } },
+  // How it works: Conveyor transfer bracket (BC-Q-26031), Dorner mount redesigned for an mk conveyor.
+  { file: 'b1-upload', page: 'P07-upload-flow/index.html?project=BC-Q-26031&quiet=1', state: 'Conveyor transfer bracket, CAD folder with the rev A bracket', crop: null, section: '2 How it works: Upload', before: async pg => { await pg.locator('[aria-label="Close"]').last().click().catch(() => {}); await pg.locator('text=CAD').nth(1).click(); } },
+  { file: 'b2-ask', page: 'P03-chat-conversation/index.html?chat=Remount%20bracket%20for%20mk%20conveyor', state: 'Redesign request and answer with sources', crop: '.de-shell-main', section: '2 How it works: Ask' },
+  { file: 'b3-design', page: 'P08-3d-viewer/index.html?project=BC-Q-26031', state: 'Rev B bracket beside rev A in 3D', crop: null, section: '2 How it works: Design' },
+  { file: 'b4-deliver', page: 'P06-project-workspace/index.html?project=BC-Q-26031&tab=3', state: 'Exports, rev B install document', crop: null, section: '2 How it works: Deliver' },
+  // 3 Design in progress: palletizer cell, layout options against customer requirements, inside the project.
+  { file: 'l1-layout', page: 'P08-3d-viewer/index.html?layout=b', state: 'Palletizer cell, Option B (infeed right, outfeed left) with options A and C in the version strip', crop: null, section: '3 Design in progress', before: async pg => { await pg.waitForTimeout(5000); } },
+  { file: 'l2-project', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=4', state: 'Palletizer retrofit project: stage, Import to Exports tools, schedule; chats filed under projects', crop: null, section: '3 Design in progress' },
+  // 4 Apps: capping station recipe change across the four apps.
+  { file: 'a1-web', page: 'P03-chat-conversation/index.html?chat=Recipe%20change%20to%2028%20mm%20caps', state: 'Change parts lookup for recipe R-28', crop: '.de-shell-main', section: '4 Apps: web' },
+  { file: 'a2-phone', page: 'P03-chat-conversation/index.html?chat=Changeover%20CO-0412', state: 'Guided changeover, step 3 receipt and step 4', crop: null, section: '4 Apps: mobile', phone: true, before: async pg => { await pg.evaluate(() => { const s = document.getElementById('scroll'); if (s) s.scrollTop = 1e6; window.scrollTo(0, 1e6); }); } },
+  { file: 'a3-builder', page: 'P17-builder/index.html?project=BC-Q-26038', state: 'Capping station changeover package, built and signed', crop: null, section: '4 Apps: Builder', before: async pg => { await pg.locator('#build').click(); } },
+  { file: 'a4-lite', page: 'P16-lite/index.html?package=capping', state: 'Changeover CO-0412 offline with step receipts (On your phone card hidden, as Lite does when Also share online is off)', crop: null, section: '4 Apps: Lite', before: async pg => { await pg.addStyleTag({ content: '.l-phone{display:none!important}' }); await pg.locator('.l-sug button').first().click(); } },
+  // 5 Disciplines: one application per tab.
+  { file: 'k1-mech', page: 'P06-project-workspace/index.html?project=BC-Q-26041&tab=3', state: 'Exports preview: overhead layout drawing', crop: null, section: '5 Disciplines: Mechanical', before: async pg => { await pg.evaluate(() => document.getElementById('doc-prev').scrollIntoView()); } },
+  { file: 'k2-elec', page: 'P03-chat-conversation/index.html?chat=Power%20schematic%20for%20the%20washdown%20VFD', state: 'Power schematic E-101 draft', crop: '.de-shell-main', section: '5 Disciplines: Electrical', before: async pg => { await pg.locator('figure').first().scrollIntoViewIfNeeded(); } },
+  { file: 'k3-ctrl', page: 'P03-chat-conversation/index.html?chat=Jam%20stop%20rung%20for%20the%20case%20erector', state: 'Jam stop ladder rungs', crop: '.de-shell-main', section: '5 Disciplines: Controls', before: async pg => { await pg.locator('figure').first().scrollIntoViewIfNeeded(); } },
+  { file: 'k4-mfg', page: 'P03-chat-conversation/index.html?chat=OEE%20and%20uptime%20last%20week', state: 'OEE by day and top downtime cause', crop: '.de-shell-main', section: '5 Disciplines: Manufacturing', before: async pg => { await pg.locator('figure').first().scrollIntoViewIfNeeded(); } },
+  // 7 Built at Block Concepts and 8 closing.
   { file: 'p05-projects', page: 'P05-projects/index.html', state: 'Projects list with stages', crop: '.de-shell-main', section: '7 Built at Block Concepts' },
-  { file: 'p01-composer', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat composer', crop: 'composer', section: '5 Disciplines' },
-  { file: 'p08-phone', page: 'P08-3d-viewer/index.html', state: '3D designer, phone', crop: null, section: '3 3D designer', phone: true },
-  { file: 'p02-phone', page: 'P02-chat-start-mobile/Design_Engineering_Mobile.html', state: 'Chat start, phone', crop: null, section: '4 Apps: mobile', phone: true },
+  { file: 'c1-start', page: 'P01-chat-start-desktop/Design_Engineering_App.html', state: 'New chat, the next job typed in', crop: null, section: '8 Closing', before: async pg => { await pg.locator('textarea').first().fill('Here is the spec for our next line. Where do we start?'); } },
 ];
 
 async function serve(ctx) {

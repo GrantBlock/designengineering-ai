@@ -3,11 +3,12 @@
 (function () {
   var base = [
     { id: 'BC-Q-26041', name: 'Palletizer retrofit', step: 3, chats: ['Pneumatic cylinder sizing for palletizer', 'Layout review for pallet stack', 'Safety circuit for guarded cell'] },
-    { id: 'BC-Q-26038', name: 'Capping station', step: 2, chats: ['Capping station I/O list draft', 'FAT checklist for capping station', 'Servo axis overcurrent fault'] },
-    { id: 'BC-Q-26035', name: 'Label applicator', step: 1, chats: ['Conveyor VFD and motor selection', 'Tolerance stack-up on bracket assembly'] },
-    { id: 'BC-Q-26031', name: 'Conveyor transfer bracket', step: 4, chats: ['Bracket load check'] },
-    { id: 'BC-Q-26027', name: 'Washdown motor VFD sizing', step: 2, chats: ['VFD sizing for washdown duty'] },
-    { id: 'BC-Q-26019', name: 'Case erector controls upgrade', step: 5, chats: ['Controls upgrade scope', 'SAT punch list'] }
+    { id: 'BC-Q-26038', name: 'Capping station', step: 2, chats: ['Recipe change to 28 mm caps', 'Changeover CO-0412', 'Capping station I/O list draft', 'FAT checklist for capping station', 'Servo axis overcurrent fault'] },
+    { id: 'BC-Q-26035', name: 'Label applicator', step: 1, chats: ['OEE and uptime last week', 'Conveyor VFD and motor selection', 'Tolerance stack-up on bracket assembly'] },
+    { id: 'BC-Q-26048', name: 'Gearbox GB-220', step: 1, chats: ['Gearbox keeps running hot'] },
+    { id: 'BC-Q-26031', name: 'Conveyor transfer bracket', step: 2, chats: ['Remount bracket for mk conveyor', 'Bracket load check'] },
+    { id: 'BC-Q-26027', name: 'Washdown motor VFD sizing', step: 2, chats: ['Power schematic for the washdown VFD', 'VFD sizing for washdown duty'] },
+    { id: 'BC-Q-26019', name: 'Case erector controls upgrade', step: 5, chats: ['Jam stop rung for the case erector', 'Controls upgrade scope', 'SAT punch list'] }
   ];
   var added = [];
   try { var v = JSON.parse(localStorage.getItem('de-projects')); if (Array.isArray(v)) added = v.filter(function (p) { return p && /^BC-Q-\d+$/.test(p.id) && typeof p.name === 'string'; }); } catch (e) {}
@@ -29,6 +30,13 @@
     { n: 'capping-io-list.pdf', k: 'doc', size: '0.4 MB', p: 'BC-Q-26038', d: 'Nov 6', chat: 'Capping station I/O list draft', use: 'Source' },
     { n: 'servo-drive-manual.pdf', k: 'doc', size: '12.6 MB', p: 'BC-Q-26038', d: 'Nov 5', chat: 'Servo axis overcurrent fault', use: 'Source' },
     { n: 'label-head-bracket.step', k: 'model', size: '3.1 MB', p: 'BC-Q-26035', d: 'Nov 4' },
+    { n: 'capping-change-parts-list-rev-D.pdf', k: 'doc', size: '0.9 MB', p: 'BC-Q-26038', d: 'Nov 15', title: 'Change parts list', chat: 'Recipe change to 28 mm caps', use: 'Source' },
+    { n: 'customer-requirements-rev-C.pdf', k: 'doc', size: '1.3 MB', p: 'BC-Q-26041', d: 'Nov 16', title: 'Customer requirements, rev C', chat: 'Layout review for pallet stack', use: 'Source' },
+    { n: 'GB-220-manufacturer-manual.pdf', k: 'doc', size: '8.2 MB', p: 'BC-Q-26048', d: 'Nov 14', title: 'GB-220 manufacturer manual', chat: 'Gearbox keeps running hot', use: 'Source' },
+    { n: 'gearbox-GB-220-housing.jpg', k: 'photo', size: '2.1 MB', p: 'BC-Q-26048', d: 'Nov 14' },
+    { n: 'transfer-bracket-dorner-rev-A.step', k: 'model', size: '3.4 MB', p: 'BC-Q-26031', d: 'Nov 12', title: 'Transfer bracket, rev A (Dorner mount)', chat: 'Remount bracket for mk conveyor', use: 'Source' },
+    { n: 'mk-conveyor-mounting.pdf', k: 'doc', size: '1.6 MB', p: 'BC-Q-26031', d: 'Nov 12', title: 'mk conveyor mounting data sheet', chat: 'Remount bracket for mk conveyor', use: 'Source' },
+    { n: 'transfer-gap-photo.jpg', k: 'photo', size: '1.2 MB', p: 'BC-Q-26031', d: 'Nov 12', chat: 'Remount bracket for mk conveyor', use: 'Attached' },
     { n: 'lockout-procedure-LOTO-004.pdf', k: 'doc', size: '0.6 MB', p: '', d: 'Nov 5', chat: 'Compare 304 and 316 stainless for washdown', use: 'Source' }
   ];
 
