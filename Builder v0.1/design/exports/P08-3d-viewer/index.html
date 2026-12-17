@@ -566,6 +566,18 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
   [].forEach.call(document.querySelectorAll('[data-view]'),function(b){var nb=b.cloneNode(true);b.parentNode.replaceChild(nb,b);nb.addEventListener('click',function(){if(!S)return;fly(viewPos(nb.dataset.view));views(nb.dataset.view)})});
   var fb=$('fit'),nf=fb.cloneNode(true);fb.parentNode.replaceChild(nf,fb);nf.addEventListener('click',function(){if(S)fly(viewPos('fit'))});
   useVer=function(v){ver=v;renderVers();$('fname').textContent=v.name};VERS.length=1;ver=VERS[0];ver.sub='Vault v1';
+  if(PID==='BC-Q-26041'){/* layout options against customer requirements (promo story 2026-12-17) */
+   VERS.length=0;[['a','Option A','Infeed left · pallets out front'],['b','Option B','Infeed right · outfeed left'],['c','Option C','Infeed rear · outfeed front']].forEach(function(o){VERS.push({id:o[0],name:o[1],sub:o[2],lay:o[0]})});
+   var L0=(new URLSearchParams(location.search).get('layout')||'a').toLowerCase();ver=VERS.filter(function(v){return v.id===L0})[0]||VERS[0];
+   document.querySelector('.p8-file h1').textContent='Palletizer cell layout';
+   REF='<span class="p8-chip-ref">'+ico('<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>')+'<span style="padding-top:2px">customer-requirements-rev-C.pdf · Uploads</span></span>';
+   msgs=[{u:1,t:'The customer moved the infeed to the right wall and wants full pallets out the left side. Draft that against the current cell.',ref:1},
+    {u:0,t:'Option B moves the infeed to the right and adds a pallet conveyor out the left side. Robot, fence and floor plate stay. Option C is the other request in rev C: infeed through the rear wall, two pallet conveyors out the front. Pick a version below to compare.'}];
+   var setLay=function(v){if(fr.src.indexOf('layout='+v.lay)<0){S=null;parts.length=0;sel=0;bodies={};fr.src=RD.page+'?layout='+v.lay}};
+   fr.src=RD.page+'?layout='+ver.lay;
+   $('fname').textContent=ver.name+' · '+ver.sub;
+   useVer=function(v){ver=v;renderVers();$('fname').textContent=v.name+' · '+v.sub;setLay(v)};
+  }
   fr.addEventListener('load',function(){var w=fr.contentWindow,n=0;(function wait(){var s=w.document.querySelector('three-d-stage');
    if(s&&s._object&&s._THREE&&s._object.children.length&&++n>3){S=s;T=s._THREE;home=S._camera.position.clone();dist0=home.distanceTo(S._controls.target);S._controls.addEventListener('start',function(){views(null)});build();return}setTimeout(wait,150)})()});
  })();

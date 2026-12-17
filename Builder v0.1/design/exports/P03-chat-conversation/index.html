@@ -439,6 +439,27 @@ Heat is more likely from the thin margin on shaft load and the 1,450 rpm input t
  function srcs(S){return '<div class="p3-sources"><span class="de-label">Sources</span><div class="p3-srcrow">'+Object.keys(S).map(function(k){return '<button class="p3-srccard" data-src="'+k+'"><span class="p3-src-n">'+k+'</span><span class="p3-srccard-t">'+S[k].t+'</span><span class="p3-src-m">'+S[k].m+'</span></button>'}).join('')+'</div></div>'}
  function card(t,m,id){return '<a class="p3-srccard" id="'+id+'" href="#" style="display:flex;margin-top:14px;max-width:420px;text-decoration:none;color:inherit"><span class="p3-src-n">'+ico(DOC)+'</span><span class="p3-srccard-t">'+t+'</span><span class="p3-src-m">'+m+'</span></a>'}
  function list(a){return '<ul class="p3-list">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+
+ function fig(svg){return '<figure style="margin:14px 0;padding:14px;border:1px solid var(--bc-hairline);border-radius:12px;background:#f4f4f5;max-width:560px">'+svg+'</figure>'}
+ var K='stroke="#1f1f23" stroke-width="1.6" fill="none"',TX='font-family="Overpass Mono,monospace" font-size="11" fill="#1f1f23"';
+ var SCH='<svg viewBox="0 0 520 230" width="100%" role="img" aria-label="Power schematic: disconnect, fuses, VFD, motor">'+
+  [0,1,2].map(function(i){var y=40+i*22;return '<text x="6" y="'+(y+4)+'" '+TX+'>L'+(i+1)+'</text><path d="M30 '+y+'H80M100 '+y+'H150M174 '+y+'H230" '+K+'/><path d="M80 '+y+'L98 '+(y-9)+'" '+K+'/><rect x="150" y="'+(y-5)+'" width="24" height="10" '+K+'/>'}).join('')+
+  '<text x="72" y="20" '+TX+'>DS1</text><text x="146" y="20" '+TX+'>F1-F3 15 A</text>'+
+  '<rect x="230" y="22" width="100" height="84" rx="4" '+K+'/><text x="262" y="60" '+TX+'>VFD1</text><text x="246" y="78" '+TX+'>11 A HD</text>'+
+  [0,1,2].map(function(i){var y=40+i*22;return '<path d="M330 '+y+'H400" '+K+'/>'}).join('')+
+  '<circle cx="430" cy="62" r="30" '+K+'/><text x="420" y="66" '+TX+'>M1</text><path d="M400 40Q410 44 404 52M400 62H400M400 84Q410 80 404 72" '+K+'/>'+
+  '<text x="400" y="112" '+TX+'>5 hp, 480 V</text><text x="400" y="126" '+TX+'>7.6 A FLA</text>'+
+  '<path d="M230 170H330" '+K+'/><text x="230" y="160" '+TX+'>24 V DC control</text><text x="230" y="190" '+TX+'>RUN · FAULT · SPEED REF</text>'+
+  '<text x="6" y="220" '+TX+'>E-101 · DRAFT</text></svg>';
+ function rung(y,a,b,coilTxt,timer){var h='<path d="M20 '+y+'H70" '+K+'/><path d="M70 '+(y-10)+'V'+(y+10)+'M82 '+(y-10)+'V'+(y+10)+'" '+K+'/><text x="54" y="'+(y-16)+'" '+TX+'>'+a+'</text>';
+  if(b)h+='<path d="M82 '+y+'H150" '+K+'/><path d="M150 '+(y-10)+'V'+(y+10)+'M162 '+(y-10)+'V'+(y+10)+'M150 '+(y+10)+'L162 '+(y-10)+'" '+K+'/><text x="136" y="'+(y-16)+'" '+TX+'>'+b+'</text><path d="M162 '+y+'H380" '+K+'/>';else h+='<path d="M82 '+y+'H380" '+K+'/>';
+  h+=timer?'<rect x="380" y="'+(y-16)+'" width="96" height="32" '+K+'/><text x="388" y="'+(y+4)+'" '+TX+'>'+coilTxt+'</text><path d="M476 '+y+'H500" '+K+'/>':'<path d="M380 '+y+'H420" '+K+'/><path d="M428 '+(y-11)+'Q420 '+y+' 428 '+(y+11)+'M444 '+(y-11)+'Q452 '+y+' 444 '+(y+11)+'" '+K+'/><text x="412" y="'+(y-16)+'" '+TX+'>'+coilTxt+'</text><path d="M452 '+y+'H500" '+K+'/>';return h}
+ var LAD='<svg viewBox="0 0 520 220" width="100%" role="img" aria-label="Ladder logic: jam photo eye timer, fault latch, conveyor stop"><path d="M20 14V206M500 14V206" '+K+'/>'+
+  rung(50,'JAM_PE','','TON T4 2.0 s',true)+rung(118,'T4.DN','RESET','JAM_FAULT')+rung(186,'JAM_FAULT','','CONV_STOP')+'</svg>';
+ var OEE=(function(){var d=[['Mon',78],['Tue',58],['Wed',74],['Thu',72],['Fri',73]],h='<svg viewBox="0 0 520 210" width="100%" role="img" aria-label="OEE by day, week 46">';
+  [0,25,50,75,100].forEach(function(v){var y=180-v*1.5;h+='<path d="M40 '+y+'H500" stroke="#d4d4d8" stroke-width="1"/><text x="6" y="'+(y+4)+'" '+TX+'>'+v+'</text>'});
+  d.forEach(function(x,i){var bh=x[1]*1.5,X=110+i*80;h+='<rect x="'+X+'" y="'+(180-bh)+'" width="48" height="'+bh+'" rx="3" fill="#4682b4"/><text x="'+(X+10)+'" y="'+(172-bh)+'" '+TX+'>'+x[1]+'%</text><text x="'+(X+12)+'" y="198" '+TX+'>'+x[0]+'</text>'});
+  return h+'<path d="M40 '+(180-71*1.5)+'H500" stroke="#1f1f23" stroke-dasharray="4 4"/><text x="44" y="'+(174-71*1.5)+'" '+TX+'>avg 71</text></svg>'})();
  var C={
  'Remount bracket for mk conveyor':{pid:'BC-Q-26031',meta:'Mechanical',chip:'transfer-bracket-rev-B.step',
   S:{'1':{c:'Uploads',t:'Transfer bracket, rev A',m:'Dorner mount · Mounting face',q:'Two M8 bolts into the Dorner side rail T-slot, 50 mm apart. Plate is 6 mm steel.'},
@@ -466,7 +487,39 @@ Heat is more likely from the thin margin on shaft load and the 1,450 rpm input t
     '<div class="p3-h">Check the motor</div>'+list(['Measure motor current and compare it with the nameplate.','Check the coupling alignment between the motor and the gearbox.'])+srcs(S),true)+
    you('Tech findings: motor drawing 9.6 A against 8.2 A on the nameplate. Coupling is 0.5 mm out.')+
    ai('That points to the coupling. 0.5 mm is five times the manual limit, and it loads the motor'+cite(3)+'. Realign it, then measure current and housing temperature again.<div class="p3-h">Report</div>I drafted a findings report with the readings, the cause and the fix. It is saved to the project.'+card('Gearbox GB-220 findings report','Report · Draft · Saved to project','p3-out'),true)}}
- };
+,
+ 'Recipe change to 28 mm caps':{pid:'BC-Q-26038',meta:'Manufacturing',chip:'recipe-R-28.csv',
+  S:{'1':{c:'Uploads',t:'Change parts list',m:'Capping station · Rev D · Table 2',q:'Recipe R-28 uses chuck CH-28, star wheel SW-28 and guide rail set GR-2. Parts are stored in cabinet C.'},
+     '2':{c:'Uploads',t:'Capping station manual',m:'Page 41 · Changeover',q:'Change the chuck, then the star wheel, then the guide rails. Set torque in the recipe, not on the head.'},
+     '3':{c:'Vault',t:'Recipe R-28',m:'28 mm cap · Rev B',q:'Cap torque 8 in-lb (A). Line speed 120 bottles per minute (A).'}},
+  html:function(S){return you('Next run switches from 38 mm to 28 mm caps. Which change parts do we need?',file('doc','recipe-R-28.csv','CSV · 4 KB'))+
+   ai('Recipe R-28 needs three change parts and one setting change. All three parts are in cabinet C'+cite(1)+'.<div class="p3-h">Change parts</div>'+list([
+    'Capping chuck CH-28, bin C-12 (A)'+cite(1)+'.',
+    'Star wheel SW-28, bin C-04 (A)'+cite(1)+'.',
+    'Guide rail set GR-2, rack C-1 (A)'+cite(1)+'.',
+    'Cap torque from 12 to 8 in-lb, set in the recipe'+cite(3)+'.'])+
+    '<div class="p3-h">Changeover</div>I built a six-step changeover from the manual, in the order it gives'+cite(2)+'. Each step asks the technician for a photo and a sign-off.'+srcs(S)+card('Changeover CO-0412 · 38 to 28 mm','6 steps · Sent to the floor and to Lite','p3-out'),true)}},
+ 'Changeover CO-0412':{pid:'BC-Q-26038',meta:'Changeover',chip:'chuck-CH-28-installed.jpg',
+  S:{'1':{c:'Uploads',t:'Capping station manual',m:'Page 41 · Changeover',q:'Change the chuck, then the star wheel, then the guide rails.'},
+     '2':{c:'Vault',t:'Recipe R-28',m:'28 mm cap · Rev B',q:'Cap torque 8 in-lb (A).'}},
+  html:function(S){return ai('<div class="p3-h">Step 3 of 6</div>Swap the capping chuck to CH-28 from bin C-12'+cite(1)+'. Take a photo of the installed chuck, then mark the step done.',false)+
+   you('Done. Chuck CH-28 is on.',file('img','chuck-CH-28-installed.jpg','JPG · 1.1 MB'))+
+   ai('Receipt saved for step 3: chuck CH-28, 10:42, with your photo.<div class="p3-h">Step 4 of 6</div>Swap the star wheel to SW-28 from bin C-04'+cite(1)+'. Torque stays at 8 in-lb in the recipe'+cite(2)+'.',false)}},
+ 'Power schematic for the washdown VFD':{pid:'BC-Q-26027',meta:'Electrical',chip:'motor-nameplate-M-2210.jpg',
+  S:{'1':{c:'Uploads',t:'VFD sizing calc',m:'Calc · Rev A',q:'5 hp motor, 7.6 A FLA at 480 V. VFD rated 11 A heavy duty (A).'},
+     '2':{c:'Vault',t:'Washdown motor M-2210 data sheet',m:'Page 2 · Ratings',q:'5 hp, 480 V, 7.6 A FLA, IP69K washdown (A).'}},
+  html:function(S){return you('Draw the power schematic for the washdown VFD, from the disconnect to the motor.')+
+   ai('Here is the power circuit. Fuses are sized from the VFD input current'+cite(1)+', and the motor data comes from its data sheet'+cite(2)+'.'+fig(SCH)+'I saved it to the project as sheet E-101, draft.'+srcs(S),true)}},
+ 'Jam stop rung for the case erector':{pid:'BC-Q-26019',meta:'Controls',chip:'io-list-rev-B.xlsx',
+  S:{'1':{c:'Uploads',t:'I/O list',m:'Rev B · Inputs',q:'I:2/4 JAM_PE, case jam photo eye at the glue station.'},
+     '2':{c:'Vault',t:'Sequence of operation',m:'Section 6 · Faults',q:'A jam held for 2 s stops the conveyor and raises a fault at the HMI.'}},
+  html:function(S){return you('Write the jam stop logic for the case erector. A jam held 2 seconds stops the conveyor.')+
+   ai('Three rungs, with tags from the I/O list'+cite(1)+' and the timing from the sequence of operation'+cite(2)+'.'+fig(LAD)+'Reset clears the fault once the photo eye is clear.'+srcs(S),true)}},
+ 'OEE and uptime last week':{pid:'BC-Q-26035',meta:'Manufacturing',chip:'stoppage-log-wk46.csv',
+  S:{'1':{c:'Uploads',t:'Stoppage log',m:'Week 46 · 312 rows',q:'Stops with start, end and cause code for line 2.'},
+     '2':{c:'Uploads',t:'Production counts',m:'Week 46 · By shift',q:'Good count, reject count and planned run time per shift.'}},
+  html:function(S){return you('OEE and uptime for the label line last week, with the top downtime cause.',file('doc','stoppage-log-wk46.csv','CSV · 48 KB'))+
+   ai('OEE was 71 percent for the week (A): availability 86, performance 90, quality 92'+cite(1)+cite(2)+'.'+fig(OEE)+'The top cause was label web breaks, 3.2 hours over 14 stops (A)'+cite(1)+'. Tuesday lost the most time.'+srcs(S),true)}} };
  var X=C[c];if(!X)return;
  var m=document.querySelector('.p3-msgs');if(m)m.innerHTML=X.html(X.S);
  var n=Object.keys(X.S).length;

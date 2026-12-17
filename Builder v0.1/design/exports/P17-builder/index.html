@@ -414,7 +414,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
  var ORGS=[
   {id:'bc',n:'Block Concepts',s:'Your organization. 4 projects.',p:[
    {id:'BC-Q-26041',n:'Palletizer retrofit',v:[['Process document, rev 3','Document',1.2],['Palletizer retrofit cell, 3D render','Model',46],['GB-220 data sheet','Document',2.4],['Pneumatic cylinder sizing','Note',0.02]]},
-   {id:'BC-Q-26038',n:'Capping station',v:[['Capping station process document','Document',1.0],['Capping station cell, 3D render','Model',38],['Servo axis fault chat','Note',0.01]]},
+   {id:'BC-Q-26038',n:'Capping station',v:[['Capping station process document','Document',1.0],['Capping station cell, 3D render','Model',38],['Servo axis fault chat','Note',0.01],['Changeover CO-0412, 38 to 28 mm caps','Note',0.03],['Change parts list, rev D','Document',0.9]]},
    {id:'BC-Q-26031',n:'Conveyor transfer bracket',v:[['Conveyor transfer bracket cell, 3D render','Model',3.1]]},
    {id:'ENG-RES',n:'Engineering resources (shared)',v:[['Lockout procedure LOTO-004','Document',0.6],['Standard guard layout','Model',8.2],['Handoff log template','Note',0.02]]}]},
   {id:'ca',n:'[Client A]',s:'Client organization. 2 projects.',p:[
@@ -482,7 +482,11 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
   if(b.id==='again'){st.built=null;st.online=false;st.org=null;st.projs={};st.items={};st.title='';st.max=0;reset(0);go(0)}});
  function run(){st.prep='run';st.status=st.status||{};st.pct=st.pct||{};var q=chosen().filter(function(i){return i.s!=='ready'}),n=0;
   (function nxt(){if(n>=q.length){st.prep='done';draw();return}var i=q[n];st.status[i.k]='work';st.pct[i.k]=10;draw();var t=setInterval(function(){st.pct[i.k]=Math.min(100,(st.pct[i.k]||10)+20+Math.random()*20);if(st.pct[i.k]>=100){clearInterval(t);st.status[i.k]='ready';n++;draw();setTimeout(nxt,150)}else draw()},180)})()}
- reset(0);draw();
+ reset(0);
+ /* ?project=BC-Q-26038: the capping station changeover package, items prepared (promo story 2026-12-17) */
+ if(new URLSearchParams(location.search).get('project')==='BC-Q-26038'){st.org='bc';st.projs={'BC-Q-26038':true};st.items={'BC-Q-26038|2':false};st.title='Capping station changeover package';st.client='[Client or site]';
+  chosen().forEach(function(i){st.status[i.k]='ready';st.pct[i.k]=100});st.prep='done';st.step=4;st.max=4}
+ draw();
 })();
 </script>
 <script>

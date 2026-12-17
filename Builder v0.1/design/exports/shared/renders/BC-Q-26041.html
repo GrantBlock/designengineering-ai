@@ -41,7 +41,7 @@ box('robot_pedestal', 0.8, 0.7, 0.8, M.gray, 0, 0.41, -0.3);
 box('pedestal_plate', 0.9, 0.03, 0.9, M.alu, 0, 0.775, -0.3);
 robot('robot', 0, 0.79, -0.3, { rot: 0.35, scale: 1.35, a2: -0.3, a3: -2.0, a5: -0.85 });
 const pallet = (nm, x, z, layers, partial) => {
-  const g = group(nm, x, 0.06, z);
+  const g = group(nm, x, (new URLSearchParams(location.search).get('layout') || 'a').toLowerCase() === 'a' ? 0.06 : 0.09, z);
   [-0.45, 0, 0.45].forEach((zz, i) => box(nm + '_stringer_' + i, 1.2, 0.1, 0.1, M.gray, 0, 0.05, zz, g));
   for (let i = 0; i < 7; i++) box(nm + '_deck_' + i, 0.12, 0.02, 1.0, M.gray, -0.54 + i * 0.18, 0.11, 0, g);
   let k = 0;
@@ -52,19 +52,37 @@ const pallet = (nm, x, z, layers, partial) => {
 };
 pallet('pallet_a', -1.5, 0.5, 4, 0);
 pallet('pallet_b', 1.5, 0.5, 2, 5);
-conveyor('infeed', { len: 3.8, width: 0.45, top: 0.8, x: -1.3, z: -1.35, rollers: true });
-[-2.7, -2.0, -1.3, -0.55].forEach((x, i) => box('infeed_case_' + i, 0.37, 0.27, 0.31, M.robot, x, 0.935, -1.35));
-fence('fence', [[-2.4, 1.25], [-2.4, -1.95], [2.4, -1.95], [2.4, 1.25]]);
+// Layout options (promo story 2026-12-16): ?layout=a infeed from the left along the back, pallets out the front by forklift (as built);
+// b infeed from the right, full pallets out the left side on a pallet conveyor; c infeed through the rear wall, full pallets out the front on two pallet conveyors.
+const LAY = (new URLSearchParams(location.search).get('layout') || 'a').toLowerCase();
+const palletOut = (nm, x, z, rotY, len) => conveyor(nm, { len, width: 1.15, top: 0.08, x, z, rotY, rollers: true, legEvery: 0.6 });
+if (LAY === 'b') {
+  conveyor('infeed', { len: 3.8, width: 0.45, top: 0.8, x: 1.3, z: -1.35, rollers: true });
+  [2.7, 2.0, 1.3, 0.55].forEach((x, i) => box('infeed_case_' + i, 0.37, 0.27, 0.31, M.robot, x, 0.935, -1.35));
+  palletOut('outfeed', -2.55, 0.5, 0, 3.0);
+  fence('fence', [[-2.4, -0.2], [-2.4, -1.95], [2.4, -1.95], [2.4, 1.25]]);
+} else if (LAY === 'c') {
+  conveyor('infeed', { len: 3.0, width: 0.45, top: 0.8, x: -0.95, z: -2.2, rotY: Math.PI / 2, rollers: true });
+  [-3.3, -2.6, -1.9, -1.2].forEach((z, i) => box('infeed_case_' + i, 0.31, 0.27, 0.37, M.robot, -0.95, 0.935, z));
+  palletOut('outfeed_a', -1.5, 1.45, Math.PI / 2, 1.9);
+  palletOut('outfeed_b', 1.5, 1.45, Math.PI / 2, 1.9);
+  fence('fence', [[-2.4, 1.25], [-2.4, -1.95], [2.4, -1.95], [2.4, 1.25]]);
+} else {
+  conveyor('infeed', { len: 3.8, width: 0.45, top: 0.8, x: -1.3, z: -1.35, rollers: true });
+  [-2.7, -2.0, -1.3, -0.55].forEach((x, i) => box('infeed_case_' + i, 0.37, 0.27, 0.31, M.robot, x, 0.935, -1.35));
+  fence('fence', [[-2.4, 1.25], [-2.4, -1.95], [2.4, -1.95], [2.4, 1.25]]);
+}
 fence('fence_front', [[-0.7, 1.25], [0.7, 1.25]]);
 [[-2.32, 1.25], [-0.78, 1.25], [0.78, 1.25], [2.32, 1.25]].forEach(([x, z], i) => {
   box('light_curtain_' + i, 0.05, 1.5, 0.06, M.alu, x, 0.85, z);
   box('light_curtain_' + i + '_cap', 0.06, 0.04, 0.07, M.dark, x, 1.62, z);
 });
-box('cabinet_plinth', 0.82, 0.1, 0.47, M.dark, -1.5, 0.05, -2.4);
-box('control_cabinet', 0.8, 1.7, 0.45, M.gray, -1.5, 0.95, -2.4);
-box('cabinet_door_seam', 0.004, 1.6, 0.004, M.dark, -1.5, 0.95, -2.174);
-box('cabinet_handle_l', 0.02, 0.16, 0.03, M.alu, -1.56, 1.0, -2.16);
-box('cabinet_handle_r', 0.02, 0.16, 0.03, M.alu, -1.44, 1.0, -2.16);
+const CX = LAY === 'c' ? 1.5 : -1.5;
+box('cabinet_plinth', 0.82, 0.1, 0.47, M.dark, CX, 0.05, -2.4);
+box('control_cabinet', 0.8, 1.7, 0.45, M.gray, CX, 0.95, -2.4);
+box('cabinet_door_seam', 0.004, 1.6, 0.004, M.dark, CX, 0.95, -2.174);
+box('cabinet_handle_l', 0.02, 0.16, 0.03, M.alu, CX - 0.06, 1.0, -2.16);
+box('cabinet_handle_r', 0.02, 0.16, 0.03, M.alu, CX + 0.06, 1.0, -2.16);
 finish({
   dims: [[[-2.4, 0.002, 1.3], [2.4, 0.002, 1.3], [0, 0, 0.5]], [[2.45, 0.002, -1.95], [2.45, 0.002, 1.25], [0.5, 0, 0]], [[-2.1, 0.06, 1.0], [-2.1, 1.3, 1.0], [0, 0, 0.55]]],
   secondary: { y: 1.35, w: 2.4, d: 3.2 },

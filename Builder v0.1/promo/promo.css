@@ -1,7 +1,7 @@
 /* Promo site styles.
    Dark values: design/system-kit/tokens.json (Graphite). Light values: Draft (not yet approved by Grant),
    chosen to keep the same roles and Steel Blue as the only accent.
-   The page follows html[data-theme]; a section with .alt takes the other theme, for rhythm. */
+   The whole page follows html[data-theme] (one theme throughout, Grant 2026-12-17); .soft sections sit on the backdrop tone for rhythm. */
 @font-face{font-family:"Overpass";src:url(assets/Overpass.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Overpass Mono";src:url(assets/OverpassMono.woff2) format("woff2");font-weight:400 500;font-display:swap}
 
@@ -11,7 +11,7 @@
   --bc-steel-blue:#4682b4;--bc-steel-blue-hover:#3a6f9c;
 }
 /* Dark (Graphite) */
-html,html[data-theme=light] .alt{
+html{
   --bc-backdrop:#141416;--bc-canvas:#1e1e20;--bc-surface:#29292c;--bc-surface-raised:#353538;
   --bc-hairline:rgba(255,255,255,.07);--bc-edge:rgba(255,255,255,.08);--bc-edge-strong:rgba(255,255,255,.18);
   --bc-ink:#ececed;--bc-muted:#9d9da3;--bc-steel-blue-text:#7faad0;
@@ -21,7 +21,7 @@ html,html[data-theme=light] .alt{
   color-scheme:dark;
 }
 /* Light (Draft) */
-html[data-theme=light],html:not([data-theme=light]) .alt{
+html[data-theme=light]{
   --bc-backdrop:#e8e8e5;--bc-canvas:#f6f6f4;--bc-surface:#ffffff;--bc-surface-raised:#eeeeeb;
   --bc-hairline:rgba(0,0,0,.08);--bc-edge:rgba(0,0,0,.1);--bc-edge-strong:rgba(0,0,0,.22);
   --bc-ink:#1e1e20;--bc-muted:#5c5c63;--bc-steel-blue-text:#2f6a9c;
@@ -51,6 +51,7 @@ h2{font-size:clamp(44px,6.6vw,96px)}
 h3{font-size:20px;line-height:1.25;font-weight:700;margin:0}
 p{margin:0}
 section{padding:clamp(72px,10vw,128px) 0;background:var(--bc-canvas);color:var(--bc-ink)}
+section.soft{background:var(--bc-backdrop)}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--bc-muted);margin-top:18px;max-width:36ch;line-height:1.5}
 /* Section head: headline left, one sentence right, as on Kivo */
 .shead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
@@ -225,6 +226,10 @@ footer{background:var(--bc-backdrop);color:var(--bc-ink);border-top:1px solid va
 .foot ul{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:0;padding:0}
 .foot ul a{color:var(--bc-muted);font-size:14px}
 .foot small{display:block;width:100%;color:var(--bc-muted);font-size:13px}
+.ai-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;padding-bottom:24px;border-bottom:1px solid var(--bc-hairline)}
+.ai-sum span{font-size:15px;margin-right:8px}
+.ai-sum a{display:inline-flex;align-items:center;height:34px;padding:2px 14px 0;border:1px solid var(--bc-hairline);border-radius:999px;color:var(--bc-muted);font-size:14px;text-decoration:none}
+.ai-sum a:hover{color:var(--bc-ink);border-color:var(--bc-steel-blue)}
 
 /* Contact page */
 .contact{padding-top:140px}
@@ -256,3 +261,21 @@ footer{background:var(--bc-backdrop);color:var(--bc-ink);border-top:1px solid va
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Design in progress: project tools and two windows */
+.tools{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--bc-hairline)}
+.tools li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--bc-hairline);font-size:15px}
+.tools b{font-weight:600}.tools span{color:var(--bc-muted)}
+.duo{position:relative;padding:0 0 18% 0}
+.duo .back{width:88%}
+.duo .front{position:absolute;right:0;bottom:0;width:66%;box-shadow:var(--bc-shadow)}
+/* Built at Block Concepts: concept to maintenance */
+.life{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:l}
+.life a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px 16px 16px;border:1px solid var(--bc-hairline);border-top:3px solid var(--bc-steel-blue);border-radius:12px;background:var(--bc-surface);color:var(--bc-ink);text-decoration:none}
+.life a:hover{border-color:var(--bc-steel-blue-edge);text-decoration:none}
+.life .st{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-steel-blue-text)}
+.life b{font-size:17px;font-weight:600;margin-top:6px}.life a>span:last-child{color:var(--bc-muted);font-size:14px}
+.bc-foot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.bc-foot>div>p:first-child{font-size:19px;margin:0 0 18px}
+.close-win{max-width:880px;margin:40px auto 0}
+@media (max-width:860px){.life{grid-template-columns:1fr 1fr}.bc-foot{grid-template-columns:1fr}.duo{padding:0}.duo .back{width:100%}.duo .front{position:relative;width:80%;margin:-12% 0 0 auto}}

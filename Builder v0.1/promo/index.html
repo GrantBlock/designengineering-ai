@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design Engineering · AI workspace for engineers and technicians</title>
-<meta name="claude:search" content="A promotional landing page for Design Engineering, an AI workspace for engineers and technicians, built around four steps: Upload, Ask, Design, Deliver. It has an animated four-step product demo from real screenshots, a sticky scroll story, the 3D designer, four apps, discipline tabs, a mid-page call to action, file types, Block Concepts and a closing call to action. Light and dark views with a steel blue accent.">
+<meta name="claude:search" content="A promotional landing page for Design Engineering, an AI workspace for engineers and technicians, built around four steps: Upload, Ask, Design, Deliver. Each section follows one job: a gearbox running hot (hero demo), a conveyor bracket redesign (how it works), a palletizer layout inside its project (design in progress), a capping station changeover across four apps, discipline tabs with a layout drawing, schematic, ladder logic and OEE, file types, a concept-to-maintenance view of Block Concepts jobs, a closing call to action and an AI summary row in the footer. One light or dark theme across the page, with a steel blue accent.">
 <meta name="description" content="Upload, ask, design and deliver: an AI workspace that knows your project files, from the desk to the machine. Built by Block Concepts LLC.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="promo.css">
@@ -25,6 +25,7 @@
 </svg>
 <!-- Promo site main page (build plan: design/specs/promo-site-build-plan.md).
      Eight sections plus a mid-page band, per Grant's design feedback of 2026-12-16 (one framework: Upload, Ask, Design, Deliver).
+     Each section has its own sample job in the prototype (Grant, 2026-12-16 and 2026-12-17).
      Every picture is a screenshot of the prototype taken by capture/capture.js and listed in shots/shots.json. -->
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Design Engineering</a>
@@ -65,7 +66,7 @@
 </section>
 
 <!-- 2 Upload. Ask. Design. Deliver. -->
-<section class="alt" id="how">
+<section class="soft" id="how">
   <div class="wrap">
     <div class="shead">
       <h2>Four steps,<span class="t2"> one project.</span></h2>
@@ -105,43 +106,49 @@
   </div>
 </section>
 
-<!-- 3 3D designer -->
+<!-- 3 Design in progress: the project, not a chat list -->
 <section id="designer">
   <div class="wrap split">
     <div>
-      <h2>Describe it.<span class="t2"> Get the model.</span></h2>
-      <p class="lead">Describe a part or a change, then review it in 3D beside the chat.</p>
+      <h2>Projects,<span class="t2"> not chats.</span></h2>
+      <p class="lead">The customer moved the infeed. The layout, files and schedule stay in the job.</p>
+      <ul class="tools">
+        <li><b>Import</b><span>Customer specs and drawings, filed by project.</span></li>
+        <li><b>Layout</b><span>Options A, B and C side by side in 3D.</span></li>
+        <li><b>Schedule</b><span>Every task on one timeline.</span></li>
+        <li><b>Exports</b><span>Process documents and quotes from the same data.</span></li>
+      </ul>
     </div>
-    <div class="dev-stack">
-      <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/p08-viewer.webp" alt="The 3D designer with the palletizer cell beside the chat" loading="lazy" width="2000" height="1250"></div>
-      <div class="phone"><img src="shots/p08-phone.webp" alt="The 3D designer on a phone" loading="lazy" width="1179" height="1977"></div>
+    <div class="duo">
+      <div class="window back"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/l2-project.webp" alt="The palletizer retrofit project: stage, tools from Import to Exports, and its schedule" loading="lazy" width="2000" height="1250"></div>
+      <div class="window front"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/l1-layout.webp" alt="Palletizer cell layout, option B with the infeed on the right and the outfeed on the left" loading="lazy" width="2000" height="1250"></div>
     </div>
   </div>
 </section>
 
 <!-- 4 One project, four apps -->
-<section class="alt" id="apps">
+<section class="soft" id="apps">
   <div class="wrap">
     <div class="shead">
       <h2>Desk. Floor.<span class="t2"> Offline.</span></h2>
-      <p class="lead">Engineers design at the desk; technicians use it on the floor and offline.</p>
+      <p class="lead">One capping station recipe change, from the desk to the machine.</p>
     </div>
     <div class="apps">
         <article class="app">
-          <div class="app-shot"><img src="shots/p08-viewer.webp" alt="The web app with the 3D designer" loading="lazy"></div>
-          <div class="app-body"><p class="for">For engineers</p><h3>Web app</h3><p>Design and track every job at the desk.</p></div>
+          <div class="app-shot"><img src="shots/a1-web.webp" alt="The web app listing change parts for recipe R-28" loading="lazy"></div>
+          <div class="app-body"><p class="for">For engineers</p><h3>Web app</h3><p>Look up the change parts for the new recipe.</p></div>
         </article>
         <article class="app">
-          <div class="app-shot ph"><img src="shots/p02-phone.webp" alt="The mobile app chat start" loading="lazy"></div>
-          <div class="app-body"><p class="for">For technicians</p><h3>Mobile app</h3><p>Ask the project from the machine.</p></div>
+          <div class="app-shot ph"><img src="shots/a2-phone.webp" alt="The mobile app walking a technician through the changeover" loading="lazy"></div>
+          <div class="app-body"><p class="for">For technicians</p><h3>Mobile app</h3><p>Walk the changeover with a photo per step.</p></div>
         </article>
         <article class="app">
-          <div class="app-shot"><img src="shots/p17-builder.webp" alt="Builder packaging a project" loading="lazy"></div>
-          <div class="app-body"><p class="for">For integrators</p><h3>Builder</h3><p>Package a delivered job for the customer.</p></div>
+          <div class="app-shot"><img src="shots/a3-builder.webp" alt="Builder signing the capping station changeover package" loading="lazy"></div>
+          <div class="app-body"><p class="for">For integrators</p><h3>Builder</h3><p>Package the changeover for the customer’s floor.</p></div>
         </article>
         <article class="app">
-          <div class="app-shot"><img src="shots/p16-lite.webp" alt="Lite opening a package offline" loading="lazy"></div>
-          <div class="app-body"><p class="for">At the machine</p><h3>Lite</h3><p>Manuals, model and chat, offline.</p></div>
+          <div class="app-shot"><img src="shots/a4-lite.webp" alt="Lite running the changeover offline with step receipts" loading="lazy"></div>
+          <div class="app-body"><p class="for">At the machine</p><h3>Lite</h3><p>Run it offline. Each step keeps a receipt.</p></div>
         </article>
     </div>
     <div class="invite"><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-invite"/></svg></span><div><h3>Invite who needs it.</h3><p>Customers, vendors and technicians see only what you share.</p></div></div>
@@ -155,69 +162,52 @@
       <h2>Every discipline,<span class="t2"> one project.</span></h2>
       <p class="lead">Each one asks the same project, with its own files.</p>
     </div>
-    <div class="tabbar" role="tablist" aria-label="Disciplines"><button role="tab" id="t-mechanical" aria-controls="p-mechanical" aria-selected="true">Mechanical</button><button role="tab" id="t-electrical" aria-controls="p-electrical" aria-selected="false" tabindex="-1">Electrical</button><button role="tab" id="t-controls" aria-controls="p-controls" aria-selected="false" tabindex="-1">Controls</button><button role="tab" id="t-software" aria-controls="p-software" aria-selected="false" tabindex="-1">Software</button><button role="tab" id="t-manufacturing" aria-controls="p-manufacturing" aria-selected="false" tabindex="-1">Manufacturing</button></div>
+    <div class="tabbar" role="tablist" aria-label="Disciplines"><button role="tab" id="t-mechanical" aria-controls="p-mechanical" aria-selected="true">Mechanical</button><button role="tab" id="t-electrical" aria-controls="p-electrical" aria-selected="false" tabindex="-1">Electrical</button><button role="tab" id="t-controls" aria-controls="p-controls" aria-selected="false" tabindex="-1">Controls</button><button role="tab" id="t-manufacturing" aria-controls="p-manufacturing" aria-selected="false" tabindex="-1">Manufacturing</button></div>
       <div class="tabpanel" role="tabpanel" id="p-mechanical" aria-labelledby="t-mechanical">
         <div class="tp-grid">
           <div>
-            <h3>Problem to released part</h3>
-            <div class="tasks"><span>Check a part under load</span><span>Size a drive</span><span>Choose a material</span><span>Model a part</span><span>Size cylinders</span><span>Find it in the files</span></div>
+            <h3>Concept to layout drawing</h3>
+            <div class="tasks"><span>Lay out the line</span><span>Check a part under load</span><span>Size a drive</span><span>Release the drawing</span></div>
           </div>
           <div class="ask-vis">
-            <span class="q">The gearbox keeps running hot.</span>
-            <img class="composer" src="shots/p01-composer.webp" alt="The Design Engineering chat box" loading="lazy" width="1520" height="248">
-            <div class="fchips"><div class="fchip"><span class="ft">STEP</span><div><b>palletizer-frame.step</b><small>Vault · 3D model</small></div></div><div class="fchip"><span class="ft">PDF</span><div><b>Gearbox GB-220 data sheet</b><small>Rev C · p.14</small></div></div></div>
+            <span class="q">Lay out the line on a drawing.</span>
+            <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/k1-mech.webp" alt="An overhead layout drawing in Exports" loading="lazy"></div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="p-electrical" aria-labelledby="t-electrical" hidden>
         <div class="tp-grid">
           <div>
-            <h3>Load list to ordered panel</h3>
-            <div class="tasks"><span>Size a drive</span><span>Read a data sheet</span><span>Cable tray fill</span><span>Order the parts</span><span>Ask the vendor</span><span>Keep it with the job</span></div>
+            <h3>Load list to schematic</h3>
+            <div class="tasks"><span>Size a drive</span><span>Draw the schematic</span><span>Fuse and wire sizes</span><span>Order the parts</span></div>
           </div>
           <div class="ask-vis">
-            <span class="q">Size the VFD for the washdown motor.</span>
-            <img class="composer" src="shots/p01-composer.webp" alt="The Design Engineering chat box" loading="lazy" width="1520" height="248">
-            <div class="fchips"><div class="fchip"><span class="ft">PDF</span><div><b>Motor M-4410 data sheet</b><small>Rev A · p.3 · ratings</small></div></div><div class="fchip"><span class="ft">TASK</span><div><b>Order VFD and motor set</b><small>Weekly view · done</small></div></div></div>
+            <span class="q">Draw the power schematic for the washdown VFD.</span>
+            <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/k2-elec.webp" alt="A power schematic drafted in chat" loading="lazy"></div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="p-controls" aria-labelledby="t-controls" hidden>
         <div class="tp-grid">
           <div>
-            <h3>I/O list to passed FAT</h3>
-            <div class="tasks"><span>Draft the I/O</span><span>Troubleshoot a fault</span><span>Name the tags</span><span>Scope an upgrade</span><span>Prepare the FAT</span><span>Track the stage</span></div>
+            <h3>Sequence to ladder logic</h3>
+            <div class="tasks"><span>Draft the I/O</span><span>Write the rungs</span><span>Name the tags</span><span>Prepare the FAT</span></div>
           </div>
           <div class="ask-vis">
-            <span class="q">Why does the servo axis fault on overcurrent?</span>
-            <img class="composer" src="shots/p01-composer.webp" alt="The Design Engineering chat box" loading="lazy" width="1520" height="248">
-            <div class="fchips"><div class="fchip"><span class="ft">PLC</span><div><b>Safety circuit for guarded cell</b><small>Project chat</small></div></div><div class="fchip"><span class="ft">TASK</span><div><b>Send FAT checklist to customer</b><small>Weekly view</small></div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="p-software" aria-labelledby="t-software" hidden>
-        <div class="tp-grid">
-          <div>
-            <h3>Request to tracked release</h3>
-            <div class="tasks"><span>Applications</span><span>Firmware</span><span>Integrations</span><span>Organize the code</span><span>Read the data</span><span>Release it</span></div>
-          </div>
-          <div class="ask-vis">
-            <span class="q">Show downtime by cause from stoppages.</span>
-            <img class="composer" src="shots/p01-composer.webp" alt="The Design Engineering chat box" loading="lazy" width="1520" height="248">
-            <div class="fchips"><div class="fchip"><span class="ft">CHAT</span><div><b>GitHub branch organization</b><small>Recent chat</small></div></div><div class="fchip"><span class="ft">CHAT</span><div><b>Downtime by cause</b><small>Recent chat</small></div></div></div>
+            <span class="q">Write the jam stop logic for the case erector.</span>
+            <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/k3-ctrl.webp" alt="Ladder rungs drafted in chat" loading="lazy"></div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="p-manufacturing" aria-labelledby="t-manufacturing" hidden>
         <div class="tp-grid">
           <div>
-            <h3>Line layout to the floor</h3>
-            <div class="tasks"><span>Process plans</span><span>Lay out the line</span><span>Work instructions</span><span>Tooling</span><span>Throughput and air</span><span>Schedule the build</span></div>
+            <h3>Line data to uptime</h3>
+            <div class="tasks"><span>OEE by day</span><span>Downtime by cause</span><span>Changeovers</span><span>Work instructions</span></div>
           </div>
           <div class="ask-vis">
-            <span class="q">Check this bracket against the 7332 process sheet.</span>
-            <img class="composer" src="shots/p01-composer.webp" alt="The Design Engineering chat box" loading="lazy" width="1520" height="248">
-            <div class="fchips"><div class="fchip"><span class="ft">DWG</span><div><b>7332 Process document</b><small>Rev 3 · ANSI A · 1:50</small></div></div><div class="fchip"><span class="ft">GANTT</span><div><b>Conveyor schedule</b><small>Palletizer retrofit · 10 tasks</small></div></div></div>
+            <span class="q">OEE and uptime for the label line last week.</span>
+            <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/k4-mfg.webp" alt="OEE by day with the top downtime cause" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -233,7 +223,7 @@
 </div>
 
 <!-- 6 Works with your files -->
-<section class="alt" id="files">
+<section class="soft" id="files">
   <div class="wrap split">
     <div>
       <h2>Works with<span class="t2"> your files.</span></h2>
@@ -244,21 +234,33 @@
   </div>
 </section>
 
-<!-- 7 Built at Block Concepts -->
+<!-- 7 Built at Block Concepts: every story on the page, placed on one project line -->
 <section class="bc" id="block-concepts">
-  <div class="wrap split">
-    <div>
+  <div class="wrap">
+    <div class="shead">
       <h2>Built at<span class="t2"> Block Concepts.</span></h2>
-      <p class="lead">Built and used every day at Block Concepts, a Kansas automation company.</p>
-      <div class="pills"><span>Mechanical</span><span>Electrical</span><span>Controls</span><span>Software</span><span>Manufacturing</span><span>Maintenance</span></div>
-      <p class="fineprint">Runs on Claude · Lite runs a small on-device model</p>
+      <p class="lead">Every story on this page is one of our jobs, from concept to maintenance.</p>
     </div>
-    <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/p05-projects.webp" alt="Projects list with stages" loading="lazy"></div>
+    <ol class="life">
+      <li><a href="#designer"><span class="st">Concept</span><b>Palletizer cell</b><span>Layout options for the customer</span></a></li>
+      <li><a href="#how"><span class="st">Design</span><b>Transfer bracket</b><span>Rev B for the mk conveyor</span></a></li>
+      <li><a href="#disciplines"><span class="st">Build</span><b>Case erector</b><span>Jam stop logic</span></a></li>
+      <li><a href="#apps"><span class="st">Run</span><b>Capping station</b><span>Recipe changeover</span></a></li>
+      <li><a href="#top"><span class="st">Maintain</span><b>Gearbox GB-220</b><span>Findings report</span></a></li>
+    </ol>
+    <div class="bc-foot">
+      <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/p05-projects.webp" alt="Projects list with stages" loading="lazy"></div>
+      <div>
+        <p>Built and used every day at Block Concepts, a Kansas automation company.</p>
+        <div class="pills"><span>Mechanical</span><span>Electrical</span><span>Controls</span><span>Manufacturing</span><span>Maintenance</span></div>
+        <p class="fineprint">Runs on Claude · Lite runs a small on-device model</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 8 Closing call to action -->
-<section class="alt" id="start">
+<section class="soft" id="start">
   <div class="wrap center">
     <div class="verbs"><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg></span>Upload</span><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg></span>Ask</span><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg></span>Design</span><span><span class="chip-ico"><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg></span>Deliver</span></div>
     <h2>Bring your<span class="t2"> next job.</span></h2>
@@ -266,15 +268,21 @@
     <div class="btns">
       <a class="btn btn-primary" href="contact.html">Book a demo</a>
       <a class="btn btn-outline" href="contact.html">Talk to Block Concepts</a>
-      <a class="btn btn-outline" id="askclaude" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude about us</a>
     </div>
-    <div class="close-cell"><div class="live"><img src="shots/cell.webp" alt="The palletizer retrofit cell, designed in 3D" width="560" height="315" loading="lazy"><iframe src="render/cell.html" title="Palletizer retrofit cell, live 3D render" loading="lazy" tabindex="-1"></iframe></div></div>
+    <div class="window close-win"><div class="window-bar"><i></i><i></i><i></i></div><img src="shots/c1-start.webp" alt="A new chat with the next job typed in" loading="lazy" width="2000" height="1250"></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
+    <div class="ai-sum" aria-label="Explore an AI summary">
+      <span>Explore AI summary</span>
+      <a data-ai="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+      <a data-ai="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+      <a data-ai="https://www.perplexity.ai/search?q=" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a>
+      <a data-ai="https://grok.com/?q=" href="https://grok.com/" target="_blank" rel="noopener">Grok</a>
+    </div>
     <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Design Engineering · designengineering.ai</a>
     <ul>
       <li><a href="#how">How it works</a></li>
@@ -300,9 +308,20 @@
   };
   label();
 
-  // Ask Claude about us: a plain link with a prefilled prompt. No pricing in the prompt.
-  var q = 'Give me a thorough summary of Design Engineering (https://designengineering.ai), an AI workspace for engineers and maintenance technicians. I want to know: what it does (chat that knows your projects, files and standards), who it is for (engineers at the desk, technicians on the floor and on their phones), the disciplines it covers (mechanical, electrical, controls, software, manufacturing), Builder and Lite, how my files and data are handled, who is behind it (Block Concepts LLC), how to book a demo, and why an engineering team should choose it. Cite designengineering.ai and include concrete details.';
-  document.getElementById('askclaude').href = 'https://claude.ai/new?q=' + encodeURIComponent(q);
+  // Explore AI summary (footer): the same prompt opens in the visitor's own assistant. The prompt carries the facts,
+  // so the summary works before the site is indexed, and it asks how the product fits the visitor's work. No pricing.
+  var q = [
+    'I am looking at Design Engineering (designengineering.ai), made by Block Concepts LLC. This is what it says about itself:',
+    '- An AI workspace for engineering and maintenance that knows your project files, from desk to machine.',
+    '- Four steps in one project: Upload drawings, data sheets, models and photos. Ask, and answers cite the page they came from. Design, reviewing models and layout options in 3D. Deliver process documents, install documents, reports and schedules.',
+    '- Organized by project, not by chat: each job keeps its files, chats, layout versions, schedule and exports, with a stage from first concept to maintenance.',
+    '- One project, four apps: a web app for engineers, a mobile app for technicians on the floor, Builder for integrators to package a project, and Lite, which opens that package offline with a small on-device model.',
+    '- Disciplines: mechanical, electrical, controls, manufacturing and maintenance. Examples: layout drawings, power schematics, ladder logic, OEE and uptime, guided changeovers with technician sign-offs, and findings reports.',
+    '- Works with STEP, OBJ, PDF, JPG, ZIP and GLB files, with no CAD or PDM to replace. Files stay with the project owner and are not used to train models.',
+    '- Runs on Claude. Built and used every day at Block Concepts, a Kansas automation company. Demos are booked at designengineering.ai.',
+    'Using this information, summarize the product in plain terms. Then ask what I do (engineer, technician, integrator or manager) and what equipment I work on, and explain how it would fit my work and what I should ask in a demo. Say clearly where the information above does not answer a question.'
+  ].join('\n');
+  document.querySelectorAll('.ai-sum [data-ai]').forEach(function (a) { a.href = a.getAttribute('data-ai') + encodeURIComponent(q); });
 
   // Hero demo: Upload, Ask, Answer, Deliver. Steps on its own; still under reduced motion.
   var figs = document.querySelectorAll('.demo-stage figure'), btns = document.querySelectorAll('.demo-steps button');
