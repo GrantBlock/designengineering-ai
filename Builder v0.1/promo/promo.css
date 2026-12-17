@@ -226,10 +226,12 @@ footer{background:var(--bc-backdrop);color:var(--bc-ink);border-top:1px solid va
 .foot ul{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:0;padding:0}
 .foot ul a{color:var(--bc-muted);font-size:14px}
 .foot small{display:block;width:100%;color:var(--bc-muted);font-size:13px}
-.ai-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;padding-bottom:24px;border-bottom:1px solid var(--bc-hairline)}
-.ai-sum span{font-size:15px;margin-right:8px}
-.ai-sum a{display:inline-flex;align-items:center;height:34px;padding:2px 14px 0;border:1px solid var(--bc-hairline);border-radius:999px;color:var(--bc-muted);font-size:14px;text-decoration:none}
-.ai-sum a:hover{color:var(--bc-ink);border-color:var(--bc-steel-blue)}
+.ask-ai{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;width:100%;padding-bottom:24px;border-bottom:1px solid var(--bc-hairline)}
+.ask-ai span{font-size:15px}
+.ask-icons{display:flex;flex-wrap:wrap;gap:10px}
+.ask-icons a{width:44px;height:44px;border:1px solid var(--bc-hairline);border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--bc-muted);transition:color .15s,border-color .15s}
+.ask-icons a:hover,.ask-icons a:focus-visible{color:var(--bc-ink);border-color:var(--bc-steel-blue)}
+.ask-icons svg{width:20px;height:20px;fill:currentColor}
 
 /* Contact page */
 .contact{padding-top:140px}

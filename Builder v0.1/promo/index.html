@@ -276,12 +276,15 @@
 
 <footer>
   <div class="wrap foot">
-    <div class="ai-sum" aria-label="Explore an AI summary">
-      <span>Explore AI summary</span>
-      <a data-ai="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
-      <a data-ai="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-      <a data-ai="https://www.perplexity.ai/search?q=" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a>
-      <a data-ai="https://grok.com/?q=" href="https://grok.com/" target="_blank" rel="noopener">Grok</a>
+    <div class="ask-ai">
+      <span>Ask AI about Design Engineering</span>
+      <div class="ask-icons">
+        <a href="https://claude.ai/new?q=I%20am%20looking%20at%20Design%20Engineering%20%28designengineering.ai%29%2C%20an%20AI%20workspace%20for%20engineering%20and%20maintenance%20teams%20made%20by%20Block%20Concepts%20LLC.%20Using%20what%20you%20know%20about%20me%20and%20my%20work%2C%20summarize%20what%20it%20does%20and%20how%20it%20could%20fit%20my%20projects." target="_blank" rel="noopener" aria-label="Ask Claude about Design Engineering" title="Ask Claude"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-icons.svg#claude"/></svg></a>
+        <a href="https://chatgpt.com/?q=I%20am%20looking%20at%20Design%20Engineering%20%28designengineering.ai%29%2C%20an%20AI%20workspace%20for%20engineering%20and%20maintenance%20teams%20made%20by%20Block%20Concepts%20LLC.%20Using%20what%20you%20know%20about%20me%20and%20my%20work%2C%20summarize%20what%20it%20does%20and%20how%20it%20could%20fit%20my%20projects." target="_blank" rel="noopener" aria-label="Ask ChatGPT about Design Engineering" title="Ask ChatGPT"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-icons.svg#openai"/></svg></a>
+        <a href="https://www.google.com/search?udm=50&amp;q=I%20am%20looking%20at%20Design%20Engineering%20%28designengineering.ai%29%2C%20an%20AI%20workspace%20for%20engineering%20and%20maintenance%20teams%20made%20by%20Block%20Concepts%20LLC.%20Using%20what%20you%20know%20about%20me%20and%20my%20work%2C%20summarize%20what%20it%20does%20and%20how%20it%20could%20fit%20my%20projects." target="_blank" rel="noopener" aria-label="Ask Google AI Mode about Design Engineering" title="Ask Google AI Mode"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-icons.svg#gemini"/></svg></a>
+        <a href="https://www.perplexity.ai/search?q=I%20am%20looking%20at%20Design%20Engineering%20%28designengineering.ai%29%2C%20an%20AI%20workspace%20for%20engineering%20and%20maintenance%20teams%20made%20by%20Block%20Concepts%20LLC.%20Using%20what%20you%20know%20about%20me%20and%20my%20work%2C%20summarize%20what%20it%20does%20and%20how%20it%20could%20fit%20my%20projects." target="_blank" rel="noopener" aria-label="Ask Perplexity about Design Engineering" title="Ask Perplexity"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-icons.svg#perplexity"/></svg></a>
+        <a href="https://grok.com/?q=I%20am%20looking%20at%20Design%20Engineering%20%28designengineering.ai%29%2C%20an%20AI%20workspace%20for%20engineering%20and%20maintenance%20teams%20made%20by%20Block%20Concepts%20LLC.%20Using%20what%20you%20know%20about%20me%20and%20my%20work%2C%20summarize%20what%20it%20does%20and%20how%20it%20could%20fit%20my%20projects." target="_blank" rel="noopener" aria-label="Ask Grok about Design Engineering" title="Ask Grok"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-icons.svg#grok"/></svg></a>
+      </div>
     </div>
     <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Design Engineering · designengineering.ai</a>
     <ul>
@@ -307,21 +310,6 @@
     root.setAttribute('data-theme', t); try { localStorage.setItem('de-theme', t); } catch (e) {} label();
   };
   label();
-
-  // Explore AI summary (footer): the same prompt opens in the visitor's own assistant. The prompt carries the facts,
-  // so the summary works before the site is indexed, and it asks how the product fits the visitor's work. No pricing.
-  var q = [
-    'I am looking at Design Engineering (designengineering.ai), made by Block Concepts LLC. This is what it says about itself:',
-    '- An AI workspace for engineering and maintenance that knows your project files, from desk to machine.',
-    '- Four steps in one project: Upload drawings, data sheets, models and photos. Ask, and answers cite the page they came from. Design, reviewing models and layout options in 3D. Deliver process documents, install documents, reports and schedules.',
-    '- Organized by project, not by chat: each job keeps its files, chats, layout versions, schedule and exports, with a stage from first concept to maintenance.',
-    '- One project, four apps: a web app for engineers, a mobile app for technicians on the floor, Builder for integrators to package a project, and Lite, which opens that package offline with a small on-device model.',
-    '- Disciplines: mechanical, electrical, controls, manufacturing and maintenance. Examples: layout drawings, power schematics, ladder logic, OEE and uptime, guided changeovers with technician sign-offs, and findings reports.',
-    '- Works with STEP, OBJ, PDF, JPG, ZIP and GLB files, with no CAD or PDM to replace. Files stay with the project owner and are not used to train models.',
-    '- Runs on Claude. Built and used every day at Block Concepts, a Kansas automation company. Demos are booked at designengineering.ai.',
-    'Using this information, summarize the product in plain terms. Then ask what I do (engineer, technician, integrator or manager) and what equipment I work on, and explain how it would fit my work and what I should ask in a demo. Say clearly where the information above does not answer a question.'
-  ].join('\n');
-  document.querySelectorAll('.ai-sum [data-ai]').forEach(function (a) { a.href = a.getAttribute('data-ai') + encodeURIComponent(q); });
 
   // Hero demo: Upload, Ask, Answer, Deliver. Steps on its own; still under reduced motion.
   var figs = document.querySelectorAll('.demo-stage figure'), btns = document.querySelectorAll('.demo-steps button');
