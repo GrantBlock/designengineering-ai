@@ -40,26 +40,33 @@
 </nav>
 
 <main>
-<!-- 1 Hero: the four verbs and one animated demo -->
+<!-- 1 Hero: what it is, the four steps, and a recorded demo of the prototype (cursor, typing, the answer being written) -->
 <section class="hero">
   <div class="wrap">
     <div class="hero-top">
-    <h1><span class="hl"><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Upload.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg>Ask.</span></span><span class="hl t2"><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg>Design.</span><span class="verb"><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg>Deliver.</span></span></h1>
-    <div>
-    <p class="lead">An AI workspace that knows your project files, from desk to machine.</p>
-    <div class="btns">
-      <a class="btn btn-primary" href="contact.html">Book a demo</a>
-      <a class="btn btn-outline" href="contact.html">Talk to Block Concepts</a>
-    </div>
-    </div>
+      <div class="hero-head">
+        <ol class="hero-verbs" aria-label="Four steps">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Upload</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg>Ask</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-design"/></svg>Design</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-deliver"/></svg>Deliver</li>
+        </ol>
+        <h1><span class="l1">An AI workspace that knows</span><span class="t2"> your project files.</span></h1>
+      </div>
+      <div class="hero-side">
+        <p class="lead">From desk to machine. Answers cite the page they came from.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="contact.html">Book a demo</a>
+          <a class="btn btn-outline" href="contact.html">Talk to Block Concepts</a>
+        </div>
+      </div>
     </div>
     <div class="window demo" id="demo" aria-roledescription="demo" aria-label="Gearbox running hot, in four steps">
-      <div class="window-bar"><i></i><i></i><i></i><div class="demo-steps" role="group" aria-label="Demo steps"><button type="button" data-i="0" aria-current="true"><b>01</b><span>Upload</span><i></i></button><button type="button" data-i="1"><b>02</b><span>Ask</span><i></i></button><button type="button" data-i="2"><b>03</b><span>Answer</span><i></i></button><button type="button" data-i="3"><b>04</b><span>Deliver</span><i></i></button></div></div>
+      <div class="window-bar"><i></i><i></i><i></i><div class="demo-steps" role="group" aria-label="Demo steps"><button type="button" data-i="0" aria-current="true" data-t="0" data-cap="The GB-220 manufacturer manual lands in the project."><b>01</b><span>Upload</span><i></i></button><button type="button" data-i="1" data-t="5.42" data-cap="“The gearbox keeps running hot.”"><b>02</b><span>Ask</span><i></i></button><button type="button" data-i="2" data-t="11.45" data-cap="Cites the manual, then asks to check the motor."><b>03</b><span>Answer</span><i></i></button><button type="button" data-i="3" data-t="19.04" data-cap="The tech’s findings come back. A findings report is drafted."><b>04</b><span>Deliver</span><i></i></button></div><button type="button" class="demo-play" aria-label="Pause demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="play" d="M5 3l8 5-8 5z"/></svg></button></div>
+      <div class="demo-progress" aria-hidden="true"><i></i></div>
       <div class="demo-stage">
-          <figure class="on" style="--fx:48%;--fy:26%;--z:1.5"><img src="shots/d1-upload.webp" alt="Design Engineering, Upload step" width="2000" height="1250"><figcaption><span><b>01 · Upload</b>The GB-220 manufacturer manual lands in the project.</span></figcaption></figure>
-          <figure style="--fx:57%;--fy:34%;--z:1.6"><img src="shots/d2-ask.webp" alt="Design Engineering, Ask step" width="2000" height="1250" loading="lazy"><figcaption><span><b>02 · Ask</b>“The gearbox keeps running hot.”</span></figcaption></figure>
-          <figure style="--fx:42%;--fy:55%;--z:1.4"><img src="shots/d3-answer.webp" alt="Design Engineering, Answer step" width="2000" height="1250" loading="lazy"><figcaption><span><b>03 · Answer</b>Cites the manual, then asks to check the motor.</span></figcaption></figure>
-          <figure style="--fx:40%;--fy:58%;--z:1.4"><img src="shots/d4-deliver.webp" alt="Design Engineering, Deliver step" width="2000" height="1250" loading="lazy"><figcaption><span><b>04 · Deliver</b>The tech’s findings come back. A findings report is drafted.</span></figcaption></figure>
+        <video src="shots/demo.mp4" poster="shots/demo-poster.webp" muted playsinline loop preload="auto" width="1440" height="900" data-dur="31.95" aria-label="Recording of the prototype: the manual is uploaded, the question is typed, the answer cites the manual, and the findings report is drafted"></video>
+        <div class="demo-cap" aria-live="polite"><span><b>01 · Upload</b><em>The GB-220 manufacturer manual lands in the project.</em></span></div>
       </div>
     </div>
   </div>
@@ -311,27 +318,55 @@
   };
   label();
 
-  // Hero demo: Upload, Ask, Answer, Deliver. Steps on its own; still under reduced motion.
-  var figs = document.querySelectorAll('.demo-stage figure'), btns = document.querySelectorAll('.demo-steps button');
-  var cur = 0, timer = null, STEP = 4500, paused = false;
-  function show(i) {
-    cur = i;
-    figs.forEach(function (f, k) { f.classList.toggle('on', k === i); });
+  // Hero demo: one recording of the prototype (capture/record-demo.js). The steps, their bars and the progress line follow the video.
+  // Under reduced motion it does not play; a step shows that step's last picture.
+  var demo = document.getElementById('demo'), v = demo.querySelector('video'), btns = demo.querySelectorAll('.demo-steps button');
+  var bar = demo.querySelector('.demo-progress i'), cap = demo.querySelector('.demo-cap'), playBtn = demo.querySelector('.demo-play');
+  var starts = [].map.call(btns, function (b) { return +b.dataset.t; }), cur = -1, wantPlay = !still, onScreen = false;
+  function dur() { return v.duration || +v.dataset.dur; }
+  function paint() {
+    var t = v.currentTime, d = dur(), i = 0;
+    while (i + 1 < starts.length && t >= starts[i + 1]) i++;
+    bar.style.width = (100 * t / d) + '%';
     btns.forEach(function (b, k) {
-      b.setAttribute('aria-current', k === i ? 'true' : 'false');
-      var bar = b.querySelector('i'); bar.style.transition = 'none'; bar.style.width = k < i ? '100%' : '0';
-      if (k === i && !still && !paused) { bar.offsetWidth; bar.style.transition = 'width ' + STEP + 'ms linear'; bar.style.width = '100%'; }
+      var end = k + 1 < starts.length ? starts[k + 1] : d;
+      b.querySelector('i').style.width = (k < i ? 100 : k > i ? 0 : 100 * (t - starts[k]) / (end - starts[k])) + '%';
     });
-    clearTimeout(timer);
-    if (!still && !paused) timer = setTimeout(function () { show((cur + 1) % figs.length); }, STEP);
+    if (i !== cur) {
+      cur = i;
+      btns.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      cap.querySelector('b').textContent = btns[i].querySelector('b').textContent + ' · ' + btns[i].querySelector('span').textContent;
+      cap.querySelector('em').textContent = btns[i].dataset.cap;
+    }
+    if (!v.paused) requestAnimationFrame(paint);
   }
-  btns.forEach(function (b, k) { b.onclick = function () { paused = true; show(k); }; });
-  if (still) show(2); else {
-    // Play only while the demo is on screen.
-    new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting && !paused) show(cur); else clearTimeout(timer);
-    }).observe(document.getElementById('demo'));
+  function sync() {
+    if (wantPlay && onScreen) v.play().catch(function () {}); else v.pause();
+    playBtn.setAttribute('aria-label', wantPlay ? 'Pause demo' : 'Play demo'); demo.classList.toggle('paused', !wantPlay);
   }
+  v.addEventListener('play', function () { requestAnimationFrame(paint); });
+  v.addEventListener('seeked', paint); v.addEventListener('loadedmetadata', paint);
+  btns.forEach(function (b, k) {
+    b.onclick = function () {
+      var end = k + 1 < starts.length ? starts[k + 1] : dur();
+      v.currentTime = still ? end - 0.1 : starts[k]; sync();
+    };
+  });
+  playBtn.onclick = function () { wantPlay = !wantPlay; sync(); };
+  new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }).observe(demo);
+  if (still) v.addEventListener('loadedmetadata', function () { v.currentTime = starts[1] - 0.1; }, { once: true });
+  paint();
+
+  // Top bar: the section in view is marked in the pill bar.
+  var navLinks = document.querySelectorAll('.nav ul a');
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(function (a) { a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  navLinks.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting) navLinks.forEach(function (a) { a.removeAttribute('aria-current'); }); }, { rootMargin: '-40% 0px -55% 0px' }).observe(document.querySelector('.hero'));
 
   // How it works: the step in view swaps the pinned picture.
   var steps = document.querySelectorAll('.how-step'), imgs = document.querySelectorAll('.window-stack img');

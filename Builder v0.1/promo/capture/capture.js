@@ -145,7 +145,9 @@ function syncRender() {
   console.log('render copied to promo/render/');
 }
 
-(async () => {
+module.exports = { serve, redact, textOf, BANNED, ORIGIN, DESIGN };
+
+if (require.main === module) (async () => {
   syncRender();
   if (process.argv.includes('--render-only')) return;
   fs.mkdirSync(OUT, { recursive: true });
