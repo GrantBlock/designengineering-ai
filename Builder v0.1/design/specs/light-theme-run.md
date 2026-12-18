@@ -6,7 +6,7 @@ Everything this run decides is **Draft (not yet approved by Grant)**. Grant revi
 
 ## Goal
 
-The prototype (`design/exports/`) works in light and dark. The promo site's pictures switch when a visitor uses the page's light/dark button.
+The prototype (`design/exports/`) works in light and dark. The promo site's pictures switch when a visitor uses the page's light/dark button. On phones, the promo site shows the prototype's phone screens (LT6).
 
 ## Setup
 
@@ -23,7 +23,8 @@ The prototype (`design/exports/`) works in light and dark. The promo site's pict
 | LT3 | Page-level colors: find the hard-coded colors in the page files and move them onto the variables. 3D renders (`shared/renders/`) take a light background in light. Status colors keep their meaning in both themes. | A Playwright sweep of every page in both themes. Screenshots go to the run's scratch folder, not the repository. |
 | LT4 | Capture (`promo/capture/capture.js`): every shot is taken in both themes. Dark keeps the current names (`a1-web.webp`). Light adds `-light` (`a1-web-light.webp`). `shots.json` lists both. The redaction and the banned-word check run on both. | A full capture run passes its check. |
 | LT5 | Promo pages (`index.html`, `contact.html`): pictures swap with `data-theme`, light shots in light, dark shots in dark, with no layout shift. The hero demo video stays dark (A) unless `capture/record-demo.js` can record a light copy in the same run. | Checked with a Playwright test at 1440 and on iPhone 15 (zoom layout). The light/dark button swaps every picture. |
-| LT6 | Logs: the light tokens and the theme rule go to `DESIGN-SYSTEM.md` as Draft lines. Grant's 2026-12-18 decisions are already logged. One draft pull request from `deai/light-theme` into `development`, listing what Grant has to check. | The pull request is open and not merged. |
+| LT6 | Phone screens on the phone site (I12, Grant 2026-12-18: "Add to Monday"). The capture script takes each promo shot again in the prototype's phone layout (iPhone 15), named `-phone` (`b2-ask-phone.webp`, plus `-phone-light`). Under `html.zoom` the page shows the phone shots, sized to sit in the desktop layout's picture slots. A section with no phone screen in the prototype keeps the desktop shot, and the run lists those sections in this file. | iPhone 15 test: every picture on the phone site is a phone screen or listed as missing. Desktop is unchanged. |
+| LT7 | Logs: the light tokens and the theme rule go to `DESIGN-SYSTEM.md` as Draft lines. Grant's 2026-12-18 decisions are already logged. One draft pull request from `deai/light-theme` into `development`, listing what Grant has to check. | The pull request is open and not merged. |
 
 ## Rules
 
