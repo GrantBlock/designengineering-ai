@@ -152,3 +152,4 @@ Numbers match Part 2 of the teardown page. "Shot" names the prototype page and s
 - [stated] 2026-12-18: Phone cleanup (Grant, marked-up screenshot): the hero buttons are hidden on phones (Book a demo stays in the nav), the tools list stacks label over text, and text is larger again: body 32px, leads 40px, card titles 36px, section heads 96px, hero 72px at the 1080 layout.
 - [stated] 2026-12-18: Phones: the four How it works steps are tighter (440px each at the 1080 layout, was 640px), and the sticky picture is centred in the screen so it sits beside the active step (Grant).
 - [stated] 2026-12-18: In scope, not yet scheduled (Grant): the phone version of the promo site uses the prototype's phone screens in place of the desktop screenshots (I12). Until then phones show the desktop shots.
+- [stated] 2026-12-18: I12 (phone screens on the phone site) is added to the Mon 12-21 overnight light theme run as LT6 (Grant: "Add to Monday").
