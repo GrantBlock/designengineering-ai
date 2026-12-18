@@ -361,3 +361,7 @@ html.zoom,html.zoom[data-theme=light]{--bc-muted:var(--bc-ink)}
 .zoom .field span{font-size:18px}
 .zoom .field input,.zoom .field select,.zoom .field textarea,.zoom .contact label,.zoom .contact input,.zoom .contact textarea,.zoom .contact select{font-size:30px}
 .zoom .tools li{grid-template-columns:1fr;gap:4px}
+
+/* Phones: tighter How it works steps (Grant 2026-12-18: "Make the 4 steps tighter"). The picture stays sticky, centred in the screen beside the active step. */
+.zoom .how-step{min-height:440px;gap:10px}
+.zoom .how-visual{top:calc(50vh - 320px)}
