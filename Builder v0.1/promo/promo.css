@@ -336,3 +336,28 @@ html.zoom,html.zoom[data-theme=light]{--bc-muted:var(--bc-ink)}
 .zoom .foot small{font-size:20px}
 .zoom .field span{font-size:15px}
 .zoom .field input,.zoom .field select,.zoom .field textarea,.zoom .contact label,.zoom .contact input,.zoom .contact textarea,.zoom .contact select{font-size:26px}
+
+/* Phones, cleaner and larger (Grant 2026-12-18): the hero buttons are hidden on phones (Book a demo stays in the nav), and text goes up again. */
+.zoom .hero-side .btns{display:none}
+.zoom h2{font-size:96px}
+.zoom .hero h1{font-size:72px}
+.zoom .lead{font-size:40px;max-width:26ch}
+.zoom .how-step h3{font-size:72px}
+.zoom .how-step p{font-size:38px}
+.zoom .tp-grid h3{font-size:60px}
+.zoom .app-body h3,.zoom .life b,.zoom .invite h3{font-size:36px}
+.zoom .app-body p,.zoom .invite p,.zoom .tools li,.zoom .life a>span:last-child,.zoom .pills span,.zoom .tasks span,.zoom .ask-vis .q,.zoom .strip div,.zoom .ask-ai span,.zoom .bc-foot>div>p:first-child,.zoom .ftile b,.zoom .band p{font-size:32px}
+.zoom .tools li{grid-template-columns:180px 1fr}
+.zoom .hero-verbs li{font-size:30px}
+.zoom .btn{font-size:26px}
+.zoom .nav ul a,.zoom .brand{font-size:24px}
+.zoom .nav .btn{font-size:22px}
+.zoom .tabbar button{font-size:30px}
+.zoom .demo-steps button{font-size:18px}
+.zoom .demo-cap span{font-size:24px}
+.zoom .demo-cap b{font-size:16px}
+.zoom .foot ul a{font-size:28px}
+.zoom .foot small{font-size:24px}
+.zoom .field span{font-size:18px}
+.zoom .field input,.zoom .field select,.zoom .field textarea,.zoom .contact label,.zoom .contact input,.zoom .contact textarea,.zoom .contact select{font-size:30px}
+.zoom .tools li{grid-template-columns:1fr;gap:4px}
