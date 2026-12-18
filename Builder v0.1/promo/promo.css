@@ -304,3 +304,11 @@ footer{background:var(--bc-backdrop);color:var(--bc-ink);border-top:1px solid va
 .zoom .how-step{min-height:640px}
 .zoom .how-visual{height:640px;top:130px}
 .zoom .how-step p{font-size:26px;max-width:30ch}
+
+/* Phones, continued (Grant 2026-12-18, as blockconceptsllc.com): desktop layout and animations stay; text is high contrast only, and small details are hidden. */
+html.zoom,html.zoom[data-theme=light]{--bc-muted:var(--bc-ink)}
+.zoom .band .t2,.zoom .band p{color:#fff}
+.zoom .fineprint,.zoom .ft,.zoom .life .st,.zoom .app-body .for,.zoom #start .verbs{display:none}
+.zoom .tabbar button{font-size:22px}
+.zoom .band p{font-size:24px}
+.zoom .ftile b{font-size:24px}
